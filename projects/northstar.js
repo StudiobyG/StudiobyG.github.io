@@ -1,23 +1,5 @@
-
-/* NORTHSTAR COLOR STUDIO — AESTHETIC SWITCHER */
-
+/* NORTHSTAR — Advanced design system */
 document.addEventListener("DOMContentLoaded", () => {
-
-    const buttons = document.querySelectorAll(".aesthetic-button");
-    const preview = document.getElementById("brand-preview");
-    const secondarySelect = document.getElementById("secondary-aesthetic");
-
-    let customBrandColor = null;
-    let appliedPaletteName = null;
-
-    let recentColors = JSON.parse(
-        localStorage.getItem("northstarRecentColors") || "[]"
-    );
-
-
-
-    if (!preview || !buttons.length) return;
-
     const themes = {
         editorial: {
             background: "#F9F7F3",
@@ -450,53 +432,6 @@ document.addEventListener("DOMContentLoaded", () => {
         return (lighter + 0.05) / (darker + 0.05);
     }
 
-    /* NORTHSTAR — PALETTE ACCESSIBILITY EVALUATION */
-
-    function evaluatePalette(palette) {
-
-        const colors = palette.colors;
-
-        const combinations = [
-            {
-                name: "Body text",
-                foreground: colors.text,
-                background: colors.background
-            },
-            {
-                name: "Primary button",
-                foreground: "#FFFFFF",
-                background: colors.primary
-            },
-            {
-                name: "Secondary button",
-                foreground: "#FFFFFF",
-                background: colors.secondary
-            },
-            {
-                name: "Accent label",
-                foreground: "#252525",
-                background: colors.accent
-            }
-        ];
-
-        const results = combinations.map(combination => {
-
-            const ratio = getContrastRatio(
-                combination.foreground,
-                combination.background
-            );
-
-            return {
-                ...combination,
-                ratio: ratio,
-                passesAA: ratio >= 4.5,
-                passesAAA: ratio >= 7
-            };
-        });
-
-        return results;
-    }
-
     /* NORTHSTAR — PALETTE TEMPERATURE CLASSIFICATION */
 
     const paletteTemperatures = {
@@ -725,945 +660,444 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    /* NORTHSTAR — DISPLAY SUGGESTED PALETTES */
-
-    function renderPalettes(aesthetic) {
-        const container = document.getElementById("palette-suggestions");
-
-        if (!container) return;
-
-
-
-        /* NORTHSTAR — COMBINED AESTHETIC RECOMMENDATIONS */
-
-        const secondaryAesthetic = secondarySelect?.value || "none";
-
-        const primaryPalettes = paletteLibrary[aesthetic] || [];
-
-        const secondaryPalettes =
-            secondaryAesthetic !== "none" &&
-                secondaryAesthetic !== aesthetic
-                ? paletteLibrary[secondaryAesthetic] || []
-                : [];
-
-        const allPalettes = [
-            ...primaryPalettes,
-            ...secondaryPalettes
-        ];
-
-
-        const filterValue =
-            document.getElementById("palette-filter")?.value || "all";
-
-        const palettes = allPalettes.filter(palette => {
-
-            /* FILTER BY COLOR TEMPERATURE */
-
-            const matchesTemperature =
-                selectedTemperature === "any" ||
-                paletteTemperatures[palette.name] === selectedTemperature;
-
-            if (!matchesTemperature) {
-                return false;
-            }
-
-            /* FILTER BY COLOR MOOD */
-
-            const matchesMood =
-                selectedMood === "any" ||
-                (paletteMoods[palette.name] || []).includes(selectedMood);
-
-            if (!matchesMood) {
-                return false;
-            }
-
-            const results = evaluatePalette(palette);
-
-            const allPassing = results.every(
-                item => item.passesAA
-            );
-
-            if (filterValue === "passing") {
-                return allPassing;
-            }
-
-            if (filterValue === "needs-improvement") {
-                return !allPassing;
-            }
-
-            return true;
-        });
-
-
-        container.innerHTML = "";
-
-        /* PALETTE FILTER EMPTY STATE */
-
-        if (palettes.length === 0) {
-
-            const emptyState = document.createElement("div");
-
-            emptyState.className = "palette-empty-state";
-
-
-
-            emptyState.innerHTML = `
-    <h5>No matching palettes</h5>
-
-    <p>
-        No suggested palettes match your current
-        design and accessibility preferences.
-    </p>
-
-    <p>
-        Try a different color temperature,
-        color mood, or accessibility filter.
-        You can also explore all palettes
-        for this aesthetic.
-    </p>
-`;
-
-
-
-            const showAllButton = document.createElement("button");
-
-            showAllButton.type = "button";
-            showAllButton.className = "show-all-palettes-button";
-            showAllButton.textContent = "Show all palettes";
-
-            showAllButton.addEventListener("click", () => {
-
-                const filter = document.getElementById("palette-filter");
-
-
-                if (filter) {
-                    filter.value = "all";
-                }
-
-                /* RESET COLOR TEMPERATURE */
-
-                selectedTemperature = "any";
-
-                document.querySelectorAll(".temperature-button").forEach(button => {
-
-                    const isSelected =
-                        button.dataset.temperature === "any";
-
-                    button.classList.toggle("active", isSelected);
-
-                    button.setAttribute(
-                        "aria-pressed",
-                        String(isSelected)
-                    );
-
-                });
-
-                /* RESET COLOR MOOD */
-
-                selectedMood = "any";
-
-                document.querySelectorAll(".mood-button").forEach(button => {
-
-                    const isSelected =
-                        button.dataset.mood === "any";
-
-                    button.classList.toggle("active", isSelected);
-
-                    button.setAttribute(
-                        "aria-pressed",
-                        String(isSelected)
-                    );
-
-                });
-
-                renderPalettes(aesthetic);
-
-                filter?.focus();
-
-
-            });
-
-            emptyState.appendChild(showAllButton);
-
-            container.appendChild(emptyState);
-
-            return;
-        }
-
-        palettes.forEach(palette => {
-            const card = document.createElement("div");
-
-            card.className = "palette-card";
-
-            card.innerHTML = `
-            <h5 class="palette-name">${palette.name}</h5>
-
-            <p>${palette.description}</p>
-
-            <div class="palette-swatches">
-                ${Object.entries(palette.colors).map(([role, color]) => `
-                    <div class="palette-color">
-
-                        <div class="palette-swatch"
-                            style="background-color: ${color}">
-                        </div>
-
-                        <span class="palette-role">
-                            ${role.charAt(0).toUpperCase() + role.slice(1)}
-                        </span>
-
-                        <span class="palette-hex">
-                            ${color}
-                        </span>
-
-                    </div>
-                `).join("")}
+    // Shared state: the original light palette stays intact when switching modes.
+    const $ = id => document.getElementById(id);
+    const preview = $('brand-preview');
+    const demo = $('component-preview');
+    const secondarySelect = $('secondary-aesthetic');
+    const roles = ['primary', 'secondary', 'accent', 'background', 'text'];
+    const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    let aesthetic = 'editorial', active = null, harmony = null, custom = null;
+    let corrections = { light: {}, dark: {} };
+    let recent = [];
+    try { const stored = JSON.parse(localStorage.getItem('northstarRecentColors') || '[]'); if (Array.isArray(stored)) recent = stored.filter(c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c)).slice(0, 8); } catch (e) { /* Storage is optional. */ }
+    const weight = () => Number($('blend-weight').value) / 100;
+    const secondary = () => secondarySelect.value !== aesthetic && secondarySelect.value !== 'none' ? secondarySelect.value : null;
+    const mode = () => $('theme-mode').value;
+    const ratio = getContrastRatio;
+    const bestText = bg => ratio('#000000', bg) >= ratio('#FFFFFF', bg) ? '#000000' : '#FFFFFF';
+    const displayRatio = r => (Math.floor(r * 100) / 100).toFixed(2);
+    const defaults = () => secondary() ? generateHybridPalette(paletteLibrary[aesthetic][0], paletteLibrary[secondary()][0], weight()) : paletteLibrary[aesthetic][0];
+    function darkColors(c) {
+        const bg = blendColors('#141820', c.background, .94);
+        return { ...c, background: bg, text: blendColors('#FFFFFF', c.text, .92), primary: blendColors(c.primary, '#FFFFFF', .65), secondary: blendColors(c.secondary, '#FFFFFF', .65), accent: blendColors(c.accent, '#FFFFFF', .8) };
+    }
+    function tokensFor(palette, override = null, fixes = {}) {
+        let c = { ...palette.colors };
+        if (mode() === 'dark') { c = darkColors(c); if (palette.kind === 'harmony') c.primary = palette.colors.primary; }
+        if (override) c.primary = override;
+        return { ...c, onPrimary: mode() === 'dark' ? bestText(c.primary) : '#FFFFFF', onSecondary: mode() === 'dark' ? bestText(c.secondary) : '#FFFFFF', onAccent: mode() === 'dark' ? bestText(c.accent) : '#252525', ...fixes };
+    }
+    const current = () => tokensFor(active || defaults(), custom, corrections[mode()]);
+    function hsl(hex) {
+        const [r, g, b] = hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255);
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2;
+        let h = 0; if (d) h = 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+        return { h, s: d ? d / (1 - Math.abs(2 * l - 1)) : 0, l };
+    }
+    function hexFromHsl(h, s, l) {
+        h = (h % 360 + 360) % 360;
+        const a = s * Math.min(l, 1 - l);
+        const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
+        return ('#' + f(0) + f(8) + f(4)).toUpperCase();
+    }
+    // Generated labels are descriptive heuristics, not WCAG requirements.
+    function classify(p) {
+        if (paletteTemperatures[p.name]) return { temperature: paletteTemperatures[p.name], moods: paletteMoods[p.name] };
+        const colors = ['primary', 'secondary', 'accent'].map(k => hsl(p.colors[k]));
+        const avg = k => colors.reduce((a, c) => a + c[k], 0) / colors.length;
+        const warm = colors.reduce((a, c) => a + c.s * Math.cos((c.h - 45) * Math.PI / 180), 0);
+        const temperature = avg('s') < .12 || Math.abs(warm) < .18 ? 'neutral' : warm > 0 ? 'warm' : 'cool';
+        const moods = [];
+        if (avg('s') < .42) moods.push('muted');
+        if (avg('l') > .52 && avg('s') < .65) moods.push('soft');
+        if (colors.some(c => c.l > .72 && c.s > .18) && avg('s') < .65) moods.push('pastel');
+        if (avg('s') >= .5) moods.push('vibrant');
+        if (colors.some(c => c.l < .38) || avg('s') >= .55) moods.push('bold');
+        if (colors.some(c => c.h >= 15 && c.h <= 155 && c.s > .12 && c.s < .65)) moods.push('earthy');
+        return { temperature, moods: moods.length ? moods : ['soft'] };
+    }
+    function makeHarmony(color, type) {
+        const { h, s } = hsl(color), sat = Math.max(.18, s);
+        const offsets = { analogous: [30, -30], complementary: [180, 0], triadic: [120, 240], monochromatic: [0, 0] }[type];
+        return { name: cap(type) + ' brand harmony', description: 'Generated from ' + color + ' using HSL hue relationships.', kind: 'harmony', colors: { primary: color, secondary: hexFromHsl(h + offsets[0], sat, type === 'monochromatic' ? .30 : .35), accent: hexFromHsl(h + offsets[1], sat * .65, .76), background: hexFromHsl(h, sat * .15, .97), text: hexFromHsl(h, sat * .25, .15) } };
+    }
+    function checks(c, headingSize = Number($('heading-size').value)) {
+        return [
+            { name: 'Body text', key: 'text', fg: c.text, bg: c.background, aa: 4.5, aaa: 7 },
+            { name: 'Playground heading', key: 'text', fg: c.text, bg: c.background, aa: headingSize >= 24 ? 3 : 4.5, aaa: headingSize >= 24 ? 4.5 : 7 },
+            { name: 'Primary button', key: 'onPrimary', fg: c.onPrimary, bg: c.primary, aa: 4.5, aaa: 7 },
+            { name: 'Secondary button', key: 'onSecondary', fg: c.onSecondary, bg: c.secondary, aa: 4.5, aaa: 7 },
+            { name: 'Accent label', key: 'onAccent', fg: c.onAccent, bg: c.accent, aa: 4.5, aaa: 7 }
+        ].map(x => ({ ...x, r: ratio(x.fg, x.bg) }));
+    }
+    function remember(color) {
+        color = color.toUpperCase(); recent = [color, ...recent.filter(c => c !== color)].slice(0, 8);
+        try { localStorage.setItem('northstarRecentColors', JSON.stringify(recent)); } catch (e) { }
+        renderHistory();
+    }
+    function renderHistory() {
+        $('color-history-swatches').replaceChildren(...recent.map(color => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'color-history-swatch'; b.style.backgroundColor = color; b.title = color; b.setAttribute('aria-label', 'Reuse ' + color); b.onclick = () => { setBrand(color); remember(color); }; return b;
+        }));
+    }
+    function setBrand(color) { custom = color.toUpperCase(); delete corrections.light.onPrimary; delete corrections.dark.onPrimary; renderPreview(); updateSelection(); }
+    function resetFilters() { selectedTemperature = 'any'; selectedMood = 'any'; $('palette-filter').value = 'all'; $('palette-kind').value = 'all'; syncFilters(); }
+    function syncFilters() { for (const [selector, key, value] of [['.temperature-button', 'temperature', selectedTemperature], ['.mood-button', 'mood', selectedMood]]) document.querySelectorAll(selector).forEach(b => { const yes = b.dataset[key] === value; b.classList.toggle('active', yes); b.setAttribute('aria-pressed', String(yes)); }); }
+    function updateSelection() { document.querySelectorAll('.palette-card').forEach(card => { const yes = !!active && !custom && !Object.keys(corrections[mode()]).length && card.dataset.name === active.name; card.classList.toggle('active', yes); const b = card.querySelector('button'); b.textContent = yes ? 'Applied' : 'Apply palette'; b.setAttribute('aria-pressed', String(yes)); }); }
+    function renderPalettes() {
+        const all = [...paletteLibrary[aesthetic], ...(secondary() ? paletteLibrary[secondary()] : []), ...generateHybridRecommendations(aesthetic, secondary(), weight()), ...(harmony ? [harmony] : [])];
+        const container = $('palette-suggestions'); container.replaceChildren();
+        const kind = $('palette-kind').value, filter = $('palette-filter').value;
+        const list = all.filter(p => { const c = classify(p), source = p.kind || (p.isHybrid ? 'hybrid' : 'curated'); const pass = checks(tokensFor(p)).every(x => x.r >= x.aa); return (kind === 'all' || kind === source) && (selectedTemperature === 'any' || c.temperature === selectedTemperature) && (selectedMood === 'any' || c.moods.includes(selectedMood)) && (filter === 'all' || (filter === 'passing' ? pass : !pass)); });
+        $('palette-count').textContent = `${list.length} of ${all.length} palettes · ${cap(mode())} preview`;
+        if (!list.length) { const e = document.createElement('div'); e.className = 'palette-empty-state'; e.innerHTML = '<h5>No matching palettes</h5><p>Try different filters.</p><button type="button" class="show-all-palettes-button">Show all palettes</button>'; e.querySelector('button').onclick = () => { resetFilters(); renderPalettes(); $('palette-filter').focus(); }; container.append(e); return; }
+        list.forEach(p => {
+            const c = tokensFor(p), tags = classify(p), source = p.kind || (p.isHybrid ? 'hybrid' : 'curated'), results = checks(c), pass = results.filter(x => x.r >= x.aa).length;
+            const card = document.createElement('div'); card.className = 'palette-card'; card.dataset.name = p.name;
+            card.innerHTML = `<p class="palette-kind-label">${cap(source)}${p.isHybrid ? ' · ' + Math.round(p.blendWeight * 100) + '/' + Math.round((1 - p.blendWeight) * 100) : ''}</p><h5 class="palette-name">${p.name}</h5><p>${p.description}</p><div class="palette-swatches">${roles.map(k => `<div class="palette-color"><div class="palette-swatch" style="background-color:${c[k]}"></div><span class="palette-role">${cap(k)}</span><span class="palette-hex">${c[k]}</span></div>`).join('')}</div><div class="palette-classification"><div class="palette-classification-group"><h6>Temperature</h6><div class="palette-tags"><span class="palette-tag temperature-tag" data-temperature="${tags.temperature}">${cap(tags.temperature)}</span></div></div><div class="palette-classification-group"><h6>Color moods</h6><div class="palette-tags">${tags.moods.map(m => `<span class="palette-tag mood-tag">${cap(m)}</span>`).join('')}</div></div></div><div class="palette-accessibility"><div class="palette-accessibility-header"><h6>Original palette · AA contrast</h6><span class="palette-accessibility-score">${pass} of ${results.length} pass</span></div><div class="palette-accessibility-results">${results.map(x => `<div class="palette-accessibility-row"><span>${x.name}</span><span>${displayRatio(x.r)}:1</span><span class="${x.r >= x.aa ? 'palette-pass' : 'palette-fail'}">${x.r >= x.aa ? '✓ Pass' : '✕ Fail'}</span></div>`).join('')}</div></div><button type="button" class="apply-palette-button" aria-pressed="false">Apply palette</button>`;
+            card.querySelector('button').onclick = () => { active = p; custom = null; corrections = { light: {}, dark: {} }; renderPreview(); remember(current().primary); updateSelection(); }; container.append(card);
+        }); updateSelection();
+    }
+    function font() { return { sans: '"DM Sans", sans-serif', serif: '"Playfair Display", serif', system: 'system-ui, sans-serif' }[$('font-choice').value] || themes[secondary() || aesthetic].font; }
+    function settings() { return { fontFamily: font(), fontSize: Number($('font-size').value), headingSize: Number($('heading-size').value), lineHeight: Number($('line-height').value), spacing: Number($('spacing').value), radius: Number($('radius').value), targetSize: Number($('target-size').value), reducedMotion: $('reduce-motion').checked }; }
+    // Workspace controls are presentation-only; exported tokens remain unscaled.
+    const viewport = document.querySelector('.ns-viewport-scroll');
+    function fitCanvas() {
+        const available = Math.max(1, viewport.clientWidth - 24);
+        const scale = $('fit-preview').checked ? Math.min(1, available / demo.offsetWidth) : 1;
+        demo.style.zoom = String(scale);
+        $('preview-scale').textContent = `${Math.round(scale * 100)}% display scale · ${scale < 1 ? 'Turn off Fit to screen to inspect actual size.' : 'Actual CSS size.'}`;
+    }
+    function syncWorkspace() {
+        document.querySelectorAll('[data-device]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.device === $('device').value)));
+        $('preview-meta').textContent = `${demo.style.width} · ${cap(mode())} · ${cap($('component-state').value)}`;
+        fitCanvas();
+    }
+    document.querySelectorAll('[data-device]').forEach(b => b.onclick = () => { $('device').value = b.dataset.device; renderPreview(); });
+    function setView(view) {
+        demo.dataset.view = view;
+        document.querySelectorAll('[data-view]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
+        fitCanvas();
+    }
+    document.querySelectorAll('button[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
+    $('fit-preview').onchange = fitCanvas;
+    new ResizeObserver(fitCanvas).observe(viewport);
+    function renderPreview(focusKey) {
+        const c = current(), s = settings();
+        preview.style.setProperty('--ns-preview-focus', c.text); preview.style.backgroundColor = c.background; preview.style.color = c.text; preview.style.borderRadius = s.radius + 'px'; preview.style.fontFamily = s.fontFamily;
+        preview.querySelector('h3').style.fontFamily = s.fontFamily;
+        for (const [sel, bg, fg] of [['.preview-button', 'primary', 'onPrimary'], ['.preview-secondary-button', 'secondary', 'onSecondary'], ['.preview-accent-label', 'accent', 'onAccent']]) { const el = preview.querySelector(sel); el.style.backgroundColor = c[bg]; el.style.color = c[fg]; el.style.borderRadius = s.radius + 'px'; }
+        preview.querySelector('.preview-feature-card').style.borderColor = c.text;
+        $('brand-color').value = c.primary; $('brand-color-hex').textContent = c.primary.toUpperCase();
+        $('active-palette').textContent = (active || defaults()).name + (custom ? ' · Custom primary' : '') + (Object.keys(corrections[mode()]).length ? ' · Contrast adjusted' : '') + ' · ' + cap(mode());
+        const vars = { bg: c.background, text: c.text, primary: c.primary, secondary: c.secondary, accent: c.accent, 'on-primary': c.onPrimary, 'on-secondary': c.onSecondary, 'on-accent': c.onAccent, font: s.fontFamily, size: s.fontSize + 'px', heading: s.headingSize + 'px', line: s.lineHeight, space: s.spacing + 'px', radius: s.radius + 'px', target: s.targetSize + 'px' };
+        Object.entries(vars).forEach(([k, v]) => demo.style.setProperty('--demo-' + k, v));
+        demo.style.width = { desktop: '1200px', tablet: '768px', mobile: '375px' }[$('device').value]; demo.dataset.reduced = String(s.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches);
+        $('demo-primary').dataset.state = $('component-state').value; $('demo-primary').disabled = $('component-state').value === 'disabled';
+        for (const [id, val] of Object.entries({ 'font-size': s.fontSize + 'px', 'heading-size': s.headingSize + 'px', 'line-height': s.lineHeight.toFixed(1), 'spacing': s.spacing + 'px', 'radius': s.radius + 'px', 'target-size': s.targetSize + 'px' })) $(id + '-value').textContent = val;
+        $('blend-value').textContent = Math.round(weight() * 100) + '%'; $('blend-weight').disabled = !secondary();
+        syncWorkspace();
+        renderContrast(c, focusKey);
+        renderAudit(c, s);
+
+        /* LIVE TYPOGRAPHY CONTRAST */
+
+        const isLargeText = s.headingSize >= 24;
+        const aaRequired = isLargeText ? 3 : 4.5;
+        const aaaRequired = isLargeText ? 4.5 : 7;
+        const actualRatio = ratio(c.text, c.background);
+
+        $('access-results').insertAdjacentHTML(
+            'afterbegin',
+            `
+    <div class="live-contrast-check">
+
+        <h4>Heading contrast</h4>
+
+        <p>
+            <strong>Heading:</strong>
+            ${s.headingSize}px · Weight 600
+        </p>
+
+        <p>
+            ${isLargeText
+                ? 'Large text threshold met.'
+                : 'Normal text threshold used for this weight.'}
+        </p>
+
+        <div class="live-contrast-grid">
+
+            <div>
+                <span>WCAG AA requirement</span>
+                <strong>${aaRequired}:1</strong>
+                <small class="${actualRatio >= aaRequired
+                ? 'wcag-pass' : 'wcag-fail'}">
+                    ${actualRatio >= aaRequired
+                ? 'Pass' : 'Fail'}
+                </small>
             </div>
-        `;
 
-            /* NORTHSTAR — PALETTE CLASSIFICATION LABELS */
-
-            const temperature = paletteTemperatures[palette.name] || "neutral";
-
-            const moods = paletteMoods[palette.name] || [];
-
-            const classification = document.createElement("div");
-
-            classification.className = "palette-classification";
-
-            classification.innerHTML = `
-    <div class="palette-classification-group">
-
-        <h6>Temperature</h6>
-
-        <div class="palette-tags">
-
-            <span class="palette-tag temperature-tag"
-                data-temperature="${temperature}">
-
-                ${temperature.charAt(0).toUpperCase() + temperature.slice(1)}
-
-            </span>
+            <div>
+                <span>WCAG AAA requirement</span>
+                <strong>${aaaRequired}:1</strong>
+                <small class="${actualRatio >= aaaRequired
+                ? 'wcag-pass' : 'wcag-fail'}">
+                    ${actualRatio >= aaaRequired
+                ? 'Pass' : 'Fail'}
+                </small>
+            </div>
 
         </div>
 
-    </div>
-
-    <div class="palette-classification-group">
-
-        <h6>Color moods</h6>
-
-        <div class="palette-tags">
-
-            ${moods.map(mood => `
-                <span class="palette-tag mood-tag">
-
-                    ${mood.charAt(0).toUpperCase() + mood.slice(1)}
-
-                </span>
-            `).join("")}
-
+        <div class="live-contrast-actual">
+            <span>Actual contrast ratio</span>
+            <strong>${displayRatio(actualRatio)}:1</strong>
+            <small>${c.text} on ${c.background}</small>
         </div>
 
     </div>
-`;
-
-            card.appendChild(classification);
-
-            /* PALETTE ACCESSIBILITY SUMMARY */
-
-            const paletteResults = evaluatePalette(palette);
-
-            const passingCount = paletteResults.filter(
-                item => item.passesAA
-            ).length;
-
-            const accessibilitySummary = document.createElement("div");
-
-            accessibilitySummary.className = "palette-accessibility";
-
-            accessibilitySummary.innerHTML = `
-    <div class="palette-accessibility-header">
-
-        <h6>WCAG AA contrast</h6>
-
-        <span class="palette-accessibility-score">
-            ${passingCount} of ${paletteResults.length} pass
-        </span>
-
-    </div>
-
-    <div class="palette-accessibility-results">
-
-        ${paletteResults.map(item => `
-            <div class="palette-accessibility-row">
-
-                <span>${item.name}</span>
-
-                <span>${item.ratio.toFixed(2)}:1</span>
-
-                <span class="${item.passesAA
-                    ? "palette-pass"
-                    : "palette-fail"}">
-
-                    ${item.passesAA ? "✓ Pass" : "✕ Fail"}
-
-                </span>
-
-            </div>
-        `).join("")}
-
-    </div>
-`;
-
-            card.appendChild(accessibilitySummary);
-
-            const applyButton = document.createElement("button");
-
-            applyButton.type = "button";
-            applyButton.className = "apply-palette-button";
-            applyButton.textContent = "Apply palette";
-            applyButton.setAttribute("aria-pressed", "false");
-            applyButton.addEventListener("click", () => {
-
-                document.querySelectorAll(".palette-card").forEach(item => {
-                    item.classList.remove("active");
-                });
-
-                document.querySelectorAll(".apply-palette-button").forEach(button => {
-                    button.textContent = "Apply palette";
-                    button.setAttribute("aria-pressed", "false");
-                });
-
-
-
-                customBrandColor = palette.colors.primary;
-
-                brandColorInput.value = palette.colors.primary;
-
-                brandColorInput.dispatchEvent(new Event("input"));
-
-                preview.style.backgroundColor = palette.colors.background;
-
-                preview.style.color = palette.colors.text;
-
-
-                const secondaryButton = preview.querySelector(
-                    ".preview-secondary-button"
-                );
-
-                const accentLabel = preview.querySelector(
-                    ".preview-accent-label"
-                );
-
-                /* RESTORE ORIGINAL PALETTE TEXT COLORS */
-
-                const primaryButton = preview.querySelector(".preview-button");
-                const bodyText = preview.querySelector("p");
-
-                if (primaryButton) {
-                    primaryButton.style.color = "#FFFFFF";
-                }
-
-                if (secondaryButton) {
-                    secondaryButton.style.color = "#FFFFFF";
-                }
-
-                if (accentLabel) {
-                    accentLabel.style.color = "#252525";
-                }
-
-                if (bodyText) {
-                    bodyText.style.color = palette.colors.text;
-                }
-
-                if (secondaryButton) {
-                    secondaryButton.style.backgroundColor =
-                        palette.colors.secondary;
-                }
-
-                if (accentLabel) {
-                    accentLabel.style.backgroundColor =
-                        palette.colors.accent;
-                }
-
-
-                addRecentColor(palette.colors.primary);
-                appliedPaletteName = palette.name;
-                card.classList.add("active");
-
-                applyButton.textContent = "Applied";
-                applyButton.setAttribute("aria-pressed", "true");
-            });
-
-            /* RESTORE APPLIED PALETTE SELECTION */
-
-            if (appliedPaletteName === palette.name) {
-
-                card.classList.add("active");
-
-                applyButton.textContent = "Applied";
-
-                applyButton.setAttribute("aria-pressed", "true");
-
-            }
-
-            card.appendChild(applyButton);
-
-            container.appendChild(card);
-        });
-    }
-
-    function applyTheme(name) {
-        const theme = themes[name];
-        if (!theme) return;
-        appliedPaletteName = null;
-        renderPalettes(name);
-
-        const secondaryName = secondarySelect?.value || "none";
-        const secondary = themes[secondaryName];
-
-        const isBlended = secondary && secondaryName !== name;
-
-        // Keep the primary style dominant.
-        // Blend in 25% of the secondary color palette.
-        preview.style.backgroundColor = isBlended
-            ? `color-mix(in srgb, ${theme.background} 75%, ${secondary.background})`
-            : theme.background;
-
-        preview.style.color = theme.text;
-
-        const heading = preview.querySelector("h3");
-        const previewButton = preview.querySelector(".preview-button");
-
-        if (heading) {
-            heading.style.fontFamily = isBlended
-                ? secondary.font
-                : theme.font;
-        }
-
-
-        if (previewButton) {
-            let activeColor = theme.button;
-
-            if (isBlended) {
-                const channels = [1, 3, 5].map(index => {
-                    const primary = parseInt(
-                        theme.button.slice(index, index + 2), 16
-                    );
-
-                    const secondaryColor = parseInt(
-                        secondary.button.slice(index, index + 2), 16
-                    );
-
-                    return Math.round(
-                        primary * 0.75 + secondaryColor * 0.25
-                    ).toString(16).padStart(2, "0");
-                });
-
-                activeColor = "#" + channels.join("");
-            }
-
-            if (customBrandColor) {
-                activeColor = customBrandColor;
-            }
-
-            previewButton.style.backgroundColor = activeColor;
-            previewButton.style.color = theme.buttonText;
-            previewButton.style.borderRadius = theme.radius;
-
-            if (brandColorInput) {
-                brandColorInput.value = activeColor;
-            }
-
-            if (brandColorHex) {
-                brandColorHex.textContent = activeColor.toUpperCase();
-            }
-        }
-
-
-        buttons.forEach(button => {
-            const selected = button.dataset.style === name;
-
-            button.classList.toggle("active", selected);
-            button.setAttribute("aria-pressed", String(selected));
-        });
-    }
-
-    buttons.forEach(button => {
-        button.addEventListener("click", () => {
-            applyTheme(button.dataset.style);
-        });
-    });
-
-    if (secondarySelect) {
-        secondarySelect.addEventListener("change", () => {
-            const activeButton = document.querySelector(
-                ".aesthetic-button.active"
-            );
-
-            const primaryStyle = activeButton?.dataset.style || "editorial";
-
-            applyTheme(primaryStyle);
-        });
-    }
-
-    /* RECENT COLOR HISTORY */
-
-    function addRecentColor(color) {
-        color = color.toUpperCase();
-
-        recentColors = recentColors.filter(item => item !== color);
-
-        recentColors.unshift(color);
-
-        recentColors = recentColors.slice(0, 8);
-
-        localStorage.setItem(
-            "northstarRecentColors",
-            JSON.stringify(recentColors)
+    `
         );
 
-        const historyContainer = document.getElementById("color-history-swatches");
-
-        if (!historyContainer) return;
-
-        historyContainer.innerHTML = "";
-
-        recentColors.forEach(color => {
-            const swatch = document.createElement("button");
-
-            swatch.type = "button";
-            swatch.className = "color-history-swatch";
-            swatch.style.backgroundColor = color;
-            swatch.title = color;
-            swatch.setAttribute("aria-label", `Reuse color ${color}`);
-
-            swatch.addEventListener("click", () => {
-                brandColorInput.value = color;
-
-                brandColorInput.dispatchEvent(new Event("input"));
-
-                addRecentColor(color);
-            });
-
-            historyContainer.appendChild(swatch);
+        renderExport();
+    }
+    function renderContrast(c, focusKey) {
+        const box = $('wcag-results'); box.replaceChildren();
+        const results = checks(c);
+        const pass = results.filter(x => x.r >= x.aa).length;
+        const summary = document.createElement('div');
+        summary.className = 'wcag-result';
+        const adjusted = !!custom || Object.keys(corrections[mode()]).length > 0;
+        summary.innerHTML = `<h4>Current design · AA contrast</h4><p>${(active || defaults()).name}${adjusted ? ' · Customized' : ''} · ${cap(mode())}</p><strong>${pass} of ${results.length} pass</strong><p class="${pass === results.length ? 'wcag-pass' : 'wcag-fail'}">${pass === results.length ? 'All evaluated checks pass' : `${results.length - pass} checks need improvement`}</p><p>Live results include your adjustments. Palette cards show the original preset for this mode.</p>`;
+        box.append(summary);
+        results.forEach(x => {
+            const el = document.createElement('div'); el.className = 'wcag-result'; const aa = x.r >= x.aa, aaa = x.r >= x.aaa;
+            el.innerHTML = `<h4 tabindex="-1">${x.name}</h4><p>${x.fg} on ${x.bg} · AA requires ${x.aa}:1</p><strong>${displayRatio(x.r)}:1</strong><p class="${aa ? 'wcag-pass' : 'wcag-fail'}">AA: ${aa ? 'Pass' : 'Fail'}</p><p class="${aaa ? 'wcag-pass' : 'wcag-fail'}">AAA: ${aaa ? 'Pass' : 'Fail'}</p>`;
+            if (!aa) { const candidates = [themes[aesthetic].text, secondary() ? themes[secondary()].text : null, '#FFFFFF', '#000000'].filter(Boolean); const recommended = candidates.find(color => ratio(color, x.bg) >= Math.max(x.aa, x.key === 'text' ? 4.5 : 0)) || bestText(x.bg); const rec = document.createElement('div'); rec.className = 'wcag-recommendation'; rec.innerHTML = `<h5>Recommended improvement</h5><p>Try ${recommended} as your text color.</p><div class="wcag-comparison">${[[x.fg, 'Before'], [recommended, 'After']].map(([fg, label]) => `<div class="wcag-comparison-item"><span>${label}</span><div class="wcag-comparison-sample" style="background:${x.bg};color:${fg}">Sample text</div><p>${displayRatio(ratio(fg, x.bg))}:1</p></div>`).join('')}</div><button type="button" class="wcag-fix-button">Apply recommended color</button>`; rec.querySelector('button').onclick = () => { corrections[mode()][x.key] = recommended; renderPreview(x.name); updateSelection(); }; el.append(rec); }
+            box.append(el); if (focusKey === x.name) el.querySelector('h4').focus({ preventScroll: true });
         });
     }
+    function renderAudit(c, s) {
+
+        const button = $('demo-primary');
+        const target = { width: button.offsetWidth, height: button.offsetHeight };
+        const min = Math.min(target.width, target.height);
+
+        const focus = ratio(c.text, c.background);
+
+        const reducedMotion =
+            s.reducedMotion ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        $('access-results').innerHTML = `
+
+        <div class="accessibility-result-grid">
+
+            <!-- BUTTON TARGET SIZE -->
+
+            <div class="accessibility-result-card">
+
+                <h4>Button target size</h4>
+
+                <div class="accessibility-measurement">
+                    ${Math.round(target.width)} ×
+                    ${Math.round(target.height)}px
+                </div>
+
+                <p class="${min >= 24
+                ? 'audit-pass' : 'audit-review'}">
+                    ${min >= 44
+                ? '✓ Meets enhanced size requirement'
+                : min >= 24
+                    ? '✓ Meets minimum size requirement'
+                    : 'Needs size or spacing review'}
+                </p>
+
+                <div class="accessibility-metrics">
+                    <div>
+                        <span>WCAG AA minimum</span>
+                        <strong>24 × 24px</strong>
+                    </div>
+                    <div>
+                        <span>WCAG AAA enhanced</span>
+                        <strong>44 × 44px</strong>
+                    </div>
+                </div>
 
-    /* CUSTOM BRAND COLOR PICKER */
+                <p class="accessibility-description">
+                    Larger buttons are easier to interact with,
+                    especially for people with limited motor control.
+                    WCAG size exceptions may apply.
+                </p>
 
-    const brandColorInput = document.getElementById("brand-color");
+            </div>
 
-    const brandColorHex = document.getElementById("brand-color-hex");
+            <!-- FOCUS VISIBILITY -->
 
+            <div class="accessibility-result-card">
 
-    if (brandColorInput) {
-        brandColorInput.addEventListener("change", () => {
-            addRecentColor(brandColorInput.value);
-        });
-    }
+                <h4>Focus visibility</h4>
 
+                <div class="accessibility-measurement">
+                    ${displayRatio(focus)}:1
+                </div>
 
-    if (brandColorInput) {
-        brandColorInput.addEventListener("input", () => {
-            appliedPaletteName = null;
-            document.querySelectorAll(".palette-card").forEach(card => {
-                card.classList.remove("active");
-            });
+                <p class="${focus >= 3
+                ? 'audit-pass' : 'audit-review'}">
+                    ${focus >= 3
+                ? '✓ Meets 3:1 contrast target'
+                : 'Needs contrast improvement'}
+                </p>
 
-            document.querySelectorAll(".apply-palette-button").forEach(button => {
-                button.textContent = "Apply palette";
-                button.setAttribute("aria-pressed", "false");
-            });
+                <div class="accessibility-metrics">
+                    <div>
+                        <span>Contrast target</span>
+                        <strong>3:1</strong>
+                    </div>
+                    <div>
+                        <span>Outline width</span>
+                        <strong>3px</strong>
+                    </div>
+                </div>
 
-            customBrandColor = brandColorInput.value;
+                <p class="accessibility-description">
+                    Visible focus indicators help people navigate
+                    without a mouse. Check all adjacent colors
+                    and focus visibility manually.
+                </p>
 
-            const previewButton = preview.querySelector(".preview-button");
+            </div>
 
-            if (previewButton) {
-                previewButton.style.backgroundColor = brandColorInput.value;
-            }
+            <!-- BODY TEXT -->
 
+            <div class="accessibility-result-card">
 
-            if (brandColorHex) {
-                brandColorHex.textContent = brandColorInput.value.toUpperCase();
-            }
+                <h4>Body text & readability</h4>
 
-        });
-    }
+                <div class="accessibility-metrics">
+                    <div>
+                        <span>Font size</span>
+                        <strong>${s.fontSize}px</strong>
+                    </div>
+                    <div>
+                        <span>Line height</span>
+                        <strong>${s.lineHeight.toFixed(1)}</strong>
+                    </div>
+                </div>
 
-    /* RESET BRAND COLOR */
+                <p class="accessibility-description">
+                    Comfortable text sizing and spacing support
+                    readability. WCAG does not require a universal
+                    minimum font size.
+                </p>
 
-    const resetBrandColor = document.getElementById("reset-brand-color");
+            </div>
 
-    if (resetBrandColor) {
-        resetBrandColor.addEventListener("click", () => {
-            customBrandColor = null;
+            <!-- MOTION ACCESSIBILITY -->
 
-            const activeButton = document.querySelector(".aesthetic-button.active");
+            <div class="accessibility-result-card">
 
-            const primaryStyle = activeButton?.dataset.style || "editorial";
+                <h4>Motion accessibility</h4>
 
-            applyTheme(primaryStyle);
-        });
-    }
+                <div class="accessibility-measurement">
+                    ${reducedMotion
+                ? 'Reduced motion'
+                : 'Standard motion'}
+                </div>
 
-    /* NORTHSTAR — LIVE WCAG CONTRAST TESTING */
+                <p class="accessibility-description">
+                    Reduced motion supports people who are
+                    sensitive to animations and movement.
+                    System motion preferences are respected.
+                </p>
 
-    function cssColorToHex(color) {
-        const canvas = document.createElement("canvas");
+            </div>
 
-        canvas.width = 1;
-        canvas.height = 1;
+        </div>
 
-        const context = canvas.getContext("2d");
-
-        context.fillStyle = color;
-        context.fillRect(0, 0, 1, 1);
-
-        const rgb = context.getImageData(0, 0, 1, 1).data;
-
-        return "#" + Array.from(rgb)
-            .slice(0, 3)
-            .map(value => value.toString(16).padStart(2, "0"))
-            .join("")
-            .toUpperCase();
-    }
-
-    function updateWCAGResults() {
-
-        const results = document.getElementById("wcag-results");
-
-        if (!results) return;
-
-        const components = [
-            {
-                name: "Body text",
-                element: preview.querySelector("p"),
-                background: preview
-            },
-            {
-                name: "Primary button",
-                element: preview.querySelector(".preview-button")
-            },
-            {
-                name: "Secondary button",
-                element: preview.querySelector(".preview-secondary-button")
-            },
-            {
-                name: "Accent label",
-                element: preview.querySelector(".preview-accent-label")
-            }
-        ];
-
-        results.innerHTML = "";
-
-        components.forEach(component => {
-
-            if (!component.element) return;
-
-            const foreground = cssColorToHex(
-                getComputedStyle(component.element).color
-            );
-
-            const background = cssColorToHex(
-                getComputedStyle(
-                    component.background || component.element
-                ).backgroundColor
-            );
-
-            const ratio = getContrastRatio(foreground, background);
-
-            const passesAA = ratio >= 4.5;
-            const passesAAA = ratio >= 7;
-
-            const blackRatio = getContrastRatio(
-                "#000000", background
-            );
-
-            const whiteRatio = getContrastRatio(
-                "#FFFFFF", background
-            );
-
-
-            /* AESTHETIC-BASED ACCESSIBLE COLORS */
-
-            const aestheticColors = {
-                editorial: [
-                    "#382F2B", "#252525", "#FAF5EF"
-                ],
-                modern: [
-                    "#20324D", "#172033", "#F0F5FA"
-                ],
-                organic: [
-                    "#26392C", "#354035", "#F7F5EF"
-                ],
-                chic: [
-                    "#342B2B", "#49343D", "#FCF6F5"
-                ],
-                minimalist: [
-                    "#202020", "#332F2B", "#FAFAF8"
-                ]
-            };
-
-            const activeAesthetic = document.querySelector(
-                ".aesthetic-button.active"
-            )?.dataset.style || "editorial";
-
-
-
-            const secondaryAesthetic = secondarySelect?.value || "none";
-
-            const primaryCandidates =
-                aestheticColors[activeAesthetic] || [];
-
-            const secondaryCandidates =
-                aestheticColors[secondaryAesthetic] || [];
-
-            const candidates = [...new Set([
-                ...primaryCandidates,
-                ...secondaryCandidates
-            ])];
-
-            const accessibleMatch = candidates.find(color =>
-                getContrastRatio(color, background) >= 4.5
-            );
-
-            const recommendedColor = accessibleMatch ||
-                (blackRatio >= whiteRatio ? "#000000" : "#FFFFFF");
-
-            const recommendedRatio = getContrastRatio(
-                recommendedColor, background
-            );
-
-
-            const result = document.createElement("div");
-
-            result.className = "wcag-result";
-
-            result.innerHTML = `
-            <h4>${component.name}</h4>
-
-            <p>${foreground} on ${background}</p>
-
-            <strong>${ratio.toFixed(2)}:1</strong>
-
-            <p class="${passesAA ? "wcag-pass" : "wcag-fail"}">
-                AA: ${passesAA ? "Pass" : "Fail"}
-            </p>
-
-            <p class="${passesAAA ? "wcag-pass" : "wcag-fail"}">
-                AAA: ${passesAAA ? "Pass" : "Fail"}
-            </p>
-        `;
-
-            if (!passesAA) {
-
-                const recommendation = document.createElement("div");
-
-                recommendation.className = "wcag-recommendation";
-
-                recommendation.innerHTML = `
-        <h5>Recommended improvement</h5>
-
-        <p>
-         Try ${recommendedColor} as your text color.
-        </p>
-
-        <p>
-            Improved contrast:
-            ${recommendedRatio.toFixed(2)}:1
-        </p>
     `;
-                const comparison = document.createElement("div");
-
-                comparison.className = "wcag-comparison";
-
-                comparison.innerHTML = `
-    <div class="wcag-comparison-item">
-
-        <span>Before</span>
-
-        <div class="wcag-comparison-sample"
-             style="background-color: ${background};
-                    color: ${foreground};">
-            Sample text
-        </div>
-
-        <p>${ratio.toFixed(2)}:1</p>
-
-        <p class="wcag-fail">AA: Fail</p>
-
-    </div>
-
-    <div class="wcag-comparison-item">
-
-        <span>After</span>
-
-        <div class="wcag-comparison-sample"
-             style="background-color: ${background};
-                    color: ${recommendedColor};">
-            Sample text
-        </div>
-
-        <p>${recommendedRatio.toFixed(2)}:1</p>
-
-        <p class="wcag-pass">AA: Pass</p>
-
-    </div>
-`;
-
-                recommendation.appendChild(comparison);
-
-
-                const fixButton = document.createElement("button");
-
-                fixButton.type = "button";
-
-                fixButton.className = "wcag-fix-button";
-
-                fixButton.textContent = "Apply recommended color";
-
-
-                fixButton.addEventListener("click", () => {
-
-                    component.element.style.color = recommendedColor;
-
-                    appliedPaletteName = null;
-
-                    document.querySelectorAll(".palette-card").forEach(card => {
-                        card.classList.remove("active");
-                    });
-
-                    document.querySelectorAll(".apply-palette-button").forEach(button => {
-
-                        button.textContent = "Apply palette";
-
-                        button.setAttribute("aria-pressed", "false");
-
-                    });
-
-                });
-
-
-                recommendation.appendChild(fixButton);
-
-                result.appendChild(recommendation);
-            }
-
-            results.appendChild(result);
-
-        });
     }
-
-    /* AUTOMATIC CONTRAST UPDATES */
-
-    const wcagObserver = new MutationObserver(updateWCAGResults);
-
-    wcagObserver.observe(preview, {
-        attributes: true,
-        subtree: true,
-        attributeFilter: ["style"]
-    });
-
-    updateWCAGResults();
-
-    /* NORTHSTAR — PALETTE FILTER INTERACTION */
-
-    const paletteFilter = document.getElementById("palette-filter");
-
-    if (paletteFilter) {
-
-        paletteFilter.addEventListener("change", () => {
-
-            const activeButton = document.querySelector(
-                ".aesthetic-button.active"
-            );
-
-            const activeAesthetic =
-                activeButton?.dataset.style || "editorial";
-
-            renderPalettes(activeAesthetic);
-
-        });
-
+    function renderExport() {
+        const c = current(), s = settings(); const values = { ...c, fontFamily: s.fontFamily, fontSize: s.fontSize + 'px', headingSize: s.headingSize + 'px', lineHeight: s.lineHeight, spacing: s.spacing + 'px', radius: s.radius + 'px', targetSize: s.targetSize + 'px', motionDuration: s.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches ? '0ms' : '200ms' };
+        const kebab = k => k.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+        $('export-code').value = $('export-format').value === 'json' ? JSON.stringify({ name: 'Northstar', mode: mode(), tokens: values }, null, 2) : ':root {\n' + Object.entries(values).map(([k, v]) => '  --ns-' + kebab(k) + ': ' + v + ';').join('\n') + '\n}';
     }
+    function chooseAesthetic(name) { aesthetic = name; active = null; custom = null; corrections = { light: {}, dark: {} }; $('radius').value = parseInt(themes[name].radius); document.querySelectorAll('.aesthetic-button').forEach(b => { const yes = b.dataset.style === name; b.classList.toggle('active', yes); b.setAttribute('aria-pressed', String(yes)); }); renderPreview(); renderPalettes(); }
+    document.querySelectorAll('.aesthetic-button').forEach(b => b.onclick = () => chooseAesthetic(b.dataset.style));
+    secondarySelect.onchange = () => chooseAesthetic(aesthetic);
+    $('blend-weight').oninput = () => { if (active?.isHybrid) { const p = paletteLibrary[aesthetic].find(x => x.name === active.primarySource), q = paletteLibrary[secondary()]?.find(x => x.name === active.secondarySource); active = p && q ? generateHybridPalette(p, q, weight()) : null; } custom = null; corrections = { light: {}, dark: {} }; renderPreview(); renderPalettes(); };
+    $('theme-mode').onchange = () => { renderPreview(); renderPalettes(); };
+    $('brand-color').oninput = e => setBrand(e.target.value); $('brand-color').onchange = e => remember(e.target.value);
+    $('reset-brand-color').onclick = () => chooseAesthetic(aesthetic);
+    $('generate-harmony').onclick = () => { harmony = makeHarmony(current().primary, $('harmony-type').value); resetFilters(); $('palette-kind').value = 'harmony'; renderPalettes(); };
+    for (const [selector, key] of [['.temperature-button', 'temperature'], ['.mood-button', 'mood']]) document.querySelectorAll(selector).forEach(b => b.onclick = () => { if (key === 'temperature') selectedTemperature = b.dataset[key]; else selectedMood = b.dataset[key]; syncFilters(); renderPalettes(); });
+    for (const id of ['palette-filter', 'palette-kind']) $(id).onchange = renderPalettes;
+    for (const id of ['device', 'font-choice', 'font-size', 'heading-size', 'line-height', 'spacing', 'radius', 'target-size', 'component-state', 'reduce-motion']) $(id).addEventListener('input', () => { renderPreview(); if (id === 'heading-size') renderPalettes(); });
+    function errorState(show) { $('demo-error').hidden = !show; $('demo-email').setAttribute('aria-invalid', String(show)); }
+    $('show-error').onchange = e => errorState(e.target.checked);
+    $('demo-form').onsubmit = e => { e.preventDefault(); const valid = $('demo-email').validity.valid; errorState(!valid); $('show-error').checked = !valid; $('demo-message').textContent = valid ? '✓ Success! Demo only; no information was sent.' : ''; if (!valid) $('demo-email').focus(); };
+    $('demo-email').oninput = () => {
+        $('demo-message').textContent = '';
+        if ($('demo-email').validity.valid) {
+            errorState(false);
+            $('show-error').checked = false;
+        }
+    };
+    for (const id of ['demo-primary', 'demo-secondary']) $(id).onclick = () => { $('demo-message').textContent = 'Demo action activated. No external action was taken.'; };
+    preview.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { $('active-palette').textContent = 'Preview button activated · ' + (active || defaults()).name; });
+    function progress() { const all = [...document.querySelectorAll('#manual-checks input')]; $('check-progress').textContent = `${all.filter(x => x.checked).length} of ${all.length} manually reviewed`; }
+    $('manual-checks').onchange = progress;
+    $('export-format').onchange = renderExport;
+    $('copy-tokens').onclick = async () => { try { await navigator.clipboard.writeText($('export-code').value); $('export-status').textContent = 'Copied to clipboard.'; } catch (e) { $('export-code').focus(); $('export-code').select(); $('export-status').textContent = 'Clipboard unavailable. Press Cmd+C or Ctrl+C to copy.'; } };
+    $('download-tokens').onclick = () => { const json = $('export-format').value === 'json'; const url = URL.createObjectURL(new Blob([$('export-code').value], { type: json ? 'application/json' : 'text/css' })); const a = document.createElement('a'); a.href = url; a.download = 'northstar-tokens.' + (json ? 'json' : 'css'); a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); $('export-status').textContent = 'Token download requested.'; };
+    $('reset-all').onclick = () => { $('fit-preview').checked = true; setView('experience'); for (const [id, v] of Object.entries({ 'secondary-aesthetic': 'none', 'blend-weight': '75', 'theme-mode': 'light', 'device': 'desktop', 'font-choice': 'aesthetic', 'font-size': '16', 'heading-size': '32', 'line-height': '1.6', 'spacing': '16', 'target-size': '44', 'component-state': 'default', 'harmony-type': 'analogous', 'export-format': 'css' })) $(id).value = v; for (const id of ['reduce-motion', 'show-error']) $(id).checked = false; document.querySelectorAll('#manual-checks input').forEach(x => x.checked = false); $('demo-email').value = ''; $('demo-message').textContent = ''; $('export-status').textContent = ''; errorState(false); harmony = null; resetFilters(); progress(); chooseAesthetic('editorial'); };
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => renderPreview());
+    renderHistory(); progress(); chooseAesthetic('editorial');
+});
 
-    /* NORTHSTAR — TEMPERATURE INTERACTION */
+/* ========================================
+   CASE STUDY — EXPANDABLE SCREENSHOTS
+======================================== */
 
-    const temperatureButtons = document.querySelectorAll(
-        ".temperature-button"
+document.querySelectorAll(".nsc-screenshot img").forEach((img) => {
+    if (img.closest("a")) return;
+
+    const link = document.createElement("a");
+
+    link.href = img.src;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "nsc-image-link";
+
+    link.setAttribute(
+        "aria-label",
+        `View full-size image: ${img.alt} (opens in a new tab)`
     );
 
-    temperatureButtons.forEach(button => {
+    img.parentNode.insertBefore(link, img);
+    link.appendChild(img);
 
-        button.addEventListener("click", () => {
 
-            selectedTemperature = button.dataset.temperature;
+    const hint = document.createElement("span");
+    hint.className = "nsc-image-hint";
+    hint.setAttribute("aria-hidden", "true");
 
-            temperatureButtons.forEach(item => {
+    hint.innerHTML = `
+    <svg width="18" height="18"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3
+                 M16 3h3a2 2 0 0 1 2 2v3
+                 M21 16v3a2 2 0 0 1-2 2h-3
+                 M8 21H5a2 2 0 0 1-2-2v-3"/>
+    </svg>
+`;
 
-                const isSelected =
-                    item.dataset.temperature === selectedTemperature;
-
-                item.classList.toggle("active", isSelected);
-
-                item.setAttribute(
-                    "aria-pressed",
-                    String(isSelected)
-                );
-
-            });
-
-            const activeAesthetic = document.querySelector(
-                ".aesthetic-button.active"
-            )?.dataset.style || "editorial";
-
-            renderPalettes(activeAesthetic);
-
-        });
-
-    });
-
-    /* NORTHSTAR — MOOD INTERACTION */
-
-    const moodButtons = document.querySelectorAll(".mood-button");
-
-    moodButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            selectedMood = button.dataset.mood;
-
-            moodButtons.forEach(item => {
-
-                const isSelected =
-                    item.dataset.mood === selectedMood;
-
-                item.classList.toggle("active", isSelected);
-
-                item.setAttribute(
-                    "aria-pressed",
-                    String(isSelected)
-                );
-
-            });
-
-            const activeAesthetic = document.querySelector(
-                ".aesthetic-button.active"
-            )?.dataset.style || "editorial";
-
-            renderPalettes(activeAesthetic);
-
-        });
-
-    });
-
-    applyTheme("editorial");
-
-    if (recentColors.length > 0) {
-        addRecentColor(recentColors[0]);
-    }
+    link.appendChild(hint);
 
 });

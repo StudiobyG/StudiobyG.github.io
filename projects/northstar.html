@@ -1,71 +1,189 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Northstar | Adaptive Design System</title>
-
-    <link rel="stylesheet" href="../assets/CSS/style.css">
-    <link rel="stylesheet" href="northstar.css">
+    <link href="../assets/CSS/style.css" rel="stylesheet" />
+    <link href="northstar.css" rel="stylesheet" />
 </head>
 
 <body>
-
     <header>
         <a href="../index.html">← Back to Studio by G</a>
     </header>
-
     <main>
-
         <section class="northstar-hero">
             <p>ADAPTIVE DESIGN SYSTEM</p>
-
             <h1>Northstar</h1>
-
             <h2>Design with freedom. Build for everyone.</h2>
-
             <p>
                 An adaptive design system that brings together
                 visual creativity, accessibility, and scalable
                 components to create thoughtful digital experiences.
             </p>
+            <div class="ns-hero-actions"><a class="ns-hero-primary" href="#studios">
+                    Explore Northstar
+
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M12 4v16" />
+                        <path d="m5 13 7 7 7-7" />
+
+                    </svg>
+                </a></div>
         </section>
 
         <section class="northstar-studios" id="studios">
 
             <div class="studios-heading">
                 <p>EXPLORE NORTHSTAR</p>
+
                 <h2>Design without limitations.</h2>
+
                 <p>
-                    Two connected studios that make creating
-                    beautiful, accessible digital experiences easier.
+                    Explore, refine, validate, and implement beautiful
+                    accessible digital experiences in one connected workspace.
                 </p>
             </div>
 
             <div class="studios-grid">
 
-                <article class="studio-card">
-                    <span>01 / COLOR STUDIO</span>
-                    <h3>Find your visual direction.</h3>
-                    <p>
-                        Explore design aesthetics, generate harmonious
-                        color palettes, and create accessible themes
-                        that reflect your brand.
-                    </p>
-                    <span class="studio-status">Coming soon</span>
-                </article>
+                <!-- 01 / COLOR STUDIO -->
 
                 <article class="studio-card">
-                    <span>02 / ACCESSIBILITY STUDIO</span>
-                    <h3>Design for everyone.</h3>
+
+                    <svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="M12 3a9 9 0 1 0 0 18h1.5a1.5 1.5 0 0 0 0-3
+                    1.5 1.5 0 0 1 0-3H17a4 4 0 0 0 4-4
+                    c0-4.4-4-8-9-8Z" />
+
+                        <circle cx="7.5" cy="11" r=".75" />
+                        <circle cx="10" cy="6.5" r=".75" />
+                        <circle cx="15" cy="6.5" r=".75" />
+                        <circle cx="18" cy="10" r=".75" />
+
+                    </svg>
+
+                    <span class="studio-number">
+                        01 / COLOR STUDIO
+                    </span>
+
+                    <h3>Find your visual direction.</h3>
+
                     <p>
-                        Preview responsive components, explore
-                        accessibility settings, and test how
-                        your designs work across different experiences.
+                        Explore aesthetics, generate harmonious palettes,
+                        and create expressive color systems.
                     </p>
-                    <span class="studio-status">Coming soon</span>
+
+                    <a class="studio-status" href="#color-studio">
+                        Explore colors <span aria-hidden="true">→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- 02 / ACCESSIBILITY STUDIO -->
+
+                <article class="studio-card">
+
+                    <svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <circle cx="12" cy="4" r="2" />
+                        <path d="M5 9l7 2 7-2" />
+                        <path d="M12 6v9" />
+                        <path d="m12 15-4 7" />
+                        <path d="m12 15 4 7" />
+
+                    </svg>
+
+                    <span class="studio-number">
+                        02 / ACCESSIBILITY STUDIO
+                    </span>
+
+                    <h3>Design for everyone.</h3>
+
+                    <p>
+                        Evaluate contrast, typography, focus states,
+                        and accessibility considerations.
+                    </p>
+
+                    <a class="studio-status" href="#accessibility-studio">
+                        Explore accessibility <span aria-hidden="true">→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- 03 / DESIGN SYSTEM EXPORT -->
+
+                <article class="studio-card">
+
+                    <svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <path d="m8 6-6 6 6 6" />
+                        <path d="m16 6 6 6-6 6" />
+                        <path d="m14 4-4 16" />
+
+                    </svg>
+
+                    <span class="studio-number">
+                        03 / DESIGN SYSTEM EXPORT
+                    </span>
+
+                    <h3>From design to development.</h3>
+
+                    <p>
+                        Transform your design decisions into reusable
+                        CSS variables and JSON tokens for seamless
+                        implementation.
+                    </p>
+
+                    <a class="studio-status" href="#design-export">
+                        Explore tokens <span aria-hidden="true">→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- 04 / DESIGN PROCESS -->
+
+                <article class="studio-card">
+
+                    <svg class="studio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                        <rect x="3" y="3" width="6" height="6" rx="1" />
+                        <path d="M6 9v6a3 3 0 0 0 3 3h6" />
+                        <rect x="15" y="15" width="6" height="6" rx="1" />
+                        <rect x="15" y="3" width="6" height="6" rx="1" />
+                        <path d="M9 6h6" />
+
+                    </svg>
+
+                    <span class="studio-number">
+                        04 / DESIGN PROCESS
+                    </span>
+
+                    <h3>A system, not just a palette.</h3>
+
+                    <p>
+                        Discover the design rationale, accessibility
+                        considerations, and systems thinking behind
+                        Northstar's adaptive design experience.
+                    </p>
+
+                    <a class="studio-status" href="#northstar-process">
+                        Explore the process <span aria-hidden="true">→</span>
+                    </a>
+
                 </article>
 
             </div>
@@ -73,327 +191,1128 @@
         </section>
 
         <!-- NORTHSTAR COLOR STUDIO -->
-
         <section class="northstar-color-studio" id="color-studio">
-
             <div class="color-studio-heading">
                 <p>01 / NORTHSTAR COLOR STUDIO</p>
-
                 <h2>Find your visual identity.</h2>
-
                 <p>
                     Explore aesthetics, discover harmonious colors,
                     and create a visual language that feels uniquely yours.
                 </p>
             </div>
-
             <div class="color-studio-workspace">
-
                 <div class="color-studio-controls">
-
                     <h3>Choose your aesthetic</h3>
-
                     <p>
                         Select a visual direction to begin exploring
                         your design system.
                     </p>
-
-                    <div class="aesthetic-options" role="group" aria-label="Choose an aesthetic">
-
-                        <button type="button" class="aesthetic-button active" data-style="editorial"
-                            aria-pressed="true">
+                    <div aria-label="Choose an aesthetic" class="aesthetic-options" role="group">
+                        <button aria-pressed="true" class="aesthetic-button active" data-style="editorial"
+                            type="button">
                             Editorial
                         </button>
-
-                        <button type="button" class="aesthetic-button" data-style="modern" aria-pressed="false">
+                        <button aria-pressed="false" class="aesthetic-button" data-style="modern" type="button">
                             Modern
                         </button>
-
-                        <button type="button" class="aesthetic-button" data-style="organic" aria-pressed="false">
+                        <button aria-pressed="false" class="aesthetic-button" data-style="organic" type="button">
                             Organic
                         </button>
-                        <button type="button" class="aesthetic-button" data-style="chic" aria-pressed="false">
+                        <button aria-pressed="false" class="aesthetic-button" data-style="chic" type="button">
                             Chic
                         </button>
-
-                        <button type="button" class="aesthetic-button" data-style="minimalist" aria-pressed="false">
+                        <button aria-pressed="false" class="aesthetic-button" data-style="minimalist" type="button">
                             Minimalist
                         </button>
-
                     </div>
-
                     <!-- SECONDARY AESTHETIC -->
-
                     <div class="aesthetic-blend">
-
                         <label for="secondary-aesthetic">
                             Combine with another aesthetic
                         </label>
-
                         <p>
                             Add a second style to create a unique
                             visual direction.
                         </p>
-
                         <select id="secondary-aesthetic">
-
                             <option value="none">
                                 No additional style
                             </option>
-
                             <option value="editorial">
                                 Editorial
                             </option>
-
                             <option value="modern">
                                 Modern
                             </option>
-
                             <option value="organic">
                                 Organic
                             </option>
-
                             <option value="chic">
                                 Chic
                             </option>
-
                             <option value="minimalist">
                                 Minimalist
                             </option>
-
                         </select>
-
+                        <div class="ns-field"><label for="blend-weight">Primary aesthetic strength <output
+                                    id="blend-value">75%</output></label><input id="blend-weight" max="100" min="0"
+                                step="5" type="range" value="75" />
+                            <p>Hybrid colors use RGB interpolation. Select a generated palette to apply it.</p>
+                        </div>
+                        <div class="ns-field"><label for="theme-mode">Preview appearance</label><select id="theme-mode">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                            </select></div>
                         <!-- NORTHSTAR — COLOR TEMPERATURE -->
-
                         <div class="color-temperature-control">
-
                             <h4>Color temperature</h4>
-
                             <p>
                                 Choose the overall warmth or coolness
                                 of your color palette.
                             </p>
-
                             <div class="temperature-options">
-
-                                <button type="button" class="temperature-button active" data-temperature="any"
-                                    aria-pressed="true">
+                                <button aria-pressed="true" class="temperature-button active" data-temperature="any"
+                                    type="button">
                                     Any
                                 </button>
-
-                                <button type="button" class="temperature-button" data-temperature="warm"
-                                    aria-pressed="false">
+                                <button aria-pressed="false" class="temperature-button" data-temperature="warm"
+                                    type="button">
                                     Warm
                                 </button>
-
-                                <button type="button" class="temperature-button" data-temperature="cool"
-                                    aria-pressed="false">
+                                <button aria-pressed="false" class="temperature-button" data-temperature="cool"
+                                    type="button">
                                     Cool
                                 </button>
-
-                                <button type="button" class="temperature-button" data-temperature="neutral"
-                                    aria-pressed="false">
+                                <button aria-pressed="false" class="temperature-button" data-temperature="neutral"
+                                    type="button">
                                     Neutral
                                 </button>
-
                             </div>
-
                         </div>
-
                         <!-- NORTHSTAR — COLOR MOOD -->
-
                         <div class="color-mood-control">
-
                             <h4 id="color-mood-heading">Color mood</h4>
-
                             <p>
                                 Choose the personality and emotional
                                 character of your color palette.
                             </p>
-
-                            <div class="mood-options" role="group" aria-labelledby="color-mood-heading">
-
-                                <button type="button" class="mood-button active" data-mood="any" aria-pressed="true">
+                            <div aria-labelledby="color-mood-heading" class="mood-options" role="group">
+                                <button aria-pressed="true" class="mood-button active" data-mood="any" type="button">
                                     Any
                                 </button>
-
-                                <button type="button" class="mood-button" data-mood="soft" aria-pressed="false">
+                                <button aria-pressed="false" class="mood-button" data-mood="soft" type="button">
                                     Soft
                                 </button>
-
-                                <button type="button" class="mood-button" data-mood="muted" aria-pressed="false">
+                                <button aria-pressed="false" class="mood-button" data-mood="muted" type="button">
                                     Muted
                                 </button>
-
-                                <button type="button" class="mood-button" data-mood="pastel" aria-pressed="false">
+                                <button aria-pressed="false" class="mood-button" data-mood="pastel" type="button">
                                     Pastel
                                 </button>
-
-                                <button type="button" class="mood-button" data-mood="vibrant" aria-pressed="false">
+                                <button aria-pressed="false" class="mood-button" data-mood="vibrant" type="button">
                                     Vibrant
                                 </button>
-
-                                <button type="button" class="mood-button" data-mood="bold" aria-pressed="false">
+                                <button aria-pressed="false" class="mood-button" data-mood="bold" type="button">
                                     Bold
                                 </button>
-
-                                <button type="button" class="mood-button" data-mood="earthy" aria-pressed="false">
+                                <button aria-pressed="false" class="mood-button" data-mood="earthy" type="button">
                                     Earthy
                                 </button>
-
                             </div>
-
                         </div>
-
                         <!-- CUSTOM BRAND COLOR -->
-
                         <div class="brand-color-control">
-
                             <label for="brand-color">
                                 Primary brand color
                             </label>
-
                             <p>
                                 Customize your brand's primary color.
                             </p>
-
-                            <input type="color" id="brand-color" value="#252525">
-
-                            <output id="brand-color-hex" for="brand-color">#252525</output>
-
-                            <button type="button" id="reset-brand-color" class="reset-brand-color">
+                            <input id="brand-color" type="color" value="#252525" />
+                            <output for="brand-color" id="brand-color-hex">#252525</output>
+                            <button class="reset-brand-color" id="reset-brand-color" type="button">
                                 Reset to aesthetic default
                             </button>
-
-
+                            <div class="ns-field"><label for="harmony-type">Brand color harmony</label><select
+                                    id="harmony-type">
+                                    <option value="analogous">Analogous</option>
+                                    <option value="complementary">Complementary</option>
+                                    <option value="triadic">Triadic</option>
+                                    <option value="monochromatic">Monochromatic</option>
+                                </select><button class="ns-action" id="generate-harmony" type="button">Generate harmony
+                                    palette</button></div>
                             <!-- RECENT BRAND COLORS -->
-
                             <div class="color-history">
                                 <h4>Recent colors</h4>
-
                                 <p>
                                     Your recently selected brand colors will appear here.
                                 </p>
-
-                                <div id="color-history-swatches" class="color-history-swatches">
+                                <div class="color-history-swatches" id="color-history-swatches">
                                 </div>
                             </div>
-
-
                             <!-- SUGGESTED COLOR PALETTES -->
-
                             <div class="suggested-palettes">
-
                                 <h4>Suggested color palettes</h4>
-
                                 <p>
                                     Discover harmonious color combinations inspired
                                     by your selected aesthetics.
                                 </p>
-
                                 <!-- PALETTE ACCESSIBILITY FILTER -->
-
                                 <div class="palette-filter">
-
                                     <label for="palette-filter">
                                         Filter by accessibility
                                     </label>
-
                                     <select id="palette-filter">
-
                                         <option value="all">
                                             All palettes
                                         </option>
-
                                         <option value="passing">
                                             Passing all AA contrast checks
                                         </option>
-
                                         <option value="needs-improvement">
                                             Needs contrast improvement
                                         </option>
-
+                                    </select><label for="palette-kind">Palette source</label><select id="palette-kind">
+                                        <option value="all">All sources</option>
+                                        <option value="curated">Curated</option>
+                                        <option value="hybrid">Hybrid</option>
+                                        <option value="harmony">Brand harmony</option>
                                     </select>
-
+                                    <p id="palette-count" role="status"></p>
                                 </div>
-
-                                <div id="palette-suggestions" class="palette-suggestions">
+                                <div class="palette-suggestions" id="palette-suggestions">
                                 </div>
-
                             </div>
-
-
                         </div>
-
                     </div>
-
                 </div>
-
                 <div class="color-studio-preview">
-
                     <p class="preview-label">LIVE DESIGN PREVIEW</p>
-
                     <div class="brand-preview" id="brand-preview">
-
                         <p>YOUR BRAND EXPERIENCE</p>
-
                         <h3>Designed with intention.</h3>
-
                         <p>
                             Beautiful experiences begin with
                             thoughtful design decisions.
                         </p>
-
-                        <span class="preview-button">
+                        <button class="preview-button" data-demo="true" type="button">
                             Explore more
-                        </span>
-
-                        <span class="preview-secondary-button">Learn more</span>
-
+                        </button>
+                        <button class="preview-secondary-button" data-demo="true" type="button">Learn more</button>
                         <div class="preview-feature-card">
                             <span class="preview-accent-label">Featured</span>
-
                             <h4>Thoughtful by design.</h4>
-
                             <p>
                                 Creating meaningful experiences through
                                 clarity, consistency, and accessibility.
                             </p>
                         </div>
-
                         <!-- WCAG CONTRAST CHECKER -->
 
-                        <section class="wcag-checker">
-
-                            <div class="wcag-header">
-                                <span class="wcag-eyebrow">ACCESSIBILITY</span>
-
-                                <h3>Color contrast checker</h3>
-
-                                <p>
-                                    Evaluate your color combinations against
-                                    WCAG 2.2 accessibility guidelines.
-                                </p>
-                            </div>
-
-                            <div id="wcag-results" class="wcag-results" aria-live="polite">
-                            </div>
-
-                            <p class="wcag-note">
-                                Contrast testing is one part of creating
-                                an accessible digital experience.
+                    </div>
+                    <p class="ns-caption" id="active-palette" role="status"></p>
+                    <section class="wcag-checker">
+                        <div class="wcag-header">
+                            <span class="wcag-eyebrow">ACCESSIBILITY</span>
+                            <h3>Color contrast checker</h3>
+                            <p>
+                                Evaluate your color combinations against
+                                WCAG 2.2 accessibility guidelines.
                             </p>
+                        </div>
+                        <div aria-live="polite" class="wcag-results" id="wcag-results">
+                        </div>
+                        <p class="wcag-note">
+                            Contrast testing is one part of creating
+                            an accessible digital experience.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </section>
+        <section class="northstar-color-studio" id="accessibility-studio">
+            <div class="color-studio-heading">
+                <p>02 / NORTHSTAR ACCESSIBILITY STUDIO</p>
+                <h2>Design for everyone.</h2>
+                <p>Explore how your current design tokens affect readability, interaction and responsive components.</p>
+            </div>
+            <div class="ns-lab">
+                <div class="ns-panel">
+                    <h3>Component playground</h3>
+                    <div class="ns-field"><label for="device">Preview viewport</label><select id="device">
+                            <option value="desktop">Desktop · 1200px</option>
+                            <option value="tablet">Tablet · 768px</option>
+                            <option value="mobile">Mobile · 375px</option>
+                        </select></div>
+                    <div class="ns-field"><label for="font-choice">Typography</label><select id="font-choice">
+                            <option value="aesthetic">Aesthetic default</option>
+                            <option value="sans">DM Sans</option>
+                            <option value="serif">Playfair Display</option>
+                            <option value="system">System sans-serif</option>
+                        </select></div>
+                    <div class="ns-field"><label for="font-size">Body text <output
+                                id="font-size-value"></output></label><input id="font-size" max="24" min="12"
+                            type="range" value="16" /></div>
+                    <div class="ns-field"><label for="heading-size">Heading <output
+                                id="heading-size-value"></output></label><input id="heading-size" max="48" min="18"
+                            type="range" value="32" /></div>
+                    <div class="ns-field"><label for="line-height">Line height <output
+                                id="line-height-value"></output></label><input id="line-height" max="2" min="1.2"
+                            step="0.1" type="range" value="1.6" /></div>
+                    <div class="ns-field"><label for="spacing">Spacing <output
+                                id="spacing-value"></output></label><input id="spacing" max="32" min="8" step="4"
+                            type="range" value="16" /></div>
+                    <div class="ns-field"><label for="radius">Corner radius <output
+                                id="radius-value"></output></label><input id="radius" max="32" min="0" type="range"
+                            value="3" /></div>
+                    <div class="ns-field"><label for="target-size">Button minimum size <output
+                                id="target-size-value"></output></label><input id="target-size" max="56" min="20"
+                            step="4" type="range" value="44" /></div>
+                    <div class="ns-field"><label for="component-state">Button state</label><select id="component-state">
+                            <option value="default">Default</option>
+                            <option value="hover">Hover</option>
+                            <option value="focus">Focus</option>
+                            <option value="active">Pressed</option>
+                            <option value="disabled">Disabled</option>
+                        </select></div><label class="ns-check"><input id="reduce-motion" type="checkbox" /> Reduce
+                        preview motion</label><label class="ns-check"><input id="show-error" type="checkbox" /> Show
+                        validation error</label><button class="ns-action" id="reset-all" type="button">Reset all
+                        settings</button>
+                </div>
+                <div class="ns-panel ns-preview-panel">
+                    <div class="ns-preview-heading" id="live-component-preview">
+                        <p class="ns-eyebrow">INTERACTIVE WORKSPACE</p>
+                        <h3>Live component preview</h3>
+                        <p class="ns-caption">Explore a complete experience or inspect the individual components using
+                            the same live tokens.</p>
+                    </div>
+                    <div class="ns-workspace">
+                        <div class="ns-toolbar">
+                            <div class="ns-segment" role="group" aria-label="Preview mode"><button type="button"
+                                    data-view="experience" aria-pressed="true">Experience</button><button type="button"
+                                    data-view="components" aria-pressed="false">Components</button></div>
+                            <div class="ns-segment ns-devices" role="group" aria-label="Preview device"><button
+                                    type="button" data-device="desktop" aria-pressed="true"><svg viewBox="0 0 24 24"
+                                        width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"
+                                        aria-hidden="true">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                                        <path d="M8 21h8m-4-4v4" />
+                                    </svg><span>Desktop</span></button><button type="button" data-device="tablet"
+                                    aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                        stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                        <rect x="5" y="2" width="14" height="20" rx="2" />
+                                        <path d="M11 18h2" />
+                                    </svg><span>Tablet</span></button><button type="button" data-device="mobile"
+                                    aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none"
+                                        stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                        <rect x="7" y="2" width="10" height="20" rx="2" />
+                                        <path d="M11 18h2" />
+                                    </svg><span>Mobile</span></button></div>
+                            <label class="ns-fit"><input type="checkbox" id="fit-preview" checked> Fit to screen</label>
+                        </div>
+                        <div class="ns-canvas-meta"><span>LIVE CANVAS</span><span id="preview-meta"></span></div>
+                        <div aria-label="Scrollable component viewport" class="ns-viewport-scroll" role="region"
+                            tabindex="0">
+                            <div class="ns-preview-frame" id="preview-frame">
+                                <div class="ns-demo" id="component-preview" data-view="experience">
+                                    <div class="ns-demo-masthead"><strong>Forma<span
+                                                aria-hidden="true">.</span></strong><span>DESIGN FOR EVERYDAY
+                                            LIFE</span></div>
+                                    <div class="ns-demo-layout">
+                                        <section class="ns-demo-intro" aria-labelledby="demo-heading">
+                                            <p class="ns-specimen-label">01 / TYPOGRAPHY &amp; BUTTONS</p>
+                                            <span class="ns-accent">New collection</span>
+                                            <h4 id="demo-heading">Make room for possibility.</h4>
+                                            <p id="demo-body">Thoughtful design makes everyday experiences easier to
+                                                navigate, understand, and enjoy.</p>
+                                            <div class="ns-demo-actions"><button class="ns-primary" id="demo-primary"
+                                                    type="button">Get started <span
+                                                        aria-hidden="true">↗</span></button><button class="ns-secondary"
+                                                    id="demo-secondary" type="button">Learn more</button></div>
+                                            <div class="ns-demo-art" aria-hidden="true">
+                                                <span></span><span></span><span></span>
+                                            </div>
+                                        </section>
+                                        <div class="ns-demo-features">
+                                            <p class="ns-specimen-label">02 / CARDS &amp; BADGES</p>
+                                            <article><span class="ns-feature-icon" aria-hidden="true">✳</span>
+                                                <h5>Thoughtful by design.</h5>
+                                                <p>Built with clarity and consistency.</p>
+                                            </article>
+                                            <article><span class="ns-feature-icon" aria-hidden="true">◎</span>
+                                                <h5>Made for everyone.</h5>
+                                                <p>Inclusive by intention.</p>
+                                            </article>
+                                        </div>
+                                        <div class="ns-demo-card">
+                                            <p class="ns-specimen-label">03 / FORM &amp; VALIDATION</p><span
+                                                class="ns-accent">Featured</span>
+                                            <h5>Stay connected.</h5>
+                                            <p>Discover a more inclusive experience.</p>
+                                            <form id="demo-form" novalidate><label for="demo-email">Email
+                                                    address</label><input aria-describedby="demo-error" id="demo-email"
+                                                    placeholder="you@example.com" required type="email">
+                                                <p hidden id="demo-error">Enter a valid email address.</p><button
+                                                    class="ns-primary" type="submit">Subscribe</button>
+                                            </form>
+                                            <p id="demo-message" role="status"></p>
+                                        </div>
+                                        <div class="ns-demo-alert" role="note">
+                                            <p class="ns-specimen-label">04 / STATUS MESSAGE</p><strong>ⓘ &nbsp;
+                                                Information</strong>
+                                            <p>Important updates include text, not color alone.</p>
+                                        </div>
+                                    </div>
+                                    <div class="ns-demo-footer"><span>FORMA / SAMPLE EXPERIENCE</span><span>Powered by
+                                            your design tokens</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="ns-canvas-footer" id="preview-scale"></p>
+                    </div>
+                    <h4 class="ns-results-heading">Accessibility measurements</h4>
+                    <p class="ns-caption">Measurements use the unscaled CSS viewport. Review the actual-size view for
+                        interaction testing.</p>
+                    <div class="ns-audit" id="access-results"></div>
+                    <h4>Manual accessibility checklist</h4>
+                    <p class="ns-caption">Use Tab and Shift+Tab to navigate, Enter or Space to activate buttons. These
+                        checks require human review.</p>
+                    <div id="manual-checks"><label class="ns-check"><input type="checkbox" />Keyboard order is
+                            logical</label><label class="ns-check"><input type="checkbox" />Focus is visible and not
+                            obscured</label><label class="ns-check"><input type="checkbox" />Screen reader labels and
+                            announcements make sense</label><label class="ns-check"><input type="checkbox" />Content
+                            works at 200% zoom and narrow widths</label><label class="ns-check"><input
+                                type="checkbox" />Errors are understandable without color</label><label
+                            class="ns-check"><input type="checkbox" />Motion preferences are respected</label></div>
+                    <p id="check-progress" role="status"></p>
+                </div>
+            </div>
+        </section>
+        <section class="northstar-color-studio" id="design-export">
+            <div class="color-studio-heading">
+                <p>03 / DESIGN SYSTEM EXPORT</p>
+                <h2>From exploration to implementation.</h2>
+                <p>Reuse your current design decisions in your own projects.</p>
+            </div>
+            <div class="ns-panel ns-export-panel">
+                <p class="ns-eyebrow">DEVELOPER HANDOFF</p>
+                <h3>Reusable design tokens</h3>
+                <p class="ns-caption">Your current settings, ready to copy or download.</p><label
+                    for="export-format">Export format</label><select id="export-format">
+                    <option value="css">CSS custom properties</option>
+                    <option value="json">JSON design tokens</option>
+                </select><label for="export-code">Generated code</label><textarea id="export-code" readonly="" rows="15"
+                    spellcheck="false"></textarea>
+                <div class="ns-demo-actions"><button class="ns-action" id="copy-tokens" type="button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="8" y="8" width="12" height="12" rx="2" />
+                            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                        </svg>
+                        Copy code
+                    </button>
 
-                        </section>
+                    <button class="ns-action" id="download-tokens" type="button">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v12" />
+                            <path d="m7 10 5 5 5-5" />
+                            <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+                        </svg>
+                        Download tokens
+                    </button>
+                </div>
+                <p id="export-status" role="status"></p>
+            </div>
+        </section>
+        <section class="northstar-color-studio" id="northstar-process" aria-labelledby="ns-case-title">
+            <div class="color-studio-heading">
+                <p>04 / DESIGN PROCESS</p>
+                <h2 id="ns-case-title">A system, not just a palette.</h2>
+                <p>Exploring the intersection of creative freedom, inclusive design and scalable digital experiences.
+                </p>
+            </div>
+            <div class="nsc-wrap">
+                <div class="nsc-overview">
+                    <div><span class="nsc-kicker">PROJECT OVERVIEW</span>
+                        <h3>Design with freedom.<br>Build for everyone.</h3>
+                        <p>Northstar brings visual exploration, accessibility evaluation, responsive components, and
+                            developer-ready design tokens into one interactive environment. It explores how
+                            accessibility can inform creative decisions from the beginning.</p>
+                    </div>
+                    <dl class="nsc-meta">
+                        <div>
+                            <dt>Project</dt>
+                            <dd>Adaptive Design System Prototype</dd>
+                        </div>
+                        <div>
+                            <dt>My role</dt>
+                            <dd>UX/UI, design system &amp; front-end development</dd>
+                        </div>
+                        <div>
+                            <dt>Focus</dt>
+                            <dd>Adaptive system &amp; inclusive design</dd>
+                        </div>
+                        <div>
+                            <dt>Technology</dt>
+                            <dd>HTML, CSS, JavaScript</dd>
+                        </div>
+                    </dl>
+                </div>
+                <article class="nsc-chapter"><span class="nsc-kicker">01 / THE CHALLENGE</span>
+                    <h3>Beautiful design should also be inclusive.</h3>
+                    <p>Creating a cohesive experience requires more than attractive colors and components. Designers
+                        must consider readability, contrast, interaction states, and consistency across devices. Moving
+                        between color generators, accessibility checkers, component libraries, and development tools can
+                        fragment those decisions.</p>
+                    <p>I wanted to explore a connected approach where accessibility informs creative decisions rather
+                        than becoming a separate task at the end.</p>
+                    <div class="nsc-question"><span class="nsc-kicker">THE DESIGN QUESTION</span>
+                        <p>How might we empower designers to explore their creative vision while making informed,
+                            accessible, and scalable design decisions?</p>
+                    </div>
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">02 / UNDERSTANDING THE USERS</span>
+                    <h3>Designing for the people who design.</h3>
+                    <p>Four potential audiences shaped the concept. Their needs are design hypotheses not findings from
+                        completed user research.</p>
+                    <div class="nsc-grid">
+                        <div class="nsc-tile">
+                            <h4>UX/UI designers</h4>
+                            <p>Explore visual directions and understand how choices affect usability.</p>
+                        </div>
+                        <div class="nsc-tile">
+                            <h4>Design system teams</h4>
+                            <p>Establish reusable foundations across brands, themes, and experiences.</p>
+                        </div>
+                        <div class="nsc-tile">
+                            <h4>Front-end developers</h4>
+                            <p>Translate clearly defined design values into reusable code.</p>
+                        </div>
+                        <div class="nsc-tile">
+                            <h4>Emerging designers</h4>
+                            <p>Learn to balance aesthetics, usability, and accessibility.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">03 / DESIGN OBJECTIVES</span>
+                    <h3>Creativity without unnecessary constraints.</h3>
+                    <div class="nsc-grid">
+                        <div class="nsc-tile"><span class="nsc-index">01</span>
+                            <h4>Creative flexibility</h4>
+                            <p>Explore and combine visual styles without being locked into a single aesthetic.</p>
+                        </div>
+                        <div class="nsc-tile"><span class="nsc-index">02</span>
+                            <h4>Inclusive by intention</h4>
+                            <p>Make accessibility feedback immediate, understandable, and actionable.</p>
+                        </div>
+                        <div class="nsc-tile"><span class="nsc-index">03</span>
+                            <h4>Consistency through systems</h4>
+                            <p>Connect visual and interaction properties through shared design tokens.</p>
+                        </div>
+                        <div class="nsc-tile"><span class="nsc-index">04</span>
+                            <h4>Seamless implementation</h4>
+                            <p>Reduce the gap between design exploration and development.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">04 / THE SOLUTION</span>
+                    <h3>One connected design experience.</h3>
+                    <p>Three functional environments connect exploration, evaluation and implementation in an iterative
+                        workflow.</p>
+                    <figure class="nsc-figure">
+                        <ol class="nsc-flow">
+                            <li><span class="nsc-kicker">01 / COLOR STUDIO</span>
+                                <h4>Explore</h4>
+                                <p>Aesthetics, color and harmony</p><a href="#color-studio">Explore colors <span
+                                        aria-hidden="true">→</span></a>
+                            </li>
+                            <li><span class="nsc-kicker">02 / ACCESSIBILITY STUDIO</span>
+                                <h4>Validate &amp; refine</h4>
+                                <p>Contrast, typography and components</p><a href="#accessibility-studio">Test
+                                    accessibility <span aria-hidden="true">→</span></a>
+                            </li>
+                            <li><span class="nsc-kicker">03 / DESIGN SYSTEM EXPORT</span>
+                                <h4>Implement</h4>
+                                <p>CSS variables and JSON tokens</p><a href="#design-export">Explore tokens <span
+                                        aria-hidden="true">→</span></a>
+                            </li>
+                        </ol>
+                        <figcaption>Iterate between exploration and validation before exporting design decisions.
+                        </figcaption>
+                    </figure>
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">05 / VISUAL DESIGN EXPLORATION</span>
+                    <h3>Aesthetics as a starting point, not a limitation.</h3>
+                    <p>Five aesthetic directions provide meaningful starting points: Editorial, Modern, Organic, Chic,
+                        and Minimalist. The 30 curated palettes can be extended through blending, custom brand colors,
+                        and color harmony. Mood and temperature filters support exploration by visual character.</p>
+                    <div class="nsc-aesthetics" aria-label="Five aesthetic directions, illustrative color samples">
+                        <div><span
+                                style="--sample:#D6C7B3;--sample2:#40362E"></span><strong>Editorial</strong><small>Refined
+                                &amp; expressive</small></div>
+                        <div><span
+                                style="--sample:#C4D5DF;--sample2:#24313D"></span><strong>Modern</strong><small>Structured
+                                &amp; contemporary</small></div>
+                        <div><span
+                                style="--sample:#C8D0B9;--sample2:#465744"></span><strong>Organic</strong><small>Natural
+                                &amp; approachable</small></div>
+                        <div><span style="--sample:#E7CCD0;--sample2:#65444D"></span><strong>Chic</strong><small>Elegant
+                                &amp; intentional</small></div>
+                        <div><span
+                                style="--sample:#E6E4DF;--sample2:#343434"></span><strong>Minimalist</strong><small>Restrained
+                                &amp; clear</small></div>
+                    </div>
+                    <p class="nsc-note">Illustrative aesthetic samples, not an accessibility rating. In the studio,
+                        colors are assigned functional roles and shown in a live interface rather than isolated
+                        swatches.</p>
+
+                    <div class="nsc-image-grid">
+
+                        <figure class="nsc-screenshot">
+                            <img src="../assets/images/northstar/palette-01-editorial.png"
+                                alt="Northstar Color Studio displaying an editorial color palette" loading="lazy">
+                            <figcaption>
+                                <strong>Editorial direction</strong>
+                                Refined and expressive visual exploration.
+                            </figcaption>
+                        </figure>
+
+                        <figure class="nsc-screenshot">
+                            <img src="../assets/images/northstar/palette-04-chic.png"
+                                alt="Northstar Color Studio displaying a chic color palette" loading="lazy">
+                            <figcaption>
+                                <strong>Chic direction</strong>
+                                Elegant and intentional visual exploration.
+                            </figcaption>
+                        </figure>
 
                     </div>
 
-                </div>
+                    <div class="nsc-feature-story">
 
+                        <span class="nsc-kicker">BEYOND PREDEFINED PALETTES</span>
+
+                        <h4>Creative flexibility through aesthetic blending.</h4>
+
+                        <p>
+                            Rather than limiting designers to a single visual style,
+                            Northstar allows two aesthetics to be combined at different
+                            proportions. Designers can explore subtle variations or
+                            create an entirely new visual direction while receiving
+                            real-time contrast feedback.
+                        </p>
+
+                        <div class="nsc-image-grid">
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/hybrid-75-25.png"
+                                    alt="Northstar hybrid palette combining two aesthetics at a 75 to 25 ratio"
+                                    loading="lazy">
+                                <figcaption>
+                                    <strong>75 / 25 blend</strong>
+                                    Preserving the dominant aesthetic while introducing
+                                    characteristics of a secondary style.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/hybrid-50-50.png"
+                                    alt="Northstar hybrid palette combining two aesthetics equally" loading="lazy">
+                                <figcaption>
+                                    <strong>50 / 50 blend</strong>
+                                    Exploring a balanced combination of two visual
+                                    directions.
+                                </figcaption>
+                            </figure>
+
+                        </div>
+
+                    </div>
+
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">06 / ACCESSIBILITY STRATEGY</span>
+                    <h3>Accessibility as part of the creative process.</h3>
+                    <p>Northstar evaluates selected foreground and background pairs against WCAG 2.2 contrast
+                        thresholds. Instead of only reporting a failure, it offers improvements and before-and-after
+                        comparisons. Less accessible combinations remain available for learning and refinement.</p>
+                    <div class="nsc-grid">
+                        <div class="nsc-tile">
+                            <h4>Perceivable</h4>
+                            <p>Contrast, typography, and line height support readable content.</p>
+                        </div>
+                        <div class="nsc-tile">
+                            <h4>Operable</h4>
+                            <p>Focus states, target sizes, keyboard checks, and motion preferences support interaction.
+                            </p>
+                        </div>
+                        <div class="nsc-tile">
+                            <h4>Understandable</h4>
+                            <p>Form validation and text-based feedback help communicate errors.</p>
+                        </div>
+                        <div class="nsc-tile">
+                            <h4>Human evaluation</h4>
+                            <p>A manual checklist prompts keyboard, screen reader, zoom, and other checks that require
+                                human review.</p>
+                        </div>
+                    </div>
+                    <p class="nsc-note">These checks are educational and selective; they do not establish full WCAG
+                        conformance.</p>
+
+                    <div class="nsc-feature-story">
+
+                        <span class="nsc-kicker">FROM IDENTIFICATION TO RESOLUTION</span>
+
+                        <h4>Preserving brand identity while improving accessibility.</h4>
+
+                        <p>
+                            Identifying a contrast issue is only the first step.
+                            Northstar provides actionable recommendations that help
+                            designers improve readability while preserving their
+                            original visual direction whenever possible.
+                        </p>
+
+                        <div class="nsc-image-grid">
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/contrast-before.png"
+                                    alt="Northstar identifying color combinations that fail contrast requirements"
+                                    loading="lazy">
+                                <figcaption>
+                                    <strong>Before correction — 2.15:1</strong>
+                                    The secondary button fails the WCAG AA
+                                    normal-text contrast requirement of 4.5:1.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/contrast-after.png"
+                                    alt="Northstar displaying accessibility improvements after color correction"
+                                    loading="lazy">
+                                <figcaption>
+                                    <strong>After correction — 6.37:1</strong>
+                                    Adjusting the text color improves contrast
+                                    while preserving the original button background.
+                                </figcaption>
+                            </figure>
+
+                        </div>
+
+                        <p>
+                            Corrected color values are carried through to the live
+                            component previews and exported design tokens, connecting
+                            accessibility decisions directly to implementation.
+                        </p>
+
+                    </div>
+
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">07 / DESIGN SYSTEM ARCHITECTURE</span>
+                    <h3>Building a system, not a collection of components.</h3>
+                    <p>Shared design values connect color roles, typography, spacing, corner radius, and component
+                        sizing. Changes to the settings are reflected in the live previews and exported values,
+                        demonstrating how a common foundation can support multiple visual directions.</p>
+                    <figure class="nsc-figure nsc-architecture">
+                        <div class="nsc-node nsc-dark"><span class="nsc-kicker">FOUNDATION</span>
+                            <h4>Shared design tokens</h4>
+                        </div>
+                        <div class="nsc-connector" aria-hidden="true">↓</div>
+                        <div class="nsc-token-grid">
+                            <div>Color</div>
+                            <div>Typography</div>
+                            <div>Spacing</div>
+                            <div>Shape &amp; sizing</div>
+                        </div>
+                        <div class="nsc-connector" aria-hidden="true">↓</div>
+                        <div class="nsc-node"><span class="nsc-kicker">REUSABLE COMPONENTS</span>
+                            <div class="nsc-component-samples">
+                                <span>Button</span><span>Input</span><span>Badge</span><span>Card</span>
+                            </div>
+                        </div>
+                        <div class="nsc-connector" aria-hidden="true">↓</div>
+                        <div class="nsc-grid">
+                            <div class="nsc-node">Live previews</div>
+                            <div class="nsc-node">Token exports</div>
+                        </div>
+                        <figcaption>Conceptual architecture: shared settings inform component previews and developer
+                            handoff.</figcaption>
+                    </figure>
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">08 / INTERACTION &amp; RESPONSIVE DESIGN</span>
+                    <h3>Designing beyond static screens.</h3>
+                    <p>The Component Playground lets designers adjust typography, spacing, shapes, and interaction
+                        states
+                        while observing a representative interface. Buttons, cards, labels, form fields, and feedback
+                        messages demonstrate how the system behaves rather than simply how it looks.</p>
+
+                    <div class="nsc-responsive-gallery">
+
+                        <figure class="nsc-screenshot">
+                            <img src="../assets/images/northstar/desktop.png"
+                                alt="Northstar interface preview at a desktop viewport of 1200 pixels" loading="lazy">
+                            <figcaption>
+                                <strong>Desktop — 1200px</strong>
+                                A spacious layout for larger screens.
+                            </figcaption>
+                        </figure>
+
+                        <figure class="nsc-screenshot">
+                            <img src="../assets/images/northstar/tablet.png"
+                                alt="Northstar interface preview at a tablet viewport of 768 pixels" loading="lazy">
+                            <figcaption>
+                                <strong>Tablet — 768px</strong>
+                                An adaptive layout for intermediate screen sizes.
+                            </figcaption>
+                        </figure>
+
+                        <figure class="nsc-screenshot">
+                            <img src="../assets/images/northstar/mobile.png"
+                                alt="Northstar interface preview at a mobile viewport of 375 pixels" loading="lazy">
+                            <figcaption>
+                                <strong>Mobile — 375px</strong>
+                                A compact layout for smaller screens.
+                            </figcaption>
+                        </figure>
+
+                    </div>
+
+                    <p class="nsc-note">
+                        These previews simulate CSS viewport widths.
+                        Physical device testing remains part of future validation.
+                    </p>
+
+                    <div class="nsc-feature-story">
+
+                        <span class="nsc-kicker">INTERACTION DESIGN</span>
+
+                        <h4>Designing for every interaction.</h4>
+
+                        <p>
+                            A scalable design system must account for how components
+                            respond to user interactions. Northstar demonstrates
+                            five button states to explore visual feedback,
+                            interaction clarity, and consistency.
+                        </p>
+
+                        <div class="nsc-image-grid">
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/component-default.png"
+                                    alt="Component playground showing the default button state" loading="lazy">
+                                <figcaption>
+                                    <strong>Default state</strong>
+                                    Establishing a consistent visual foundation.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/component-hover.png"
+                                    alt="Component playground demonstrating the button hover state" loading="lazy">
+                                <figcaption>
+                                    <strong>Hover state</strong>
+                                    Providing feedback during pointer interaction.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/component-focus.png"
+                                    alt="Component playground showing a visible button focus outline" loading="lazy">
+                                <figcaption>
+                                    <strong>Focus state</strong>
+                                    Making keyboard focus visually identifiable.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/component-pressed.png"
+                                    alt="Component playground demonstrating the pressed button state" loading="lazy">
+                                <figcaption>
+                                    <strong>Pressed state</strong>
+                                    Communicating immediate activation feedback.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/component-disabled.png"
+                                    alt="Component playground demonstrating a disabled button" loading="lazy">
+                                <figcaption>
+                                    <strong>Disabled state</strong>
+                                    Communicating when an action is unavailable.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/form-validation.png"
+                                    alt="Email input displaying a validation error message" loading="lazy">
+                                <figcaption>
+                                    <strong>Form validation</strong>
+                                    Providing understandable feedback when
+                                    an input requires correction.
+                                </figcaption>
+                            </figure>
+
+                        </div>
+
+                    </div>
+
+                    <a class="nsc-link" href="#accessibility-studio">Explore the
+                        component playground <span aria-hidden="true">↑</span></a>
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">09 / DESIGN-TO-DEVELOPMENT</span>
+                    <h3>From exploration to implementation.</h3>
+                    <p>Design decisions become more valuable when they can be communicated and reused. Northstar
+                        provides two export formats, with copy and download controls.</p>
+                    <div class="nsc-grid">
+                        <div class="nsc-tile"><span class="nsc-index">CSS</span>
+                            <h4>Custom properties</h4>
+                            <p>Reusable styling variables for web projects.</p>
+                        </div>
+                        <div class="nsc-tile"><span class="nsc-index">JSON</span>
+                            <h4>Design tokens</h4>
+                            <p>Structured values that provide a foundation for sharing settings across development
+                                workflows.</p>
+                        </div>
+                    </div>
+
+                    <div class="nsc-feature-story">
+
+                        <span class="nsc-kicker">CONNECTED DESIGN TOKENS</span>
+
+                        <h4>One design decision. Multiple applications.</h4>
+
+                        <p>
+                            Northstar translates color, typography, spacing,
+                            corner radius, target size, and motion preferences
+                            into 16 reusable design tokens. Changes made during
+                            design exploration are reflected in both export formats,
+                            creating a consistent foundation for implementation.
+                        </p>
+
+                        <div class="nsc-image-grid">
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/css-export.png"
+                                    alt="Northstar exporting reusable CSS custom properties" loading="lazy">
+                                <figcaption>
+                                    <strong>CSS custom properties</strong>
+                                    Design values ready to be reused in web
+                                    stylesheets and component development.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/json-export.png"
+                                    alt="Northstar exporting structured JSON design tokens" loading="lazy">
+                                <figcaption>
+                                    <strong>JSON design tokens</strong>
+                                    Structured design values that can support
+                                    integration with development workflows.
+                                </figcaption>
+                            </figure>
+
+                        </div>
+
+                        <p>
+                            Live synchronization helps maintain consistency
+                            between visual exploration, accessibility corrections,
+                            component previews, and developer handoff.
+                        </p>
+
+                    </div>
+
+                    <a class="nsc-link" href="#design-export">View the live token export <span
+                            aria-hidden="true">↑</span></a>
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">10 / DESIGN ITERATION</span>
+                    <h3>Refining the experience through continuous improvement.</h3>
+                    <p>The initial concept focused on aesthetic exploration and color selection. It evolved into a
+                        connected system with accessibility feedback, responsive components, and reusable tokens.</p>
+                    <div class="nsc-iterations">
+                        <div>
+                            <h4>Navigation</h4>
+                            <p>Two hero shortcuts became one clear entry point leading to all four sections.</p>
+                        </div>
+                        <div>
+                            <h4>Color exploration</h4>
+                            <p>Predefined themes expanded into blending, harmony, and filtering tools.</p>
+                        </div>
+                        <div>
+                            <h4>Accessibility feedback</h4>
+                            <p>Contrast results gained recommendations and before-and-after comparisons.</p>
+                        </div>
+                        <div>
+                            <h4>Component experience</h4>
+                            <p>Live previews became more contextual, with device and interaction controls.</p>
+                        </div>
+                        <div>
+                            <h4>Visual consistency</h4>
+                            <p>Button styles, icons, responsive layouts, and styling rules were refined.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">11 / TECHNICAL IMPLEMENTATION</span>
+                    <h3>Bringing design decisions to life.</h3>
+                    <div class="nsc-grid nsc-three">
+                        <div class="nsc-tile">
+                            <h4>HTML</h4>
+                            <p>Semantic structure, form controls, and labels.</p>
+                        </div>
+                        <div class="nsc-tile">
+                            <h4>CSS</h4>
+                            <p>Responsive layouts, reusable styling, and interaction states.</p>
+                        </div>
+                        <div class="nsc-tile">
+                            <h4>JavaScript</h4>
+                            <p>Palette generation, settings, contrast calculations, previews, and exports.</p>
+                        </div>
+                    </div>
+                    <p>Building a functional prototype allowed me to explore the technical implications of design
+                        decisions, including responsive behavior and state management.</p>
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">12 / PROJECT OUTCOMES</span>
+                    <h3>A functional foundation for adaptive design.</h3>
+                    <div class="nsc-metrics">
+                        <div><strong>5</strong><span>Aesthetic directions</span></div>
+                        <div><strong>30</strong><span>Curated palettes</span></div>
+                        <div><strong>3</strong><span>Viewport presets</span></div>
+                        <div><strong>2</strong><span>Export formats</span></div>
+                    </div>
+                    <p>The resulting proof of concept combines custom color exploration, light and dark themes,
+                        real-time contrast feedback, responsive components, and reusable tokens. These are implemented
+                        capabilities, not measured business or user outcomes.</p>
+
+                    <div class="nsc-feature-story">
+
+                        <span class="nsc-kicker">TESTING &amp; VALIDATION</span>
+
+                        <h4>Validating the system through real interactions.</h4>
+
+                        <p>
+                            Functional testing focused on how design decisions
+                            move through the system, from visual exploration
+                            and accessibility evaluation to responsive previews
+                            and developer-ready exports.
+                        </p>
+
+                        <div class="nsc-grid">
+
+                            <div class="nsc-tile">
+                                <h4>Visual exploration</h4>
+                                <ul>
+                                    <li>Aesthetic and palette selection</li>
+                                    <li>Hybrid palette generation</li>
+                                    <li>Brand color harmony</li>
+                                    <li>Light and dark themes</li>
+                                </ul>
+                            </div>
+
+                            <div class="nsc-tile">
+                                <h4>Accessibility feedback</h4>
+                                <ul>
+                                    <li>Color contrast calculations</li>
+                                    <li>Before-and-after corrections</li>
+                                    <li>Target size measurements</li>
+                                    <li>Reduced motion settings</li>
+                                </ul>
+                            </div>
+
+                            <div class="nsc-tile">
+                                <h4>Component behavior</h4>
+                                <ul>
+                                    <li>Three simulated viewport sizes</li>
+                                    <li>Five button interaction states</li>
+                                    <li>Form validation and error feedback</li>
+                                    <li>Typography and spacing adjustments</li>
+                                </ul>
+                            </div>
+
+                            <div class="nsc-tile">
+                                <h4>System consistency</h4>
+                                <ul>
+                                    <li>Live design token synchronization</li>
+                                    <li>CSS and JSON file exports</li>
+                                    <li>Accessibility correction synchronization</li>
+                                    <li>Reset to default settings</li>
+                                </ul>
+                            </div>
+
+                        </div>
+
+                        <div class="nsc-image-grid">
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/accessibility-measurements.png"
+                                    alt="Northstar displaying accessibility measurements for typography, contrast and interaction targets"
+                                    loading="lazy">
+                                <figcaption>
+                                    <strong>Live accessibility measurements</strong>
+                                    Evaluating selected design properties
+                                    through measurable feedback.
+                                </figcaption>
+                            </figure>
+
+                            <figure class="nsc-screenshot">
+                                <img src="../assets/images/northstar/reduced-motion.png"
+                                    alt="Northstar component playground with reduced motion enabled" loading="lazy">
+                                <figcaption>
+                                    <strong>Reduced motion preferences</strong>
+                                    Exploring how the interface adapts to
+                                    different accessibility needs.
+                                </figcaption>
+                            </figure>
+
+                        </div>
+
+                        <p>
+                            The tested workflows behaved as expected.
+                            Further usability research, assistive technology
+                            testing, cross-browser evaluation, and comprehensive
+                            accessibility auditing remain necessary before
+                            production adoption.
+                        </p>
+
+                    </div>
+
+                </article>
+                <article class="nsc-chapter"><span class="nsc-kicker">13 / LIMITATIONS &amp; FUTURE OPPORTUNITIES</span>
+                    <h3>Designing for continuous evolution.</h3>
+                    <p>Northstar is an Adaptive Design System Prototype, not a production-ready enterprise design
+                        system. Mood and
+                        temperature classifications are heuristic; automated checks cover selected properties; simulated
+                        viewports cannot replace real-device testing.</p>
+                    <div class="nsc-grid">
+                        <div class="nsc-tile">
+                            <h4>Further validation</h4>
+                            <ul>
+                                <li>Usability studies with designers and developers</li>
+                                <li>Testing with people with disabilities</li>
+                                <li>Assistive technology and cross-browser evaluation</li>
+                            </ul>
+                        </div>
+                        <div class="nsc-tile">
+                            <h4>Future opportunities</h4>
+                            <ul>
+                                <li>Figma integration and token synchronization</li>
+                                <li>Expanded component libraries and documentation</li>
+                                <li>Saved brand profiles, collaboration and versioning</li>
+                                <li>Additional accessibility checks and framework integrations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+                <article class="nsc-chapter nsc-reflection"><span class="nsc-kicker">14 / REFLECTION</span>
+                    <h3>Good design is more than how something looks.</h3>
+                    <p>Northstar reinforced my belief that visual design, usability, accessibility, and development
+                        should inform one another. It allowed me to explore how a single design decision can influence
+                        an entire system and how thoughtful constraints can support creativity rather than diminish it.
+                    </p>
+                    <p>Northstar represents my approach to design: thoughtful exploration, intentional problem-solving,
+                        and a commitment to creating experiences that work for more people.</p>
+                    <p class="nsc-signoff">Design with freedom. Build for everyone.</p><a class="nsc-link"
+                        href="#studios">Return to Northstar studios <span aria-hidden="true">↑</span></a>
+                </article>
             </div>
-
         </section>
-
     </main>
     <script src="northstar.js"></script>
 </body>
