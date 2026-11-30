@@ -10,7 +10,7 @@
   <meta name="description"
     content="UX/UI designer focused on digital experiences, visual design, and front-end development.">
 
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/CSS/style.css">
 </head>
 
 <body>
