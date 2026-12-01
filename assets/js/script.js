@@ -74,7 +74,7 @@
 
         <h3>Geospatial Developer Experience</h3>
         <p>Product design · Front-end development</p>
-        <a href="projects/geo-experience.html">View case study →</a>
+        <a href="projects/polaris.html">View case study →</a>
       </article>
     </section>
 
