@@ -58,7 +58,7 @@
                 </svg><span>47° N / PACIFIC NORTHWEST</span></div>
         </section>
         <section class="intro wrap">
-            <p class="eyebrow">01 / THE EXPERIENCE</p>
+            <p class="eyebrow">THE EXPERIENCE</p>
             <h2>Go somewhere meaningful.</h2>
             <p>Find an outing that fits your interests, time and comfort level — without switching between a dozen
                 planning tools.</p>
@@ -151,7 +151,7 @@
             </details>
         </section>
         <section class="wrap" id="explore">
-            <p class="eyebrow">02 / INTERACTIVE EXPLORER</p>
+            <p class="eyebrow">01 / DISCOVERY</p>
             <div class="section-head">
                 <div>
                     <h2>Your world, in reach.</h2>
@@ -273,51 +273,82 @@
             </div>
         </section>
         <section class="wrap" id="planner">
-            <p class="eyebrow">03 / INTELLIGENT ITINERARY</p>
+            <p class="eyebrow">02 / JOURNEY PLANNER</p>
             <h2>Make every moment count.</h2>
             <p>Build a sample round trip from your chosen starting point. Estimates include travel between stops and
                 return travel.</p>
             <div class="plan-grid">
                 <div class="panel plan-options">
                     <p class="eyebrow">YOUR TIME, YOUR JOURNEY</p>
-                    <h3>Shape your adventure</h3><label for="durationPreset">Available time</label><select
-                        id="durationPreset">
-                        <option value=".25">15 minutes</option>
-                        <option value=".5">30 minutes</option>
-                        <option value="1">1 hour</option>
-                        <option value="2">2 hours</option>
-                        <option value="4" selected>4 hours · Half day</option>
-                        <option value="8">8 hours · Full day</option>
-                        <option value="12">12 hours · Extended day</option>
-                        <option value="24">24 hours · Overnight</option>
-                        <option value="48">2 days</option>
-                        <option value="72">3 days</option>
-                        <option value="168">7 days</option>
-                        <option value="custom">Custom · use Discovery duration</option>
-                    </select><label for="departDate">Departure date</label><input type="date" id="departDate"><label
-                        for="transport">Transportation scenario</label><select id="transport">
-                        <option value="drive">Driving</option>
-                        <option value="walk">Walking</option>
-                        <option value="cycle">Cycling</option>
-                        <option value="transit">Public transit</option>
-                        <option value="ferry">Ferry + ground travel</option>
-                    </select><label for="stay">Overnight preference (sample per-person cost)</label><select id="stay">
-                        <option value="camp">Camping · $25/night</option>
-                        <option value="hotel">Hotel · $120/night</option>
-                        <option value="cabin">Cabin · $85/night</option>
-                    </select><label for="returnDate">Return by (optional)</label><input type="datetime-local"
-                        id="returnDate">
-                    <p class="muted">The return deadline can shorten your available time. For multi-day plans, the model
-                        reserves overnight rest; lodging and transportation are not booked or verified.</p><label
-                        for="start">Start time</label><input type="time" id="start" value="09:00"><label
-                        for="pace">Pace</label><select id="pace">
-                        <option value="relaxed">Relaxed · 20 min buffer</option>
-                        <option value="balanced" selected>Balanced · 10 min buffer</option>
-                        <option value="active">Active · 5 min buffer</option>
-                    </select><label class="check"><input id="meal" type="checkbox"> Include a dining stop if it
-                        fits</label><button id="generate" class="primary">Generate itinerary ✧</button><button
-                        id="optimize" class="secondary">Optimize stop order</button><button id="savePlan"
-                        class="secondary">Save current itinerary</button><button id="clearPlan" class="secondary">Clear
+                    <h3>Shape your adventure</h3>
+                    <div class="planner-group">
+                        <p class="eyebrow">01 / TIME &amp; SCHEDULE</p><label for="durationPreset">Available
+                            time</label><select id="durationPreset">
+                            <option value=".25">15 minutes</option>
+                            <option value=".5">30 minutes</option>
+                            <option value="1">1 hour</option>
+                            <option value="2">2 hours</option>
+                            <option selected="" value="4">4 hours · Half day</option>
+                            <option value="8">8 hours · Full day</option>
+                            <option value="12">12 hours · Extended day</option>
+                            <option value="24">24 hours · Overnight</option>
+                            <option value="48">2 days</option>
+                            <option value="72">3 days</option>
+                            <option value="168">7 days</option>
+                            <option value="custom">Custom · use Discovery duration</option>
+                        </select>
+                        <p class="muted">Whole-day trips of 2 days or more end by 11:59 PM on the final calendar day.
+                            Shorter trips use elapsed hours.</p><label for="departDate">Departure date</label><input
+                            id="departDate" type="date" /><label for="start">Start time</label><input id="start"
+                            type="time" value="09:00" />
+                        <details class="planner-advanced">
+                            <summary>Return deadline (optional)</summary><label for="returnDate">Return by
+                                (optional)</label><input id="returnDate" type="datetime-local" />
+                            <p class="muted">A return deadline can shorten your available time when a departure date is
+                                selected.</p>
+                        </details>
+                    </div>
+                    <div class="planner-group">
+                        <p class="eyebrow">02 / TRAVEL PREFERENCES</p><label for="transport">Transportation
+                            scenario</label><select id="transport">
+                            <option value="drive">Driving</option>
+                            <option value="walk">Walking</option>
+                            <option value="cycle">Cycling</option>
+                            <option value="transit">Public transit</option>
+                            <option value="ferry">Ferry + ground travel</option>
+                        </select><label for="pace">Pace</label><select id="pace">
+                            <option value="relaxed">Relaxed · 20 min buffer</option>
+                            <option selected="" value="balanced">Balanced · 10 min buffer</option>
+                            <option value="active">Active · 5 min buffer</option>
+                        </select>
+                        <div id="plannerOvernight" hidden><label for="stay">Overnight preference (sample per-person
+                                cost)</label><select id="stay">
+                                <option value="camp">Camping · $25/night</option>
+                                <option value="hotel">Hotel · $120/night</option>
+                                <option value="cabin">Cabin · $85/night</option>
+                            </select>
+                            <p class="muted">For longer journeys the model reserves overnight rest. Lodging and
+                                transportation are not booked or verified.</p>
+                        </div>
+                    </div>
+                    <div class="planner-group">
+                        <p class="eyebrow">03 / PERSONALIZE</p><label for="plannerBudget">Budget per
+                            person</label><select id="plannerBudget">
+                            <option value="0">Free only</option>
+                            <option value="25">Up to $25</option>
+                            <option value="60" selected>Up to $60</option>
+                            <option value="150">Up to $150</option>
+                            <option value="300">Up to $300</option>
+                            <option value="750">Up to $750</option>
+                            <option value="1500">Up to $1,500</option>
+                            <option value="3000">Up to $3,000</option>
+                        </select>
+                        <p class="muted">Shared with Discovery.</p><label class="check"><input id="meal"
+                                type="checkbox" /> Include a dining stop if it
+                            fits</label>
+                    </div><button id="generate" class="primary">Generate itinerary ✧</button><button id="optimize"
+                        class="secondary">Optimize stop order</button><button id="savePlan" class="secondary">Save
+                        current itinerary</button><button id="clearPlan" class="secondary">Clear
                         itinerary</button>
                     <p class="muted">Or add individual places from the explorer. Plans update when preferences change.
                     </p>
@@ -329,6 +360,12 @@
                     </div>
                     <div id="summary" class="stats"></div>
                     <div id="journeyBreakdown"></div>
+                    <div id="plannerFeedback" class="journey-box" role="status" hidden></div>
+                    <div id="plannerView" class="planner-view" hidden><label for="plannerDensity">Itinerary
+                            view</label><select id="plannerDensity">
+                            <option value="detailed">Detailed</option>
+                            <option value="compact">Compact</option>
+                        </select></div>
                     <div id="timeline" aria-live="polite"></div>
                     <div id="journeyAlternative"></div>
                     <p class="muted">Travel estimates use straight-line distance and illustrative mode speeds, not
@@ -338,7 +375,7 @@
             </div>
         </section>
         <section class="wrap" id="conditions">
-            <p class="eyebrow">04 / ENVIRONMENTAL INTELLIGENCE</p>
+            <p class="eyebrow">03 / ENVIRONMENTAL INTELLIGENCE</p>
             <h2>Let the day guide you.</h2>
             <p>Experiment with changing conditions and see how the discovery engine responds. All scenarios are
                 fictional, not forecasts or safety advice.</p>
@@ -444,7 +481,7 @@
             </article>
         </section>
         <section class="wrap" id="readiness">
-            <p class="eyebrow">05 / ADVENTURE READINESS</p>
+            <p class="eyebrow">04 / ADVENTURE READINESS</p>
             <h2>Go with confidence.</h2>
             <p>Prepare for the details that are easy to overlook. This is a planning checklist, not a safety
                 certification.</p>
@@ -473,7 +510,7 @@
             </div>
         </section>
         <section class="wrap ready-studio" id="readinessAdvanced">
-            <p class="eyebrow">05 / PREPARATION WORKSPACE</p>
+            <p class="eyebrow">PREPARATION WORKSPACE</p>
             <h2>Make every detail count.</h2>
             <p>Build a personal preparation plan. Mark tasks you have reviewed; completion does not establish safety,
                 legal access or availability.</p>
@@ -534,7 +571,7 @@
             </article>
         </section>
         <section class="wrap" id="collection">
-            <p class="eyebrow">06 / PERSONAL EXPLORER</p>
+            <p class="eyebrow">05 / PERSONAL EXPLORER</p>
             <h2>Keep possibilities close.</h2>
             <p>Build your own collection of places, compare sample trip requirements and revisit saved itineraries on
                 this browser.</p>
@@ -601,7 +638,7 @@
             </article>
         </section>
         <section class="wrap" id="developer">
-            <p class="eyebrow">07 / GEOSPATIAL DEVELOPER LAB</p>
+            <p class="eyebrow">06 / GEOSPATIAL DEVELOPER LAB</p>
             <h2>Build with location.</h2>
             <p>Explore the relationship between geographic data, map configuration and the experiences people discover.
             </p>
@@ -679,7 +716,7 @@
             </div>
         </section>
         <section class="wrap process" id="process">
-            <p class="eyebrow">07 / DESIGN RATIONALE</p>
+            <p class="eyebrow">07 / DESIGN PROCESS</p>
             <h2>Designed around real decisions.</h2>
             <div class="principles">
                 <article>
