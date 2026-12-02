@@ -159,7 +159,8 @@
                 </div><span class="tag">DEMO DATA · NOT LIVE</span>
             </div>
             <div class="notice" role="note">All conditions, closures, prices, accessibility details, travel times and
-                reservation guidance are illustrative. Verify with official sources before traveling. Destination coordinates and itinerary lines are approximate; maps are not for navigation.</div>
+                reservation guidance are illustrative. Verify with official sources before traveling. Destination
+                coordinates and itinerary lines are approximate; maps are not for navigation.</div>
             <div class="workspace">
                 <aside class="panel filters" aria-label="Exploration preferences">
                     <h3>Make it yours</h3><label for="origin">Starting point</label><select id="origin">
@@ -179,11 +180,25 @@
                         <option value="1500">Up to $1,500</option>
                         <option value="3000">Up to $3,000</option>
                     </select><label for="weather">Weather scenario</label><select id="weather">
-                        <option value="clear">☀ Clear skies</option>
-                        <option value="rain">☂ Rain</option>
-                        <option value="snow">❄ Snow / ice</option>
-                        <option value="smoke">≋ Smoke / wildfire</option>
-                    </select><label for="setting">Experience setting</label><select id="setting">
+                        <option value="clear">Clear skies</option>
+                        <option value="rain">Light rain</option>
+                        <option value="heavyRain">Heavy rain</option>
+                        <option value="snow">Snow & ice</option>
+                        <option value="wind">Strong winds</option>
+                        <option value="fog">Fog</option>
+                        <option value="heat">Extreme heat</option>
+                        <option value="smoke">Wildfire & smoke</option>
+                        <option value="storm">Thunderstorms</option>
+                    </select><label for="accessScenario">Access scenario (independent of weather)</label><select
+                        id="accessScenario">
+                        <option value="none">No reported restrictions in scenario</option>
+                        <option value="road">Access road closed</option>
+                        <option value="trail">Partial trail closure</option>
+                        <option value="park">Park closed</option>
+                        <option value="parking">Parking lot closed</option>
+                    </select><label class="check"><input id="shelterPreference" type="checkbox"> Prefer sheltered
+                        experiences in adverse weather</label><label for="setting">Experience setting</label><select
+                        id="setting">
                         <option value="any">Any setting</option>
                         <option value="indoor">Indoor / sheltered</option>
                         <option value="outdoor">Outdoors</option>
@@ -218,13 +233,29 @@
                         <legend>Preferences</legend><label class="check"><input id="access" type="checkbox"> Step-free
                             sample options</label><label class="check"><input id="parking" type="checkbox"> Free parking
                             only</label><label class="check"><input id="savedOnly" type="checkbox"> Saved places
-                            only</label><label class="check"><input id="closed" type="checkbox"> Show simulated
-                            closures</label>
+                            only</label><label class="check"><input id="closed" type="checkbox" checked> Show
+                            destinations with access restrictions</label>
                     </fieldset><button id="reset" class="secondary">Reset preferences</button>
                 </aside>
                 <div class="explorer">
                     <div class="categories" id="categories" aria-label="Experience categories"></div>
-                    <details class="panel event-controls"><summary>Local event preferences</summary><p class="muted">Free admission events with fictional recurring schedules. Uses your Journey Planner departure date (today if unset), available time and budget.</p><label class="check"><input type="checkbox" id="includeEvents"> Include local events in All experiences</label><label for="eventType">Event type</label><select id="eventType"><option value="any">All event types</option><option>Markets &amp; festivals</option><option>Music &amp; entertainment</option><option>Arts &amp; culture</option><option>Nature &amp; outdoors</option><option>Family &amp; community</option><option>Seasonal celebrations</option></select><label class="check"><input type="checkbox" id="eventFamily"> Family-friendly only</label><label class="check"><input type="checkbox" id="eventNoReg"> No registration required</label></details>
+                    <details class="panel event-controls">
+                        <summary>Local event preferences</summary>
+                        <p class="muted">Free admission events with fictional recurring schedules. Uses your Journey
+                            Planner departure date (today if unset), available time and budget.</p><label
+                            class="check"><input type="checkbox" id="includeEvents"> Include local events in All
+                            experiences</label><label for="eventType">Event type</label><select id="eventType">
+                            <option value="any">All event types</option>
+                            <option>Markets &amp; festivals</option>
+                            <option>Music &amp; entertainment</option>
+                            <option>Arts &amp; culture</option>
+                            <option>Nature &amp; outdoors</option>
+                            <option>Family &amp; community</option>
+                            <option>Seasonal celebrations</option>
+                        </select><label class="check"><input type="checkbox" id="eventFamily"> Family-friendly
+                            only</label><label class="check"><input type="checkbox" id="eventNoReg"> No registration
+                            required</label>
+                    </details>
                     <div class="panel reach-panel">
                         <p class="eyebrow">TIME-AWARE DISCOVERY</p>
                         <h3>How far would you go?</h3>
@@ -255,7 +286,8 @@
                                 class="check"><input type="checkbox" id="layerLabels" checked> Region labels</label>
                         </div>
                         <div id="map" class="map" aria-label="Schematic map with selectable destinations"></div>
-                        <div class="map-legend"><span>● Available in selected scenario</span><span>◇ Selected</span><span>× Simulated
+                        <div class="map-legend"><span>● Available in selected scenario</span><span>◇
+                                Selected</span><span>× Simulated
                                 closure</span><span>★ Starting point</span></div>
                     </div>
                     <div id="alerts" class="notice" role="status"></div>
@@ -281,58 +313,120 @@
                 <div class="panel plan-options">
                     <p class="eyebrow">YOUR TIME, YOUR JOURNEY</p>
                     <h3>Shape your adventure</h3>
-<div class="planner-group"><p class="eyebrow">01 / TIME &amp; SCHEDULE</p><label for="durationPreset">Available time</label><select id="durationPreset">
-<option value=".25">15 minutes</option>
-<option value=".5">30 minutes</option>
-<option value="1">1 hour</option>
-<option value="2">2 hours</option>
-<option selected="" value="4">4 hours · Half day</option>
-<option value="8">8 hours · Full day</option>
-<option value="12">12 hours · Extended day</option>
-<option value="24">24 hours · Overnight</option>
-<option value="48">2 days</option>
-<option value="72">3 days</option>
-<option value="168">7 days</option>
-<option value="custom">Custom · use Discovery duration</option>
-</select><p class="muted">Whole-day trips of 2 days or more end by 11:59 PM on the final calendar day. Shorter trips use elapsed hours.</p><label for="departDate">Departure date</label><input id="departDate" type="date"/><label for="start">Start time</label><input id="start" type="time" value="09:00"/><details class="planner-advanced"><summary>Return deadline (optional)</summary><label for="returnDate">Return by (optional)</label><input id="returnDate" type="datetime-local"/><p class="muted">A return deadline can shorten your available time when a departure date is selected.</p></details></div>
-<div class="planner-group"><p class="eyebrow">02 / TRAVEL PREFERENCES</p><label for="transport">Transportation scenario</label><select id="transport">
-<option value="drive">Driving</option>
-<option value="walk">Walking</option>
-<option value="cycle">Cycling</option>
-<option value="transit">Public transit</option>
-<option value="ferry">Ferry + ground travel</option>
-</select><label for="pace">Pace</label><select id="pace">
-<option value="relaxed">Relaxed · 20 min buffer</option>
-<option selected="" value="balanced">Balanced · 10 min buffer</option>
-<option value="active">Active · 5 min buffer</option>
-</select><div id="plannerOvernight" hidden><label for="dailyHours">Daily exploration window</label><select id="dailyHours">
-<option value="6">6 hours · Slow days</option>
-<option value="8">8 hours · Easy days</option>
-<option value="10" selected>10 hours · Balanced days</option>
-<option value="12">12 hours · Extended days</option>
-</select><p id="dailyWindowHint" class="muted"></p><label for="stay">Overnight preference (sample per-person cost)</label><select id="stay">
-<option value="camp">Camping · $25/night</option>
-<option value="hotel">Hotel · $120/night</option>
-<option value="cabin">Cabin · $85/night</option>
-</select><p class="muted">For longer journeys the model reserves overnight rest. Lodging and transportation are not booked or verified.</p></div></div>
-<div class="planner-group"><p class="eyebrow">03 / PERSONALIZE</p><label for="plannerBudget">Budget per person</label><select id="plannerBudget">
-                        <option value="0">Free only</option>
-                        <option value="25">Up to $25</option>
-                        <option value="60" selected>Up to $60</option>
-                        <option value="150">Up to $150</option>
-                        <option value="300">Up to $300</option>
-                        <option value="750">Up to $750</option>
-                        <option value="1500">Up to $1,500</option>
-                        <option value="3000">Up to $3,000</option>
-                    </select><p class="muted">Shared with Discovery.</p><label class="check"><input id="meal" type="checkbox"/> Include meals in your journey</label><div id="mealPreferences" hidden class="meal-preferences">
-                    <p class="eyebrow">DINING PREFERENCES</p>
-                    <div class="meal-checks"><label class="check"><input type="checkbox" id="breakfast" checked> Breakfast</label><label class="check"><input type="checkbox" id="lunch" checked> Lunch</label><label class="check"><input type="checkbox" id="dinner" checked> Dinner</label></div>
-                    <label for="mealSort">Prioritize restaurants by</label><select id="mealSort"><option value="rated">Highest rated</option><option value="popular">Most popular</option><option value="budget">Budget-friendly</option><option value="near">Closest to my journey</option><option value="local">Local favorites &amp; hidden gems</option><option value="scenic">Scenic dining</option></select>
-                    <label for="mealBudget">Budget per person, per meal</label><select id="mealBudget"><option value="15">Up to $15</option><option value="25" selected>Up to $25</option><option value="50">Up to $50</option><option value="999">Flexible</option></select>
-                    <label for="mealCuisine">Cuisine preference</label><select id="mealCuisine"><option value="any">Any cuisine</option><option value="Cafe">Cafés &amp; bakeries</option><option value="American">American</option><option value="Korean">Korean</option><option value="Japanese">Japanese</option><option value="Thai">Thai</option><option value="Mexican">Mexican</option><option value="Seafood">Seafood</option><option value="Italian">Italian</option></select>
-                    <p class="muted">Fictional restaurant names, ratings and hours for prototype exploration. Meal stops are scheduled when they fit your selected hours, route and budget. Generate again after changing preferences.</p></div></div><button id="generate" class="primary">Generate itinerary ✧</button><button
-                        id="optimize" class="secondary">Optimize stop order</button><button id="savePlan"
-                        class="secondary">Save current itinerary</button><button id="clearPlan" class="secondary">Clear
+                    <div class="planner-group">
+                        <p class="eyebrow">01 / TIME &amp; SCHEDULE</p><label for="durationPreset">Available
+                            time</label><select id="durationPreset">
+                            <option value=".25">15 minutes</option>
+                            <option value=".5">30 minutes</option>
+                            <option value="1">1 hour</option>
+                            <option value="2">2 hours</option>
+                            <option selected="" value="4">4 hours · Half day</option>
+                            <option value="8">8 hours · Full day</option>
+                            <option value="12">12 hours · Extended day</option>
+                            <option value="24">24 hours · Overnight</option>
+                            <option value="48">2 days</option>
+                            <option value="72">3 days</option>
+                            <option value="168">7 days</option>
+                            <option value="custom">Custom · use Discovery duration</option>
+                        </select>
+                        <p class="muted">Whole-day trips of 2 days or more end by 11:59 PM on the final calendar day.
+                            Shorter trips use elapsed hours.</p><label for="departDate">Departure date</label><input
+                            id="departDate" type="date" /><label for="start">Start time</label><input id="start"
+                            type="time" value="09:00" />
+                        <details class="planner-advanced">
+                            <summary>Return deadline (optional)</summary><label for="returnDate">Return by
+                                (optional)</label><input id="returnDate" type="datetime-local" />
+                            <p class="muted">A return deadline can shorten your available time when a departure date is
+                                selected.</p>
+                        </details>
+                    </div>
+                    <div class="planner-group">
+                        <p class="eyebrow">02 / TRAVEL PREFERENCES</p><label for="transport">Transportation
+                            scenario</label><select id="transport">
+                            <option value="drive">Driving</option>
+                            <option value="walk">Walking</option>
+                            <option value="cycle">Cycling</option>
+                            <option value="transit">Public transit</option>
+                            <option value="ferry">Ferry + ground travel</option>
+                        </select><label for="pace">Pace</label><select id="pace">
+                            <option value="relaxed">Relaxed · 20 min buffer</option>
+                            <option selected="" value="balanced">Balanced · 10 min buffer</option>
+                            <option value="active">Active · 5 min buffer</option>
+                        </select>
+                        <div class="daylight-panel">
+                            <p class="eyebrow">DAILY CONDITIONS</p><label class="check"><input id="daylightAware"
+                                    type="checkbox" /> Prefer daylight visits (ranking only)</label>
+                            <div id="daylightInfo"></div>
+                        </div>
+                        <div id="plannerOvernight" hidden><label for="dailyHours">Daily exploration
+                                window</label><select id="dailyHours">
+                                <option value="6">6 hours · Slow days</option>
+                                <option value="8">8 hours · Easy days</option>
+                                <option value="10" selected>10 hours · Balanced days</option>
+                                <option value="12">12 hours · Extended days</option>
+                            </select>
+                            <p id="dailyWindowHint" class="muted"></p><label for="stay">Overnight preference (sample
+                                per-person cost)</label><select id="stay">
+                                <option value="camp">Camping · $25/night</option>
+                                <option value="hotel">Hotel · $120/night</option>
+                                <option value="cabin">Cabin · $85/night</option>
+                            </select>
+                            <p class="muted">For longer journeys the model reserves overnight rest. Lodging and
+                                transportation are not booked or verified.</p>
+                        </div>
+                    </div>
+                    <div class="planner-group">
+                        <p class="eyebrow">03 / PERSONALIZE</p><label for="plannerBudget">Budget per
+                            person</label><select id="plannerBudget">
+                            <option value="0">Free only</option>
+                            <option value="25">Up to $25</option>
+                            <option value="60" selected>Up to $60</option>
+                            <option value="150">Up to $150</option>
+                            <option value="300">Up to $300</option>
+                            <option value="750">Up to $750</option>
+                            <option value="1500">Up to $1,500</option>
+                            <option value="3000">Up to $3,000</option>
+                        </select>
+                        <p class="muted">Shared with Discovery.</p><label class="check"><input id="meal"
+                                type="checkbox" /> Include meals in your journey</label>
+                        <div id="mealPreferences" hidden class="meal-preferences">
+                            <p class="eyebrow">DINING PREFERENCES</p>
+                            <div class="meal-checks"><label class="check"><input type="checkbox" id="breakfast" checked>
+                                    Breakfast</label><label class="check"><input type="checkbox" id="lunch" checked>
+                                    Lunch</label><label class="check"><input type="checkbox" id="dinner" checked>
+                                    Dinner</label></div>
+                            <label for="mealSort">Prioritize restaurants by</label><select id="mealSort">
+                                <option value="rated">Highest rated</option>
+                                <option value="popular">Most popular</option>
+                                <option value="budget">Budget-friendly</option>
+                                <option value="near">Closest to my journey</option>
+                                <option value="local">Local favorites &amp; hidden gems</option>
+                                <option value="scenic">Scenic dining</option>
+                            </select>
+                            <label for="mealBudget">Budget per person, per meal</label><select id="mealBudget">
+                                <option value="15">Up to $15</option>
+                                <option value="25" selected>Up to $25</option>
+                                <option value="50">Up to $50</option>
+                                <option value="999">Flexible</option>
+                            </select>
+                            <label for="mealCuisine">Cuisine preference</label><select id="mealCuisine">
+                                <option value="any">Any cuisine</option>
+                                <option value="Cafe">Cafés &amp; bakeries</option>
+                                <option value="American">American</option>
+                                <option value="Korean">Korean</option>
+                                <option value="Japanese">Japanese</option>
+                                <option value="Thai">Thai</option>
+                                <option value="Mexican">Mexican</option>
+                                <option value="Seafood">Seafood</option>
+                                <option value="Italian">Italian</option>
+                            </select>
+                            <p class="muted">Fictional restaurant names, ratings and hours for prototype exploration.
+                                Meal stops are scheduled when they fit your selected hours, route and budget. Generate
+                                again after changing preferences.</p>
+                        </div>
+                    </div><button id="generate" class="primary">Generate itinerary ✧</button><button id="optimize"
+                        class="secondary">Optimize stop order</button><button id="savePlan" class="secondary">Save
+                        current itinerary</button><button id="clearPlan" class="secondary">Clear
                         itinerary</button>
                     <p class="muted">Or add individual places from the explorer. Plans update when preferences change.
                     </p>
@@ -344,7 +438,13 @@
                     </div>
                     <div id="summary" class="stats"></div>
                     <div id="journeyBreakdown"></div>
-                    <div id="plannerFeedback" class="journey-box" role="status" hidden></div><div id="plannerView" class="planner-view" hidden><label for="plannerDensity">Itinerary view</label><select id="plannerDensity"><option value="detailed">Detailed</option><option value="compact">Compact</option></select></div><div id="timeline" aria-live="polite"></div>
+                    <div id="plannerFeedback" class="journey-box" role="status" hidden></div>
+                    <div id="plannerView" class="planner-view" hidden><label for="plannerDensity">Itinerary
+                            view</label><select id="plannerDensity">
+                            <option value="detailed">Detailed</option>
+                            <option value="compact">Compact</option>
+                        </select></div>
+                    <div id="timeline" aria-live="polite"></div>
                     <div id="journeyAlternative"></div>
                     <p class="muted">Travel estimates use straight-line distance and illustrative mode speeds, not
                         actual roads, transit or ferry schedules. Overnight stops are conceptual, not verified
@@ -357,13 +457,36 @@
             <h2>Let the day guide you.</h2>
             <p>Experiment with changing conditions and see how the discovery engine responds. All scenarios are
                 fictional, not forecasts or safety advice.</p>
-            <div class="scenario-grid" id="scenarios"><button data-weather="clear"><span>☼</span><strong>Clear
-                        skies</strong><small>Outdoor discovery</small></button><button
-                    data-weather="rain"><span>☂</span><strong>Rainy day</strong><small>Sheltered
-                        alternatives</small></button><button data-weather="snow"><span>❄</span><strong>Snow &
-                        ice</strong><small>Closure scenario</small></button><button
-                    data-weather="smoke"><span>≋</span><strong>Smoke / wildfire</strong><small>Simulated
-                        restrictions</small></button></div>
+            <div class="scenario-grid" id="scenarios"><button data-weather="clear"><strong>Clear
+                        skies</strong><small>Normal outdoor exposure; verify local conditions.</small></button><button
+                    data-weather="rain"><strong>Light rain</strong><small>Wet surfaces and slippery paths are
+                        possible.</small></button><button data-weather="heavyRain"><strong>Heavy
+                        rain</strong><small>Flooding, muddy trails and reduced visibility are
+                        possible.</small></button><button data-weather="snow"><strong>Snow & ice</strong><small>Icy
+                        roads and trails; check traction requirements.</small></button><button
+                    data-weather="wind"><strong>Strong winds</strong><small>Exposed terrain, falling branches and rough
+                        water are possible.</small></button><button
+                    data-weather="fog"><strong>Fog</strong><small>Reduced visibility on roads and
+                        trails.</small></button><button data-weather="heat"><strong>Extreme heat</strong><small>Heat
+                        exposure and dehydration are possible.</small></button><button
+                    data-weather="smoke"><strong>Wildfire & smoke</strong><small>Check air quality and official fire
+                        alerts.</small></button><button
+                    data-weather="storm"><strong>Thunderstorms</strong><small>Lightning and exposed terrain hazards are
+                        possible.</small></button></div>
+            <article class="panel comfort-panel">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">WEATHER &amp; COMFORT</p>
+                        <h3>Dress for the day.</h3>
+                        <p>Illustrative temperature outlook for your selected date and weather scenario.</p>
+                    </div>
+                    <div><label for="comfortUnit">Temperature unit</label><select id="comfortUnit">
+                            <option value="F">°F Fahrenheit</option>
+                            <option value="C">°C Celsius</option>
+                        </select></div>
+                </div>
+                <div id="comfortOutlook"></div>
+            </article>
             <div class="studio-grid">
                 <article class="panel">
                     <p class="eyebrow">CONTEXT SNAPSHOT</p>
@@ -398,22 +521,27 @@
                         <h3>Preview a change</h3><label for="envPreview">Test a different scenario</label><select
                             id="envPreview">
                             <option value="clear">Clear skies</option>
-                            <option value="rain">Rain</option>
-                            <option value="snow">Snow / ice</option>
-                            <option value="smoke">Smoke / wildfire</option>
+                            <option value="rain">Light rain</option>
+                            <option value="heavyRain">Heavy rain</option>
+                            <option value="snow">Snow & ice</option>
+                            <option value="wind">Strong winds</option>
+                            <option value="fog">Fog</option>
+                            <option value="heat">Extreme heat</option>
+                            <option value="smoke">Wildfire & smoke</option>
+                            <option value="storm">Thunderstorms</option>
                         </select>
                         <div id="envImpact" aria-live="polite"></div><button class="primary" id="envApply">Apply
                             scenario</button>
-                        <p class="muted">Applying may remove incompatible itinerary stops. Save your current journey
-                            first if you want to restore it.</p>
+                        <p class="muted">Weather changes provide advisories without removing stops. Access restrictions
+                            are selected separately in Discovery.</p>
                     </div>
                 </div>
             </div>
             <div class="studio-grid env-detail">
                 <article class="panel">
                     <p class="eyebrow">CONDITION MONITOR</p>
-                    <h3>Destination restrictions</h3><label for="envScope">Show</label><select id="envScope">
-                        <option value="restricted">Restricted samples</option>
+                    <h3>Destination & access alerts</h3><label for="envScope">Show</label><select id="envScope">
+                        <option value="restricted">Destinations with alerts</option>
                         <option value="all">All catalog destinations</option>
                     </select>
                     <div id="envRestrictions" class="env-list"></div>

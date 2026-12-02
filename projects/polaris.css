@@ -2220,69 +2220,524 @@ img[src$="aquarium.jpeg"] {
         margin-right: 0;
     }
 }
+
 /* Keep category names; hide redundant labels only when a photograph is present. */
 .place-art:has(.destination-photo) .art-label,
-.editorial-art:has(.destination-photo) .art-label { display: none !important; }
+.editorial-art:has(.destination-photo) .art-label {
+    display: none !important;
+}
 
 /* Journey Planner refinements — scoped to planner */
-#planner .planner-group {border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
-#planner .planner-group > .eyebrow {margin:0 0 8px}
-#planner .plan-options input[type=date],#planner .plan-options input[type=datetime-local] {width:100%;min-width:0;min-height:44px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
-#planner .planner-advanced {margin-top:16px;border:1px solid var(--line);border-radius:8px;padding:10px}
-#planner .planner-advanced summary {cursor:pointer;font-weight:600;font-size:13px}
-#planner .planner-group .check {margin:10px 0}
-#planner .journey-costs {column-gap:24px;row-gap:0}
-#planner .journey-costs > div {padding:9px 0;border-bottom:1px solid var(--line)}
-#planner .journey-costs > div:last-child {font-weight:700;color:var(--green)}
-#planner .planner-empty {text-align:center;padding:28px 20px}
-#planner .planner-empty > span {font-size:32px;color:var(--green)}
-#planner .planner-empty p {max-width:42ch;margin:8px auto;color:var(--muted)}
-#planner .stop {padding:8px 0 20px 25px;margin-left:14px}
-#planner .stop:before {display:none}
-#planner .planner-icon {position:absolute;left:-15px;top:8px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-weight:700}
-#planner .journey-travel .planner-icon {background:#668b9b;color:#101f29}
-#planner .journey-buffer .planner-icon {background:#dcc99d;color:#142d3d}
-#planner .journey-rest .planner-icon {background:#b9b6d0;color:#142d3d}
-#planner .planner-visit {border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:8px;background:var(--bg)}
-#planner .planner-art {position:relative;overflow:hidden;background:var(--soft);height:clamp(145px,18vw,220px)}
-#planner .planner-art > svg,#planner .planner-art > img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#planner .planner-fallback-label {position:absolute;bottom:5px;left:5px;padding:2px 6px;background:#142d3d;color:#fff;font-size:10px;border-radius:4px}
-#planner .planner-art:has(img) .planner-fallback-label {display:none}
-#planner .planner-visit-body {padding:16px}
-#planner .planner-visit-body h3 {margin:4px 0}
-#planner .planner-visit-body .eyebrow {font-size:10px}
-#planner .planner-alternative {flex-wrap:wrap;gap:12px}
-#planner .planner-alternative .planner-art {width:100px;height:76px;flex:none;border-radius:8px}
-#planner .planner-alt-copy {flex:1;min-width:130px}
-#planner button:disabled {opacity:.5;cursor:not-allowed}
-@media(max-width:480px){#planner .journey-costs {grid-template-columns:1fr}#planner .planner-alternative .planner-art {width:76px;height:64px}#planner .planner-visit-body {padding:12px}}
+#planner .planner-group {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    margin-top: 20px
+}
+
+#planner .planner-group>.eyebrow {
+    margin: 0 0 8px
+}
+
+#planner .plan-options input[type=date],
+#planner .plan-options input[type=datetime-local] {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    font: inherit
+}
+
+#planner .planner-advanced {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px
+}
+
+#planner .planner-advanced summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px
+}
+
+#planner .planner-group .check {
+    margin: 10px 0
+}
+
+#planner .journey-costs {
+    column-gap: 24px;
+    row-gap: 0
+}
+
+#planner .journey-costs>div {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line)
+}
+
+#planner .journey-costs>div:last-child {
+    font-weight: 700;
+    color: var(--green)
+}
+
+#planner .planner-empty {
+    text-align: center;
+    padding: 28px 20px
+}
+
+#planner .planner-empty>span {
+    font-size: 32px;
+    color: var(--green)
+}
+
+#planner .planner-empty p {
+    max-width: 42ch;
+    margin: 8px auto;
+    color: var(--muted)
+}
+
+#planner .stop {
+    padding: 8px 0 20px 25px;
+    margin-left: 14px
+}
+
+#planner .stop:before {
+    display: none
+}
+
+#planner .planner-icon {
+    position: absolute;
+    left: -15px;
+    top: 8px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 700
+}
+
+#planner .journey-travel .planner-icon {
+    background: #668b9b;
+    color: #101f29
+}
+
+#planner .journey-buffer .planner-icon {
+    background: #dcc99d;
+    color: #142d3d
+}
+
+#planner .journey-rest .planner-icon {
+    background: #b9b6d0;
+    color: #142d3d
+}
+
+#planner .planner-visit {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 8px;
+    background: var(--bg)
+}
+
+#planner .planner-art {
+    position: relative;
+    overflow: hidden;
+    background: var(--soft);
+    height: clamp(145px, 18vw, 220px)
+}
+
+#planner .planner-art>svg,
+#planner .planner-art>img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+#planner .planner-fallback-label {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    padding: 2px 6px;
+    background: #142d3d;
+    color: #fff;
+    font-size: 10px;
+    border-radius: 4px
+}
+
+#planner .planner-art:has(img) .planner-fallback-label {
+    display: none
+}
+
+#planner .planner-visit-body {
+    padding: 16px
+}
+
+#planner .planner-visit-body h3 {
+    margin: 4px 0
+}
+
+#planner .planner-visit-body .eyebrow {
+    font-size: 10px
+}
+
+#planner .planner-alternative {
+    flex-wrap: wrap;
+    gap: 12px
+}
+
+#planner .planner-alternative .planner-art {
+    width: 100px;
+    height: 76px;
+    flex: none;
+    border-radius: 8px
+}
+
+#planner .planner-alt-copy {
+    flex: 1;
+    min-width: 130px
+}
+
+#planner button:disabled {
+    opacity: .5;
+    cursor: not-allowed
+}
+
+@media(max-width:480px) {
+    #planner .journey-costs {
+        grid-template-columns: 1fr
+    }
+
+    #planner .planner-alternative .planner-art {
+        width: 76px;
+        height: 64px
+    }
+
+    #planner .planner-visit-body {
+        padding: 12px
+    }
+}
 
 /* Multi-day journey organization */
-#planner .planner-day{border:1px solid var(--line);border-radius:12px;margin:12px 0;overflow:hidden}
-#planner .planner-day>summary{padding:16px;cursor:pointer;background:var(--bg)}
-#planner .planner-day>summary .eyebrow{display:inline-block;margin:0 12px 0 0}
-#planner .planner-day-body{padding:16px}
-#planner .planner-view{display:flex;align-items:center;gap:12px;margin:12px 0;flex-wrap:wrap}
-#planner .planner-view select{width:auto;min-width:140px}
-#planner .planner-compact .planner-visit .planner-art{display:none}
-#planner .planner-compact .stop{padding-bottom:10px}
-#planner .planner-alt-actions{display:flex;gap:6px;flex-direction:column;align-items:stretch;max-width:100%;min-width:150px}
-#planner .planner-alt-actions select{width:100%;max-width:220px}
-#planner [hidden]{display:none!important}
-#planner #plannerFeedback{margin:12px 0}
+#planner .planner-day {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin: 12px 0;
+    overflow: hidden
+}
+
+#planner .planner-day>summary {
+    padding: 16px;
+    cursor: pointer;
+    background: var(--bg)
+}
+
+#planner .planner-day>summary .eyebrow {
+    display: inline-block;
+    margin: 0 12px 0 0
+}
+
+#planner .planner-day-body {
+    padding: 16px
+}
+
+#planner .planner-view {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+    flex-wrap: wrap
+}
+
+#planner .planner-view select {
+    width: auto;
+    min-width: 140px
+}
+
+#planner .planner-compact .planner-visit .planner-art {
+    display: none
+}
+
+#planner .planner-compact .stop {
+    padding-bottom: 10px
+}
+
+#planner .planner-alt-actions {
+    display: flex;
+    gap: 6px;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 100%;
+    min-width: 150px
+}
+
+#planner .planner-alt-actions select {
+    width: 100%;
+    max-width: 220px
+}
+
+#planner [hidden] {
+    display: none !important
+}
+
+#planner #plannerFeedback {
+    margin: 12px 0
+}
 
 /* Compact alternative actions and constraint feedback */
-#planner .planner-alt-actions{min-width:140px;flex:0 1 180px;align-self:center}
-#planner .planner-alt-more{border:1px solid var(--line);border-radius:8px;padding:10px;max-width:100%}
-#planner .planner-alt-more summary{cursor:pointer;font-weight:600;font-size:13px}
-#planner .planner-alt-more[open] summary{margin-bottom:10px}
-#planner .planner-alt-more label{display:block;margin:6px 0}
-#planner .planner-alt-more button,#planner .planner-alt-more select{width:100%;margin-top:6px;max-width:100%}
-#planner .planner-alt-copy .planner-alt-reason{font-size:12px;margin-top:6px;line-height:1.5}
-@media(max-width:600px){#planner .planner-alt-actions{flex:1 1 100%;min-width:0} }
+#planner .planner-alt-actions {
+    min-width: 140px;
+    flex: 0 1 180px;
+    align-self: center
+}
+
+#planner .planner-alt-more {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px;
+    max-width: 100%
+}
+
+#planner .planner-alt-more summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px
+}
+
+#planner .planner-alt-more[open] summary {
+    margin-bottom: 10px
+}
+
+#planner .planner-alt-more label {
+    display: block;
+    margin: 6px 0
+}
+
+#planner .planner-alt-more button,
+#planner .planner-alt-more select {
+    width: 100%;
+    margin-top: 6px;
+    max-width: 100%
+}
+
+#planner .planner-alt-copy .planner-alt-reason {
+    font-size: 12px;
+    margin-top: 6px;
+    line-height: 1.5
+}
+
+@media(max-width:600px) {
+    #planner .planner-alt-actions {
+        flex: 1 1 100%;
+        min-width: 0
+    }
+}
 
 /* Combined dining preferences */
-.meal-preferences{border-top:1px solid var(--line, #a4b9c5);margin-top:12px;padding-top:16px}.meal-preferences[hidden]{display:none}.meal-checks{display:flex;flex-wrap:wrap;gap:8px 14px;margin-bottom:12px}.meal-swap{margin:12px 0}.meal-swap summary{cursor:pointer;font-weight:600}.meal-swap p{margin:8px 0}.destination-disclaimer{border-top:1px solid var(--line,#a4b9c5);padding-top:16px;margin-top:20px;font-size:.85rem;line-height:1.6}
+.meal-preferences {
+    border-top: 1px solid var(--line, #a4b9c5);
+    margin-top: 12px;
+    padding-top: 16px
+}
+
+.meal-preferences[hidden] {
+    display: none
+}
+
+.meal-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 12px
+}
+
+.meal-swap {
+    margin: 12px 0
+}
+
+.meal-swap summary {
+    cursor: pointer;
+    font-weight: 600
+}
+
+.meal-swap p {
+    margin: 8px 0
+}
+
+.destination-disclaimer {
+    border-top: 1px solid var(--line, #a4b9c5);
+    padding-top: 16px;
+    margin-top: 20px;
+    font-size: .85rem;
+    line-height: 1.6
+}
 
 /* Local events */
-.event-controls{margin:12px 0 20px;padding:18px 22px}.event-controls summary{cursor:pointer;font-weight:600}.event-controls select{width:100%;margin:6px 0 12px}.event-info{display:grid;gap:5px;padding:12px 0;font-size:.85rem}.event-info strong,.event-fixed{font-weight:600}.event-info span{font-size:.82rem}.journey-wait .planner-icon{background:#a58d68;color:#fff}
+.event-controls {
+    margin: 12px 0 20px;
+    padding: 18px 22px
+}
+
+.event-controls summary {
+    cursor: pointer;
+    font-weight: 600
+}
+
+.event-controls select {
+    width: 100%;
+    margin: 6px 0 12px
+}
+
+.event-info {
+    display: grid;
+    gap: 5px;
+    padding: 12px 0;
+    font-size: .85rem
+}
+
+.event-info strong,
+.event-fixed {
+    font-weight: 600
+}
+
+.event-info span {
+    font-size: .82rem
+}
+
+.journey-wait .planner-icon {
+    background: #a58d68;
+    color: #fff
+}
+
+/* Daylight planning */
+.daylight-panel {
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid currentColor;
+    border-radius: 10px
+}
+
+.daylight-panel .check {
+    margin: 0 0 10px
+}
+
+.solar-times {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+    font-size: .85rem
+}
+
+.solar-times b {
+    display: block
+}
+
+.solar-track {
+    position: relative;
+    height: 8px;
+    border-radius: 8px;
+    background: #85839e;
+    overflow: hidden;
+    margin: 10px 0
+}
+
+.solar-track span {
+    position: absolute;
+    height: 100%;
+    background: #c5a878
+}
+
+.daylight-panel p {
+    font-size: .8rem;
+    margin: 8px 0 0
+}
+
+.solar-visit {
+    font-size: .85rem;
+    font-weight: 600
+}
+
+.condition-advisory {
+    border-left: 3px solid #B99753;
+    padding: .4rem .65rem;
+    margin: .55rem 0;
+    font-size: .85rem;
+}
+
+.scenario-grid button small {
+    line-height: 1.45;
+}
+
+/* Weather & comfort: shared theme colors, responsive metric layout. */
+.comfort-panel {
+    margin: 24px 0
+}
+
+.comfort-metrics,
+.comfort-hours {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0
+}
+
+.comfort-hours {
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+}
+
+.comfort-metrics>div,
+.comfort-hours>div,
+.comfort-stop {
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px
+}
+
+.comfort-metrics strong {
+    font-size: clamp(17px, 2.3vw, 26px)
+}
+
+.comfort-hours strong {
+    font-size: 18px
+}
+
+.comfort-stop {
+    margin: 10px 0;
+    font-size: 13px;
+    line-height: 1.5
+}
+
+.comfort-stop small {
+    opacity: .8
+}
+
+.comfort-panel .section-head {
+    flex-wrap: wrap
+}
+
+.comfort-panel h4 {
+    margin: 12px 0 6px
+}
+
+@media(max-width:600px) {
+    .comfort-metrics {
+        grid-template-columns: 1fr
+    }
+
+    .comfort-hours {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+}
