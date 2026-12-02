@@ -140,7 +140,7 @@
                     <h2 id="inspirationTitle">A world worth wandering.</h2>
                 </div>
                 <p>From forest trails to waterfront streets, discover different ways to spend your time. Open any story
-                    to explore its sample destination profile.</p>
+                    to explore its destination profile.</p>
             </div>
             <div id="editorialGallery" class="editorial-gallery"></div>
             <p class="muted editorial-note">Curated inspiration, not live recommendations. Illustrations are not
@@ -255,7 +255,8 @@
                                 class="check"><input type="checkbox" id="layerLabels" checked> Region labels</label>
                         </div>
                         <div id="map" class="map" aria-label="Schematic map with selectable destinations"></div>
-                        <div class="map-legend"><span>● Available sample</span><span>◇ Selected</span><span>× Simulated
+                        <div class="map-legend"><span>● Available in selected scenario</span><span>◇
+                                Selected</span><span>× Simulated
                                 closure</span><span>★ Starting point</span></div>
                     </div>
                     <div id="alerts" class="notice" role="status"></div>
@@ -275,7 +276,7 @@
         <section class="wrap" id="planner">
             <p class="eyebrow">02 / JOURNEY PLANNER</p>
             <h2>Make every moment count.</h2>
-            <p>Build a sample round trip from your chosen starting point. Estimates include travel between stops and
+            <p>Build a round trip from your chosen starting point. Estimates include travel between stops and
                 return travel.</p>
             <div class="plan-grid">
                 <div class="panel plan-options">
@@ -321,8 +322,15 @@
                             <option selected="" value="balanced">Balanced · 10 min buffer</option>
                             <option value="active">Active · 5 min buffer</option>
                         </select>
-                        <div id="plannerOvernight" hidden><label for="stay">Overnight preference (sample per-person
-                                cost)</label><select id="stay">
+                        <div id="plannerOvernight" hidden><label for="dailyHours">Daily exploration
+                                window</label><select id="dailyHours">
+                                <option value="6">6 hours · Slow days</option>
+                                <option value="8">8 hours · Easy days</option>
+                                <option value="10" selected>10 hours · Balanced days</option>
+                                <option value="12">12 hours · Extended days</option>
+                            </select>
+                            <p id="dailyWindowHint" class="muted"></p><label for="stay">Overnight preference (sample
+                                per-person cost)</label><select id="stay">
                                 <option value="camp">Camping · $25/night</option>
                                 <option value="hotel">Hotel · $120/night</option>
                                 <option value="cabin">Cabin · $85/night</option>
@@ -344,8 +352,42 @@
                             <option value="3000">Up to $3,000</option>
                         </select>
                         <p class="muted">Shared with Discovery.</p><label class="check"><input id="meal"
-                                type="checkbox" /> Include a dining stop if it
-                            fits</label>
+                                type="checkbox" /> Include meals in your journey</label>
+                        <div id="mealPreferences" hidden class="meal-preferences">
+                            <p class="eyebrow">DINING PREFERENCES</p>
+                            <div class="meal-checks"><label class="check"><input type="checkbox" id="breakfast" checked>
+                                    Breakfast</label><label class="check"><input type="checkbox" id="lunch" checked>
+                                    Lunch</label><label class="check"><input type="checkbox" id="dinner" checked>
+                                    Dinner</label></div>
+                            <label for="mealSort">Prioritize restaurants by</label><select id="mealSort">
+                                <option value="rated">Highest rated</option>
+                                <option value="popular">Most popular</option>
+                                <option value="budget">Budget-friendly</option>
+                                <option value="near">Closest to my journey</option>
+                                <option value="local">Local favorites &amp; hidden gems</option>
+                                <option value="scenic">Scenic dining</option>
+                            </select>
+                            <label for="mealBudget">Budget per person, per meal</label><select id="mealBudget">
+                                <option value="15">Up to $15</option>
+                                <option value="25" selected>Up to $25</option>
+                                <option value="50">Up to $50</option>
+                                <option value="999">Flexible</option>
+                            </select>
+                            <label for="mealCuisine">Cuisine preference</label><select id="mealCuisine">
+                                <option value="any">Any cuisine</option>
+                                <option value="Cafe">Cafés &amp; bakeries</option>
+                                <option value="American">American</option>
+                                <option value="Korean">Korean</option>
+                                <option value="Japanese">Japanese</option>
+                                <option value="Thai">Thai</option>
+                                <option value="Mexican">Mexican</option>
+                                <option value="Seafood">Seafood</option>
+                                <option value="Italian">Italian</option>
+                            </select>
+                            <p class="muted">Fictional restaurant names, ratings and hours for prototype exploration.
+                                Meal stops are scheduled when they fit your selected hours, route and budget. Generate
+                                again after changing preferences.</p>
+                        </div>
                     </div><button id="generate" class="primary">Generate itinerary ✧</button><button id="optimize"
                         class="secondary">Optimize stop order</button><button id="savePlan" class="secondary">Save
                         current itinerary</button><button id="clearPlan" class="secondary">Clear
@@ -370,7 +412,7 @@
                     <div id="journeyAlternative"></div>
                     <p class="muted">Travel estimates use straight-line distance and illustrative mode speeds, not
                         actual roads, transit or ferry schedules. Overnight stops are conceptual, not verified
-                        accommodation. Costs are per-person sample estimates.</p>
+                        accommodation. Costs are per-person estimates.</p>
                 </div>
             </div>
         </section>

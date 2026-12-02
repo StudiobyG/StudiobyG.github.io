@@ -2540,3 +2540,42 @@ img[src$="aquarium.jpeg"] {
         min-width: 0
     }
 }
+
+/* Combined dining preferences */
+.meal-preferences {
+    border-top: 1px solid var(--line, #a4b9c5);
+    margin-top: 12px;
+    padding-top: 16px
+}
+
+.meal-preferences[hidden] {
+    display: none
+}
+
+.meal-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-bottom: 12px
+}
+
+.meal-swap {
+    margin: 12px 0
+}
+
+.meal-swap summary {
+    cursor: pointer;
+    font-weight: 600
+}
+
+.meal-swap p {
+    margin: 8px 0
+}
+
+.destination-disclaimer {
+    border-top: 1px solid var(--line, #a4b9c5);
+    padding-top: 16px;
+    margin-top: 20px;
+    font-size: .85rem;
+    line-height: 1.6
+}
