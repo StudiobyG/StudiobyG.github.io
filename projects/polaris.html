@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="polaris.css">
     <script src="polaris.js" defer></script>
     <script src="polaris-regional-map.js" defer></script>
+    <script src="polaris-journey-map.js" defer></script>
 </head>
 
 <body><a class="skip" href="#explore">Skip to explorer</a>
@@ -438,6 +439,27 @@
                     </div>
                     <div id="summary" class="stats"></div>
                     <div id="journeyBreakdown"></div>
+                    <section class="journey-map-panel" aria-labelledby="journeyMapTitle">
+                        <p class="eyebrow">YOUR JOURNEY / GEOGRAPHIC OVERVIEW</p>
+                        <h3 id="journeyMapTitle">See where the day takes you.</h3>
+                        <p class="muted">Explore the sequence of your planned stops, meals and events.</p>
+                        <p id="journeyMapEmpty" class="muted">Generate an itinerary or add a destination to see your
+                            journey here.</p>
+                        <div id="journeyMapContent" hidden>
+                            <div class="journey-map-controls"><label for="journeyMapDay">Show travel day</label><select
+                                    id="journeyMapDay">
+                                    <option value="all">All days</option>
+                                </select><button type="button" id="journeyMapFit">Fit journey</button><button
+                                    type="button" id="journeyMapRetry" hidden>Retry map</button></div>
+                            <div id="journeyMapLegend" class="journey-map-legend"></div>
+                            <div id="journeyMapCanvas" aria-label="Interactive geographic itinerary map"></div>
+                            <p id="journeyMapStatus" class="muted" role="status"></p>
+                            <p class="muted">Lines show approximate straight-line stop order, not road routes or
+                                navigation. Overnight locations are conceptual. Conditions and ratings are prototype
+                                estimates.</p>
+                            <div id="journeyMapStops" class="journey-map-stops" aria-label="Journey stop list"></div>
+                        </div>
+                    </section>
                     <div id="plannerFeedback" class="journey-box" role="status" hidden></div>
                     <div id="plannerView" class="planner-view" hidden><label for="plannerDensity">Itinerary
                             view</label><select id="plannerDensity">

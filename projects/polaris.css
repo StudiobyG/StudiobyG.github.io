@@ -2741,3 +2741,166 @@ img[src$="aquarium.jpeg"] {
         grid-template-columns: repeat(2, minmax(0, 1fr))
     }
 }
+
+/* Dedicated itinerary map — independent of Discovery's regional map. */
+.journey-map-panel {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 24px 0;
+    background: var(--panel);
+    min-width: 0
+}
+
+.journey-map-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 16px 0
+}
+
+.journey-map-controls label {
+    margin: 0
+}
+
+.journey-map-controls select {
+    width: auto;
+    max-width: 100%
+}
+
+.journey-map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 12px 0;
+    font-size: 13px
+}
+
+.journey-map-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px
+}
+
+.journey-map-legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block
+}
+
+#journeyMapCanvas {
+    height: 380px;
+    width: 100%;
+    background: var(--map);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative
+}
+
+#journeyMapCanvas[hidden],
+#journeyMapContent[hidden],
+#journeyMapRetry[hidden],
+#journeyMapEmpty[hidden] {
+    display: none !important
+}
+
+.journey-map-stops {
+    display: grid;
+    gap: 8px;
+    max-height: 330px;
+    overflow: auto;
+    margin-top: 12px
+}
+
+.journey-map-stop {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px;
+    text-align: left;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--ink);
+    width: 100%;
+    font: inherit;
+    cursor: pointer
+}
+
+.journey-map-stop strong,
+.journey-map-stop small {
+    display: block
+}
+
+.journey-map-stop small {
+    color: var(--muted);
+    line-height: 1.5
+}
+
+.journey-map-stop[aria-current=true] {
+    outline: 2px solid var(--green);
+    outline-offset: -2px
+}
+
+.journey-map-number,
+.journey-map-pin {
+    background: var(--day-color, #142d3d);
+    color: white;
+    border: 2px solid white;
+    border-radius: 50%;
+    min-width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    font: bold 13px 'DM Sans', sans-serif;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px #0004
+}
+
+.journey-map-pin {
+    cursor: pointer;
+    padding: 0;
+    width: 32px
+}
+
+.journey-map-pin:focus-visible,
+.journey-map-stop:focus-visible {
+    outline: 3px solid #b58a49;
+    outline-offset: 3px
+}
+
+#journeyMapCanvas .maplibregl-popup-content {
+    background: var(--panel);
+    color: var(--ink);
+    padding: 16px;
+    max-width: 240px
+}
+
+#journeyMapCanvas .maplibregl-popup-content p {
+    margin: 5px 0;
+    font-size: 13px
+}
+
+#journeyMapCanvas .maplibregl-popup-close-button {
+    color: var(--ink)
+}
+
+@media(max-width:600px) {
+    .journey-map-panel {
+        padding: 12px
+    }
+
+    #journeyMapCanvas {
+        height: 300px
+    }
+
+    .journey-map-controls {
+        align-items: flex-start
+    }
+
+    .journey-map-controls select {
+        flex: 1
+    }
+}
