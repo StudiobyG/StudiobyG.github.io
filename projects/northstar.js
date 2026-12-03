@@ -1,140 +1,1103 @@
-'use strict';
-// All metadata below is illustrative, not a live travel database.
-const $ = id => document.getElementById(id);
-const origins = { seattle: [47.606, -122.332, 'Seattle'], lynnwood: [47.82, -122.315, 'Lynnwood'], bellevue: [47.61, -122.20, 'Bellevue'], everett: [47.98, -122.20, 'Everett'] };
-const cats = { all: 'All experiences', outdoor: 'Hiking & outdoors', city: 'City & culture', camp: 'Camping', coast: 'Coastal activities', wildlife: 'Wildlife', scenic: 'Scenic escapes', food: 'Dining' };
-// id, name, category, latitude, longitude, visit minutes, sample cost, parking cost, step-free, indoor, description, details
-const raw = [
-    ['discovery', 'Discovery Park', 'outdoor', 47.657, -122.406, 90, 0, 0, false, false, 'Forest paths, bluffs and sweeping Sound views.', 'Moderate trail · restrooms near visitor area · sample pass: none'],
-    ['rattlesnake', 'Rattlesnake Ledge', 'outdoor', 47.434, -121.769, 150, 0, 0, false, false, 'A forest climb toward a dramatic lake overlook.', 'Steep trail · sample restroom at trailhead · check trail conditions'],
-    ['snoqualmie', 'Snoqualmie Falls', 'scenic', 47.542, -121.837, 45, 0, 0, true, false, 'A dramatic waterfall and upper viewing area.', 'Upper viewpoint only for step-free scenario · restroom · lower trail separate'],
-    ['pike', 'Pike Place Market', 'city', 47.609, -122.342, 75, 15, 12, true, true, 'Local makers, market stalls and historic streets.', 'Some step-free routes · elevators may be needed · parking can be difficult'],
-    ['museum', 'Seattle Art Museum', 'city', 47.607, -122.338, 90, 30, 12, true, true, 'An indoor art and culture experience.', 'Sample elevator access · restroom · check admission and hours'],
-    ['arboretum', 'Washington Park Arboretum', 'outdoor', 47.64, -122.29, 75, 0, 0, true, false, 'Garden paths and seasonal foliage.', 'Selected paths only · sample restroom · verify surfaces'],
-    ['edmonds', 'Edmonds waterfront', 'scenic', 47.81, -122.385, 60, 0, 0, true, false, 'A waterfront stroll and mountain views.', 'Sample paved route · restroom · limited parking'],
-    ['golden', 'Golden Gardens Park', 'coast', 47.692, -122.403, 60, 0, 0, false, false, 'Beach exploration and a sample fishing outing.', 'Fishing scenario only · check licenses, rules and tides · restroom'],
-    ['shilshole', 'Shilshole Bay', 'coast', 47.68, -122.405, 90, 15, 0, false, false, 'A sample crabbing and squidding discovery stop.', 'Not a verified harvest site · check current legal areas, seasons and limits'],
-    ['kayak', 'Kayak Point', 'coast', 48.134, -122.367, 90, 10, 10, false, false, 'Coastal scenery and a sample clam or oyster exploration scenario.', 'Harvesting not confirmed legal · check health closures, tides, licenses and rules'],
-    ['deception', 'Deception Pass State Park', 'camp', 48.394, -122.65, 240, 35, 10, false, false, 'A sample campsite discovery and forest outing.', 'Day visit preview only · campsite availability unknown · check official reservations and pass'],
-    ['saltwater', 'Saltwater State Park', 'camp', 47.372, -122.324, 180, 25, 10, false, false, 'A sample campground and shoreline retreat.', 'Day visit preview only · sample reservation planning · verify campground operations'],
-    ['whale', 'Lighthouse Park, Mukilteo', 'wildlife', 47.949, -122.307, 60, 0, 5, true, false, 'A shoreline lookout for possible marine wildlife.', 'Whales and sea lions not guaranteed · keep wildlife distance · sample restroom'],
-    ['nisqually', 'Billy Frank Jr. Nisqually refuge', 'wildlife', 47.073, -122.711, 100, 5, 0, true, false, 'Wetland birdwatching and a boardwalk experience.', 'Selected boardwalk scenario · check refuge access and hours'],
-    ['aquarium', 'Seattle Aquarium', 'wildlife', 47.608, -122.343, 90, 45, 12, true, true, 'An indoor marine life experience including sea otter discovery.', 'Sample accessible routes · verify exhibits, tickets and hours'],
-    ['alki', 'Alki Beach', 'scenic', 47.58, -122.407, 60, 0, 0, true, false, 'A waterfront walk with city and mountain views.', 'Sample paved route · restroom · parking may be difficult'],
-    ['bellevue', 'Bellevue Downtown Park', 'city', 47.612, -122.204, 45, 0, 0, true, false, 'A landscaped urban park and a relaxed stroll.', 'Sample paved loop · restroom · verify parking limits'],
-    ['ballard', 'Ballard dining district', 'food', 47.668, -122.384, 60, 25, 5, true, true, 'A flexible neighborhood meal stop.', 'Sample restaurant budget · individual access and hours vary'],
-    ['edmondsfood', 'Downtown Edmonds dining', 'food', 47.811, -122.377, 60, 25, 0, true, true, 'A relaxed meal after waterfront exploration.', 'Sample budget · individual access and hours vary'],
-    ['seattlefood', 'Seattle waterfront dining', 'food', 47.605, -122.339, 60, 30, 12, true, true, 'A sample meal near downtown attractions.', 'Sample budget · individual access and hours vary'],
-    ['mountsi', 'Mount Si', 'outdoor', 47.507, -121.737, 240, 0, 10, false, false, 'A challenging mountain hike scenario.', 'Strenuous · sample pass cost · trailhead restroom · verify trail access'],
-    ['everett', 'Everett waterfront', 'scenic', 48.005, -122.223, 60, 0, 0, true, false, 'Marina paths and a quiet scenic outing.', 'Sample paved route · restroom · verify parking']];
-const places = raw.map(([id, name, cat, lat, lon, duration, cost, parking, access, indoor, desc, details]) => ({ id, name, cat, lat, lon, duration, cost, parking, access, indoor, desc, details }));
-const byId = id => places.find(p => p.id === id);
-const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } };
-const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)) } catch { } };
-let saved = new Set(read('polaris-saved', [])), category = 'all', selected = null, plan = [], zoom = 1, toastTimer;
-const state = () => ({ origin: origins[$('origin').value], limit: journeyLimit(), transport: $('transport').value, stay: $('stay').value, budget: +$('budget').value, weather: $('weather').value, query: $('query').value.trim().toLowerCase(), access: $('access').checked, parking: $('parking').checked, savedOnly: $('savedOnly').checked, closed: $('closed').checked, buffer: { relaxed: 20, balanced: 10, active: 5 }[$('pace').value] });
-const fmt = n => `${Math.floor(n / 1440) ? Math.floor(n / 1440) + 'd ' : ''}${Math.floor(n % 1440 / 60) ? Math.floor(n % 1440 / 60) + 'h ' : ''}${n % 60 ? n % 60 + 'm' : n === 0 ? '0m' : ''}`.trim();
-const money = n => n ? '$' + n : 'Free';
-function distance(a, b) { const r = Math.PI / 180, lat = (a[0] + b[0]) / 2 * r; return 111 * Math.hypot(a[0] - b[0], (a[1] - b[1]) * Math.cos(lat)) }
-const coord = p => [p.lat, p.lon];
-function travel(a, b) { const d = distance(a, b), mode = $('transport').value; const [speed, overhead] = { drive: [40, 8], walk: [4, 0], cycle: [15, 3], transit: [25, 15], ferry: [22, 30] }[mode]; return d < .4 ? 0 : Math.ceil((d / speed * 60 + overhead) / 5) * 5 }
-function closure(p, s) { if (s.weather === 'smoke' && !p.indoor) return 'Simulated smoke restriction'; if (s.weather === 'snow' && ['rattlesnake', 'mountsi', 'deception'].includes(p.id)) return 'Simulated snow/ice closure'; if (s.weather === 'rain' && p.id === 'mountsi') return 'Simulated trail closure'; return '' }
-function totalCost(p) { return p.cost + p.parking }
-function single(p, s) { return travel(s.origin, coord(p)) * 2 + p.duration + s.buffer }
-function eligible(p, s) { return ($('setting').value === 'any' || ($('setting').value === 'indoor') === p.indoor) && !closure(p, s) && (!s.access || p.access) && (!s.parking || !p.parking) && travel(s.origin, coord(p)) <= reach && single(p, s) <= s.limit && metrics([p.id], s).cost <= s.budget }
-function score(p, s) { return (p.indoor && s.weather !== 'clear' ? 80 : 0) + (saved.has(p.id) ? 25 : 0) - single(p, s) / 10 - totalCost(p) / 5 }
-function visible(s) { return places.filter(p => discoveryMatch(p, s) && (category === 'all' || p.cat === category) && (!s.query || `${p.name} ${p.desc} ${p.details} ${cats[p.cat]}`.toLowerCase().includes(s.query)) && (!s.savedOnly || saved.has(p.id)) && (eligible(p, s) || (s.closed && closure(p, s) && (!s.access || p.access) && (!s.parking || !p.parking) && single(p, s) <= s.limit && totalCost(p) <= s.budget))).sort((a, b) => $('sort').value === 'time' ? single(a, s) - single(b, s) : $('sort').value === 'cost' ? totalCost(a) - totalCost(b) : score(b, s) - score(a, s)) }
-function journeyLimit() { const hours = Math.max(.25, Math.min(168, Number($('time').value) || .25)); let limit = Math.round(hours * 60); const date = $('departDate').value, ret = $('returnDate').value; if (date && ret) { const delta = (new Date(ret) - new Date(date + 'T' + ($('start').value || '09:00'))) / 60000; if (Number.isFinite(delta)) limit = Math.max(0, Math.min(limit, Math.floor(delta))); } return limit }
-function metrics(ids, s) { let prev = s.origin, minutes = 0, activity = 0, food = 0, parking = 0, transport = 0, rest = 0, buffer = 0, driveTotal = 0, legs = [], events = [], nights = 0, dayWork = 0; const nightCost = { camp: 25, hotel: 120, cabin: 85 }[s.stay]; const rate = { drive: .18, walk: 0, cycle: 0, transit: .10, ferry: .30 }[s.transport]; const addTravel = (a, b) => { const t = travel(a, b); transport += Math.round(distance(a, b) * rate); driveTotal += t; return t }; function sleepIfNeeded(next) { if (s.limit >= 1440 && dayWork > 0 && dayWork + next > 600) { const sleep = Math.max(480, 1440 - dayWork); events.push({ type: 'rest', at: minutes, duration: sleep }); minutes += sleep; rest += sleep; nights++; dayWork = 0; } } for (const id of ids) { const p = byId(id); if (!p) continue; const drive = travel(prev, coord(p)); sleepIfNeeded(drive + p.duration + s.buffer); const t = addTravel(prev, coord(p)); if (t) events.push({ type: 'travel', at: minutes, duration: t }); minutes += t; legs.push({ p, drive, arrival: minutes }); events.push({ type: 'visit', p, at: minutes, duration: p.duration }); minutes += p.duration; if (s.buffer) events.push({ type: 'buffer', at: minutes, duration: s.buffer }); minutes += s.buffer; buffer += s.buffer; dayWork += t + p.duration + s.buffer; if (p.cat === 'food') food += p.cost; else activity += p.cost; parking += p.parking; prev = coord(p) } const back = ids.length ? travel(prev, s.origin) : 0; if (back) { sleepIfNeeded(back); addTravel(prev, s.origin); events.push({ type: 'travel', at: minutes, duration: back }); minutes += back; } const lodging = nights * nightCost; return { minutes, cost: activity + food + parking + transport + lodging, legs, back, events, nights, activity, food, parking, transport, lodging, rest, buffer, driveTotal } }
-function fits(ids, s) { const m = metrics(ids, s); return ids.every(id => eligible(byId(id), s)) && m.minutes <= s.limit && m.cost <= s.budget }
-function notify(msg) { $('toast').textContent = msg; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 3500) }
-function categories() { $('categories').innerHTML = Object.entries(cats).map(([id, name]) => `<button data-cat="${id}" aria-pressed="${category === id}">${name}</button>`).join('') }
-const art = `<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#dce8dd" stroke-width=".8">${Array.from({ length: 9 }, (_, i) => `<path d="M${-70 + i * 22} -10 Q${180 + i * 18} 30 ${40 + i * 28} 65 T${180 + i * 22} 120"/>`).join('')}</g><path d="M245 12Q245 27 260 27Q245 27 245 42Q245 27 230 27Q245 27 245 12" fill="#dcc99d"/></svg>`;
-let reach = 999;
-const effort = p => ['mountsi', 'rattlesnake'].includes(p.id) ? 'Challenging' : ['discovery', 'deception', 'saltwater', 'kayak', 'golden', 'shilshole'].includes(p.id) ? 'Moderate' : 'Easy';
-const seasons = p => p.indoor ? ['Spring', 'Summer', 'Autumn', 'Winter'] : p.cat === 'camp' || p.cat === 'coast' ? ['Spring', 'Summer'] : p.cat === 'outdoor' ? ['Spring', 'Summer', 'Autumn'] : ['Spring', 'Summer', 'Autumn', 'Winter'];
-const miles = (a, b) => distance(a, b) * .621371;
-function discoveryMatch(p, s) { return ($('difficulty').value === 'any' || effort(p) === $('difficulty').value) && ($('discoverySeason').value === 'any' || seasons(p).includes($('discoverySeason').value)) && miles(s.origin, coord(p)) <= +$('distanceLimit').value && p.parking <= +$('parkingLimit').value && travel(s.origin, coord(p)) <= reach; }
-function landscape(p) { const palette = { outdoor: ['#b5c9b3', '#466b60', '#244d49'], scenic: ['#c6d8df', '#648b91', '#365a68'], coast: ['#c4d7d6', '#638d91', '#325c68'], wildlife: ['#c4d3b5', '#708d73', '#365b55'], camp: ['#d9c5a2', '#718675', '#344d46'], city: ['#d8c9b6', '#9b897a', '#536571'], food: ['#e0c5a6', '#a77e61', '#665344'] }[p.cat]; const [sky, mid, fg] = palette; const urban = ['city', 'food'].includes(p.cat); return `<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="140" fill="${sky}"/><circle cx="250" cy="34" r="22" fill="#f5e5bb"/>${urban ? `<g fill="${mid}">${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 44}" y="${35 + (i * 17) % 50}" width="38" height="110"/>`).join('')}</g><g fill="${fg}"><path d="M0 102L38 75 72 102 105 64 143 102 190 72 230 102 280 65 320 100V140H0Z"/></g>` : `<path d="M0 96L70 24 125 78 185 12 270 88 320 52V140H0Z" fill="${mid}"/><path d="M0 114Q70 76 135 107T320 85V140H0Z" fill="${fg}"/>${['coast', 'scenic', 'wildlife'].includes(p.cat) ? '<path d="M0 118Q80 106 160 119T320 112V140H0Z" fill="#a4b9c5"/>' : Array.from({ length: 9 }, (_, i) => `<path d="M${i * 41} 122l12 -40 12 40Z" fill="#183e38"/>`).join('')}`}</svg>`; }
-function reachSummary(s) { const base = places.filter(p => !closure(p, s) && single(p, s) <= s.limit && totalCost(p) <= s.budget); $('reachStats').innerHTML = [15, 30, 60, 120].map(n => `<div><strong>${base.filter(p => travel(s.origin, coord(p)) <= n).length}</strong><span>within ${n} min</span></div>`).join(''); }
-function renderResults(list, s) { $('count').textContent = `${list.length} matching experience${list.length === 1 ? '' : 's'}`; $('results').innerHTML = list.length ? list.map(p => `<article class="place ${selected === p.id ? 'selected' : ''}" id="place-${p.id}"><div class="place-art" data-kind="${p.cat}">${landscape(p)}<span>${cats[p.cat].toUpperCase()} · ILLUSTRATION</span></div><div class="place-body"><h3>${p.name}</h3><p>${p.desc}</p><div class="chips"><span>${fmt(travel(s.origin, coord(p)))} one way</span><span>${miles(s.origin, coord(p)).toFixed(1)} mi straight-line</span><span>${effort(p)} · sample</span><span>${fmt(single(p, s))} round trip</span><span>${money(totalCost(p))} est.</span><span>${p.access ? 'Step-free sample' : 'Access varies'}</span><span>${p.parking ? 'Parking ' + money(p.parking) : 'Free parking sample'}</span>${closure(p, s) ? `<span>${closure(p, s)}</span>` : ''}</div><div class="actions"><button data-action="detail" data-id="${p.id}">Details</button><button data-action="add" data-id="${p.id}" ${closure(p, s) || plan.includes(p.id) ? 'disabled' : ''}>${plan.includes(p.id) ? 'Added' : '＋ Add to plan'}</button><button class="save" data-action="save" data-id="${p.id}" aria-label="${saved.has(p.id) ? 'Unsave' : 'Save'} ${p.name}" aria-pressed="${saved.has(p.id)}">${saved.has(p.id) ? '★' : '☆'}</button></div></div></article>`).join('') : '<div class="empty">No matching places. Try more time, a higher budget or fewer filters.</div>' }
-// Simplified regional projection; schematic water and roads are decorative.
-const project = (lat, lon) => [60 + (lon + 123.05) / 1.55 * 680, 45 + (48.55 - lat) / 1.55 * 410];
-function renderMap(list, s) {
-    const [ox, oy] = project(...s.origin); const w = 800 / zoom, h = 500 / zoom; const pts = plan.map(id => project(...coord(byId(id)))); const route = [[ox, oy], ...pts, [ox, oy]].map(p => p.join(',')).join(' '); $('map').innerHTML = `<svg viewBox="${(800 - w) / 2} ${(500 - h) / 2} ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-label="Illustrative regional map"><rect width="800" height="500" fill="#dbe7e7"/><path d="M0 0H210L260 70 215 130 270 210 180 280 240 350 160 500H0Z" fill="#b5c9b3"/><path d="M380 0H800V500H250L300 420 270 360 360 300 310 250 390 180 335 100Z" fill="#c4d5bd"/><g stroke="#a4b99f" fill="none" opacity=".7">${Array.from({ length: 12 }, (_, i) => `<path d="M${480 + i * 21} -20Q${350 + i * 30} 170 ${650 + i * 15} 290T${490 + i * 24} 530"/>`).join('')}</g><g fill="#526b68" font-size="12" letter-spacing="2"><text x="80" y="240">OLYMPIC</text><text x="80" y="257">PENINSULA</text><text x="230" y="180" transform="rotate(-65 230 180)">PUGET SOUND</text><text x="610" y="210">CASCADES</text></g><path d="M430 0Q420 150 405 230T390 500" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 4"/><circle visibility="${$('layerRange').checked ? 'visible' : 'hidden'}" cx="${ox}" cy="${oy}" r="${Math.min(170, s.limit * .6)}" fill="#3f6557" fill-opacity=".08" stroke="#3f6557" stroke-dasharray="5 5"/><text x="20" y="25" font-size="12" fill="#142d3d">SCHEMATIC · NOT A TRAVEL-TIME CONTOUR</text>${plan.length && $('layerRoute').checked ? `<polyline points="${route}" fill="none" stroke="#9a6b32" stroke-width="3" stroke-dasharray="7 5"/>` : ''}<g><circle cx="${ox}" cy="${oy}" r="12" fill="#142d3d" stroke="white" stroke-width="2"/><text x="${ox}" y="${oy + 4}" fill="white" font-size="13" text-anchor="middle">★</text><text x="${ox + 15}" y="${oy - 12}" fill="#142d3d" font-size="12" font-weight="bold">${s.origin[2]}</text></g>${list.map((p, i) => {
-        let [x, y] = project(p.lat, p.lon); // fan out overlapping downtown markers, purely visual
-        const nearby = list.slice(0, i).filter(q => distance(coord(p), coord(q)) < 3).length; x += nearby * 13; y -= nearby * 12; const closed = closure(p, s); return `<g class="map-pin" tabindex="0" role="button" aria-label="${p.name}, ${closed || 'view details'}" data-pin="${p.id}"><title>${p.name}</title><circle cx="${x}" cy="${y}" r="${selected === p.id ? 12 : 9}" fill="${closed ? '#8b4d40' : selected === p.id ? '#9a6b32' : '#3f6557'}" stroke="white" stroke-width="2"/><text x="${x}" y="${y + 3}" font-size="10" text-anchor="middle" fill="white">${closed ? '×' : selected === p.id ? '◇' : i + 1}</text></g>`
-    }).join('')}<g transform="translate(760 40)" fill="#142d3d"><path d="M0 -12L-6 8L0 4L6 8Z"/><text x="0" y="-17" text-anchor="middle" font-size="11">N</text></g></svg>`
-}
-function clock(min) { const [h, m] = $('start').value.split(':').map(Number); const t = (h || 0) * 60 + (m || 0) + min; return `Day ${Math.floor(t / 1440) + 1} · ${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}` }
-function renderPlan(s) { const m = metrics(plan, s); $('summary').innerHTML = `<div><strong>${fmt(m.minutes)}</strong><span>Total time</span></div><div><strong>${money(m.cost)}</strong><span>Estimated cost</span></div><div><strong>${fmt(Math.max(0, s.limit - m.minutes))}</strong><span>Time remaining</span></div>`; const segments = [['Travel', m.driveTotal, '#668b9b'], ['Experiences', m.legs.reduce((a, l) => a + l.p.duration, 0), '#3f6557'], ['Buffer', m.buffer, '#c5a878'], ['Overnight rest', m.rest, '#85839e'], ['Unallocated', Math.max(0, s.limit - m.minutes), '#b7bdb7']]; $('journeyBreakdown').innerHTML = `<div class="journey-box"><p class="eyebrow">TIME ALLOCATION</p><div class="journey-bar" aria-hidden="true">${segments.filter(x => x[1]).map(([n, v, c]) => `<span style="flex:${v};background:${c}"></span>`).join('')}</div><div class="journey-legend">${segments.map(([n, v, c]) => `<span><i style="background:${c}"></i>${n} · ${fmt(v)}</span>`).join('')}</div></div><div class="journey-box"><p class="eyebrow">BUDGET BREAKDOWN · PER PERSON</p><div class="journey-costs">${[['Activities', m.activity], ['Dining', m.food], ['Parking', m.parking], ['Transport', m.transport], ['Lodging', m.lodging], ['Budget remaining', Math.max(0, s.budget - m.cost)]].map(([n, v]) => `<div><span>${n}</span><strong>${money(v)}</strong></div>`).join('')}</div></div>`; $('timeline').innerHTML = plan.length ? `<div class="stop"><small>${clock(0)} · ${$('departDate').value || 'Date not selected'}</small><p><strong>Depart ${s.origin[2]}</strong></p></div>${m.events.map(e => `<div class="stop journey-${e.type}"><small>${clock(e.at)} – ${clock(e.at + e.duration)} · ${fmt(e.duration)}</small><p><strong>${e.type === 'visit' ? e.p.name : e.type === 'travel' ? 'Estimated travel' : e.type === 'rest' ? 'Overnight rest · ' + s.stay : 'Flexible buffer'}</strong></p>${e.type === 'visit' ? `<p>${money(totalCost(e.p))} sample activity + parking</p><div class="reorder"><button data-move="${e.p.id}" data-dir="-1">↑ Earlier</button><button data-move="${e.p.id}" data-dir="1">↓ Later</button><button data-remove="${e.p.id}">Remove</button></div>` : ''}</div>`).join('')}<div class="stop"><small>${clock(m.minutes)}</small><p><strong>Return to ${s.origin[2]}</strong></p></div>` : '<div class="empty">Your itinerary is empty. Generate a plan or add a destination.</div>'; $('export').disabled = !plan.length; const alt = visible(s).filter(p => !plan.includes(p.id) && fits([p.id], s)).slice(0, 3); $('journeyAlternative').innerHTML = `<div class="journey-box"><p class="eyebrow">FLEXIBLE ALTERNATIVES</p>${alt.map(p => `<div class="mini-row"><div><strong>${p.name}</strong><p>${fmt(metrics([p.id], s).minutes)} · ${money(metrics([p.id], s).cost)} standalone alternative</p></div><button data-alt="${p.id}">Use instead</button></div>`).join('') || '<p>No additional sample options fit.</p>'}</div>`; }
-function render() { const s = state(); $('timeValue').textContent = fmt(s.limit); const preset = [...$('durationPreset').options].find(o => o.value !== 'custom' && +o.value === +$('time').value); $('durationPreset').value = preset ? preset.value : 'custom'; const before = plan.length; while (plan.length && !fits(plan, s)) { const invalid = plan.findIndex(id => !eligible(byId(id), s)); if (invalid >= 0) plan.splice(invalid, 1); else plan.pop() } if (before !== plan.length) notify('Itinerary adjusted to fit your new preferences.'); const list = visible(s); if (!list.some(p => p.id === selected)) selected = null; renderResults(list, s); reachSummary(s); renderMap(list, s); renderPlan(s); $('alerts').textContent = s.weather === 'smoke' ? 'Smoke scenario: outdoor experiences simulated restricted.' : s.weather === 'clear' ? 'Clear-sky scenario: explore indoor and outdoor options.' : s.weather === 'rain' ? 'Rain scenario: indoor experiences prioritized. Mount Si is simulated closed.' : 'Snow/ice scenario: indoor experiences prioritized; selected mountain and trail locations simulated closed.' }
-function add(id) { const s = state(); if (plan.includes(id)) return; if (!fits([...plan, id], s)) { notify('This stop would exceed your time, budget or preferences.'); return } plan.push(id); render(); notify('Added to itinerary.'); }
-function detail(id) { const p = byId(id), s = state(); if (!p) return; selected = id; render(); $('detailTitle').textContent = p.name; $('detailBody').innerHTML = `<p>${p.desc}</p><p class="notice">Illustrative details only. ${closure(p, s) || 'No closure in this demo scenario.'}</p><dl class="detail-list"><div><dt>Visit duration</dt><dd>${fmt(p.duration)}</dd></div><div><dt>Round trip estimate</dt><dd>${fmt(single(p, s))}</dd></div><div><dt>Activity cost</dt><dd>${money(p.cost)}</dd></div><div><dt>Parking estimate</dt><dd>${money(p.parking)} · ${p.parking ? 'paid / variable availability' : 'free sample / availability unknown'}</dd></div><div><dt>Access</dt><dd>${p.access ? 'Selected step-free routes in demo' : 'Uneven terrain or access unknown'}</dd></div><div><dt>Weather</dt><dd>${p.indoor ? 'Indoor / sheltered option' : 'Outdoor exposure'}</dd></div></dl><p>${p.details}</p><p class="muted">Check official site, hours, closures, permits and access before visiting.</p><button class="primary" id="detailAdd" ${plan.includes(id) || !eligible(p, s) ? 'disabled' : ''}>${plan.includes(id) ? 'Already added' : 'Add to itinerary'}</button>`; enhanceProfile(p, s); if (!$('details').open) $('details').showModal(); $('detailAdd').onclick = () => { add(id); $('details').close() } }
-function generate() { const s = state(), pool = visible(s).filter(p => eligible(p, s) && p.cat !== 'food'); let next = []; const meal = $('meal').checked; const food = places.filter(p => p.cat === 'food' && eligible(p, s)); for (const p of pool) { if (next.length >= Math.min(16, Math.max(4, Math.ceil(s.limit / 720) * 5))) break; const trial = [...next, p.id]; if (!fits(trial, s)) continue; if (meal && food.length && !food.some(f => fits([...trial, f.id], s))) continue; next = trial } if (!next.length) { const first = pool.find(p => fits([p.id], s)); if (first) next = [first.id] } if (meal || category === 'food') { const f = food.filter(p => category !== 'food' || visible(s).includes(p)).sort((a, b) => metrics([...next, a.id], s).minutes - metrics([...next, b.id], s).minutes).find(p => fits([...next, p.id], s)); if (f) next.push(f.id) } plan = next; render(); notify(plan.length ? `Created ${plan.length}-stop itinerary${meal && !plan.some(id => byId(id).cat === 'food') ? ' (no meal fits)' : ''}.` : 'No itinerary fits. Adjust your preferences.') }
-$('categories').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (!b) return; category = b.dataset.cat; categories(); render(); $('categories').querySelector(`[data-cat="${category}"]`).focus() });
-$('results').addEventListener('click', e => { const b = e.target.closest('[data-action]'); if (!b) return; const { id, action } = b.dataset; if (action === 'detail') detail(id); if (action === 'add') add(id); if (action === 'save') { saved.has(id) ? saved.delete(id) : saved.add(id); write('polaris-saved', [...saved]); render(); $('results').querySelector(`[data-action="save"][data-id="${id}"]`)?.focus(); notify(saved.has(id) ? 'Place saved.' : 'Place removed from saved.') } });
-$('map').addEventListener('click', e => { const pin = e.target.closest('[data-pin]'); if (pin) detail(pin.dataset.pin) }); $('map').addEventListener('keydown', e => { const pin = e.target.closest('[data-pin]'); if (pin && ['Enter', ' '].includes(e.key)) { e.preventDefault(); detail(pin.dataset.pin) } });
-$('closeDetails').onclick = () => $('details').close(); $('details').addEventListener('close', () => { if (selected) $('results').querySelector(`[data-action="detail"][data-id="${selected}"]`)?.focus() });
-for (const id of ['origin', 'time', 'budget', 'weather', 'query', 'access', 'parking', 'savedOnly', 'closed', 'sort', 'start', 'pace', 'setting', 'layerRange', 'layerRoute', 'layerLabels', 'compact', 'difficulty', 'discoverySeason', 'distanceLimit', 'parkingLimit', 'departDate', 'returnDate', 'transport', 'stay']) $(id).addEventListener('input', () => render());
-$('reset').onclick = () => { for (const [id, v] of Object.entries({ origin: 'seattle', time: '4', budget: '60', weather: 'clear', query: '', sort: 'recommended', pace: 'balanced', start: '09:00', departDate: '', returnDate: '', transport: 'drive', stay: 'camp', setting: 'any', difficulty: 'any', discoverySeason: 'any', distanceLimit: '999', parkingLimit: '999' })) $(id).value = v; for (const id of ['access', 'parking', 'savedOnly', 'closed', 'meal']) $(id).checked = false; category = 'all'; reach = 999; syncReach(); zoom = 1; for (const id of ['layerRange', 'layerRoute', 'layerLabels']) $(id).checked = true; $('compact').checked = false; categories(); render(); notify('Preferences reset.') };
-$('zoomIn').onclick = () => { zoom = Math.min(2.5, zoom + .25); render() }; $('zoomOut').onclick = () => { zoom = Math.max(1, zoom - .25); render() }; $('mapReset').onclick = () => { zoom = 1; render() }; $('generate').onclick = generate; $('clearPlan').onclick = () => { plan = []; render() }; $('timeline').addEventListener('click', e => { const b = e.target.closest('[data-remove]'); if (b) { plan = plan.filter(id => id !== b.dataset.remove); render() } });
-$('export').onclick = () => { const s = state(), m = metrics(plan, s); const lines = ['POLARIS — DEMONSTRATION ITINERARY', 'Not live or validated for travel. Verify official sources.', `Start: ${s.origin[2]} ${clock(0)}`, ...m.legs.map(({ p, arrival, drive }) => `${clock(arrival)} | ${p.name} | ${fmt(p.duration)} visit | ${fmt(drive)} travel | ${money(totalCost(p))}`), `Return: ${clock(m.minutes)}`, `Total: ${fmt(m.minutes)} / ${money(m.cost)}`]; const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })); const a = document.createElement('a'); a.href = url; a.download = 'polaris-itinerary.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) };
-function theme(dark) { document.body.classList.toggle('dark', dark); $('theme').setAttribute('aria-pressed', String(dark)); $('theme').textContent = dark ? '☀ Light mode' : '◐ Dark mode'; write('polaris-dark', dark) } $('theme').onclick = () => theme(!document.body.classList.contains('dark')); theme(read('polaris-dark', false)); categories();
-// Additional studios: local collections, scenario exploration and preparation.
-const opts = places.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-for (const id of ['prepPlace', 'compareA', 'compareB']) $(id).innerHTML = opts; $('compareB').value = 'pike';
-let prep = read('polaris-prep', {}), storedPlans = read('polaris-plans', []);
-const prepItems = ['Verify current opening hours and closures', 'Check parking, passes and fees', 'Confirm access, surfaces and restrooms', 'Check weather and travel conditions', 'Pack suitable supplies and share your plan'];
-const scenarioInfo = { clear: ['Clear skies', 'Outdoor and indoor options are included in this fictional scenario.'], rain: ['Rainy day', 'Sheltered experiences are prioritized; Mount Si is simulated closed.'], snow: ['Snow & ice', 'Selected mountain and trail locations are simulated closed.'], smoke: ['Smoke / wildfire', 'All outdoor locations are simulated restricted; indoor options are alternatives, not safety recommendations.'] };
-const seasonal = { Spring: ['Garden walks', 'Waterfall viewpoints', 'Indoor culture'], Summer: ['Waterfront strolls', 'Camping inspiration', 'Scenic day trips'], Autumn: ['Fall foliage', 'Market visits', 'Forest walks'], Winter: ['Museum visits', 'Indoor marine exhibits', 'Neighborhood dining'] };
-const guide = { camp: ['Check official reservation windows and availability.', 'Confirm site amenities, vehicle size limits, passes and fire rules.', 'Washington State Parks', 'https://parks.wa.gov/'], fish: ['Verify species, waterbody, season, license and gear rules.', 'Check current emergency regulations before fishing.', 'Washington Department of Fish & Wildlife', 'https://wdfw.wa.gov/fishing'], crab: ['Confirm marine area, open days, license and catch reporting.', 'Check gear restrictions and current closures.', 'Washington Department of Fish & Wildlife', 'https://wdfw.wa.gov/fishing/shellfishing-regulations'], squid: ['Check legal fishing locations, licensing and current regulations.', 'Verify pier access, lighting and local restrictions.', 'Washington Department of Fish & Wildlife', 'https://wdfw.wa.gov/fishing'], shell: ['Verify legal harvest area, species, limits and tides.', 'Check both health and fishery closures before harvesting.', 'Washington Department of Health', 'https://doh.wa.gov/community-and-environment/shellfish'], wildlife: ['Check official viewing guidance and site access.', 'Maintain required distances and never approach or feed wildlife.', 'Washington Department of Fish & Wildlife', 'https://wdfw.wa.gov/'] };
-function renderPrep() { const p = byId($('prepPlace').value); const checked = prep[p.id] || []; $('prepDetails').innerHTML = `<div class="prep-info"><strong>${p.name}</strong><p>${p.details}</p><p>${money(p.parking)} sample parking · ${p.access ? 'Step-free sample' : 'Access varies'}</p></div>`; $('prepProgress').innerHTML = `<strong>${checked.length} of ${prepItems.length} tasks marked</strong><div class="prep-meter"><span style="width:${checked.length / prepItems.length * 100}%"></span></div>`; $('prepChecks').innerHTML = prepItems.map((t, i) => `<label class="check"><input type="checkbox" data-prep="${i}" ${checked.includes(i) ? 'checked' : ''}>${t}</label>`).join(''); }
-function renderGuide() { const [a, b, n, url] = guide[$('prepType').value]; $('prepGuide').innerHTML = `<div class="prep-info"><p>${a}</p><p>${b}</p><a href="${url}" target="_blank" rel="noopener">${n} ↗</a></div>`; }
-function renderSeason() { $('seasonCards').innerHTML = seasonal[$('season').value].map((x, i) => `<article><p class="eyebrow">0${i + 1} / INSPIRATION</p><h3>${x}</h3><p>Consider this activity when planning your seasonal outing.</p></article>`).join(''); }
-function renderExtras() {
-    const s = state(), [title, desc] = scenarioInfo[s.weather]; $('conditionTitle').textContent = title; $('conditionText').textContent = desc; $('scenarios').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.weather === s.weather))); $('conditionStats').innerHTML = `<div><strong>${places.filter(p => eligible(p, s)).length}</strong><span>Eligible samples</span></div><div><strong>${places.filter(p => closure(p, s)).length}</strong><span>Demo restrictions</span></div><div><strong>${places.filter(p => p.indoor && eligible(p, s)).length}</strong><span>Sheltered options</span></div>`; $('alternatives').innerHTML = places.filter(p => eligible(p, s) && (s.weather === 'clear' || p.indoor)).sort((a, b) => score(b, s) - score(a, s)).slice(0, 3).map(p => `<div class="mini-row"><div><strong>${p.name}</strong><p>${fmt(single(p, s))} · ${money(totalCost(p))}</p></div><button data-open="${p.id}">Details</button></div>`).join('') || '<p>No alternatives fit current preferences.</p>';
-    $('savedCount').textContent = `(${saved.size})`; $('savedList').innerHTML = places.filter(p => saved.has(p.id)).map(p => `<div class="mini-row"><div><strong>${p.name}</strong><p>${cats[p.cat]}</p></div><div><button data-open="${p.id}">Details</button> <button data-unsave="${p.id}">Remove</button></div></div>`).join('') || '<p class="muted">Save a destination using the star on its discovery card.</p>';
-    $('savedPlans').innerHTML = storedPlans.map((p, i) => `<div class="mini-row"><div><strong>Journey ${i + 1}</strong><p>${p.ids.map(id => byId(id)?.name || '').join(' · ')}</p></div><div><button data-load="${i}">Restore</button> <button data-delete="${i}">Delete</button></div></div>`).join('') || '<p class="muted">Save a generated itinerary in Journey Studio.</p>';
-    const a = byId($('compareA').value), b = byId($('compareB').value); const fields = [['Category', p => cats[p.cat]], ['Visit duration', p => fmt(p.duration)], ['Round trip', p => fmt(single(p, s))], ['Total sample cost', p => money(totalCost(p))], ['Parking', p => money(p.parking)], ['Accessibility', p => p.access ? 'Step-free sample' : 'Access varies'], ['Conditions', p => closure(p, s) || 'No demo closure'], ['Current fit', p => eligible(p, s) ? 'Fits preferences' : 'Does not fit']]; $('comparison').innerHTML = `<table><thead><tr><th scope="col">Compare</th><th scope="col">${a.name}</th><th scope="col">${b.name}</th></tr></thead><tbody>${fields.map(([n, f]) => `<tr><th scope="row">${n}</th><td>${f(a)}</td><td>${f(b)}</td></tr>`).join('')}</tbody></table>`; $('results').classList.toggle('compact', $('compact').checked); if (!$('layerLabels').checked) { $('map').querySelectorAll('text').forEach(t => { if (['OLYMPIC', 'PENINSULA', 'PUGET SOUND', 'CASCADES'].includes(t.textContent)) t.style.display = 'none' }) }
-}
-const originalRender = render; render = function () { originalRender(); renderExtras() };
-$('scenarios').onclick = e => { const b = e.target.closest('[data-weather]'); if (b) { $('weather').value = b.dataset.weather; render() } };
-$('season').onchange = renderSeason; $('prepPlace').onchange = renderPrep; $('prepType').onchange = renderGuide; $('compareA').onchange = renderExtras; $('compareB').onchange = renderExtras;
-$('prepChecks').onchange = e => { const i = Number(e.target.dataset.prep), id = $('prepPlace').value; const set = new Set(prep[id] || []); e.target.checked ? set.add(i) : set.delete(i); prep[id] = [...set]; write('polaris-prep', prep); const n = set.size; $('prepProgress').innerHTML = `<strong>${n} of ${prepItems.length} tasks marked</strong><div class="prep-meter"><span style="width:${n / prepItems.length * 100}%"></span></div>` };
-for (const id of ['alternatives', 'savedList']) $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.open) detail(b.dataset.open); if (b.dataset.unsave) { saved.delete(b.dataset.unsave); write('polaris-saved', [...saved]); render() } };
-$('timeline').addEventListener('click', e => { const b = e.target.closest('[data-move]'); if (!b) return; const i = plan.indexOf(b.dataset.move), j = i + Number(b.dataset.dir); if (j < 0 || j >= plan.length) return; const next = [...plan];[next[i], next[j]] = [next[j], next[i]]; if (fits(next, state())) { plan = next; render() } else notify('That order exceeds your constraints.') });
-$('optimize').onclick = () => { if (plan.length < 2) { notify('Add at least two stops first.'); return } const s = state(); let best = [...plan], bestTime = metrics(best, s).minutes; function visit(prefix, left) { if (!left.length) { const t = metrics(prefix, s).minutes; if (t < bestTime && fits(prefix, s)) { best = prefix; bestTime = t } return } for (const id of left) visit([...prefix, id], left.filter(x => x !== id)) } if (plan.length <= 7) visit([], plan); else { let left = [...plan], order = [], prev = s.origin; while (left.length) { left.sort((a, b) => travel(prev, coord(byId(a))) - travel(prev, coord(byId(b)))); const id = left.shift(); order.push(id); prev = coord(byId(id)) } if (fits(order, s) && metrics(order, s).minutes < bestTime) best = order } plan = best; render(); notify('Stop order reviewed using sample travel estimates.') };
-$('savePlan').onclick = () => { if (!plan.length) { notify('Create an itinerary first.'); return } storedPlans.push({ ids: [...plan], reach, settings: Object.fromEntries(['origin', 'time', 'budget', 'weather', 'pace', 'start', 'setting', 'departDate', 'returnDate', 'transport', 'stay'].map(id => [id, $(id).value])), flags: Object.fromEntries(['access', 'parking', 'meal'].map(id => [id, $(id).checked])) }); write('polaris-plans', storedPlans); renderExtras(); notify('Itinerary saved on this browser.') };
-$('savedPlans').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.delete !== undefined) { storedPlans.splice(Number(b.dataset.delete), 1); write('polaris-plans', storedPlans); renderExtras() } if (b.dataset.load !== undefined) { const item = storedPlans[Number(b.dataset.load)]; reach = item.reach ?? 999; syncReach(); for (const [id, v] of Object.entries(item.settings)) $(id).value = v; for (const [id, v] of Object.entries(item.flags)) $(id).checked = v; plan = item.ids.filter(id => byId(id)); render(); notify('Saved itinerary restored.'); $('planner').scrollIntoView() } };
-renderPrep(); renderGuide(); renderSeason(); render();
+/* NORTHSTAR — Advanced design system */
+document.addEventListener("DOMContentLoaded", () => {
+    const themes = {
+        editorial: {
+            background: "#F9F7F3",
+            text: "#252525",
+            button: "#252525",
+            buttonText: "#FFFFFF",
+            font: '"Playfair Display", serif',
+            radius: "3px"
+        },
 
-function syncReach() { $('reachButtons').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.reach === reach))); }
-$('reachButtons').onclick = e => { const b = e.target.closest('[data-reach]'); if (!b) return; reach = +b.dataset.reach; syncReach(); render(); };
-function enhanceProfile(p, s) { const body = $('detailBody'); body.insertAdjacentHTML('afterbegin', `<div class="profile-art">${landscape(p)}<small>Original category illustration · not a destination photograph</small></div>`); const nearby = places.filter(q => q.id !== p.id).sort((a, b) => distance(coord(p), coord(a)) - distance(coord(p), coord(b))); const picks = [...nearby.filter(q => q.cat === 'food').slice(0, 1), ...nearby.filter(q => q.cat !== 'food').slice(0, 2)]; const trail = p.cat === 'outdoor' ? `<section class="profile-section"><h3>Trail experience concept</h3><svg class="trail-diagram" viewBox="0 0 320 135" role="img" aria-label="Fictional trail diagram showing a start, junction and viewpoint"><rect width="320" height="135" rx="10" fill="#dce7db"/><path d="M30 105Q100 105 110 65T265 25M110 65Q160 110 225 95" fill="none" stroke="#3f6557" stroke-width="4" stroke-dasharray="6 4"/><g fill="#142d3d"><circle cx="30" cy="105" r="6"/><circle cx="110" cy="65" r="6"/><circle cx="265" cy="25" r="6"/><circle cx="225" cy="95" r="6"/><g font-size="11"><text x="12" y="125">Trailhead</text><text x="72" y="48">Junction</text><text x="210" y="16">Viewpoint</text><text x="193" y="116">Side path</text></g></g></svg><p class="muted">Fictional wayfinding layout, not the actual trail or a navigation guide.</p></section>` : ''; body.insertAdjacentHTML('beforeend', `<section class="profile-section"><p class="eyebrow">PLAN THE DETAILS</p><h3>Experience at a glance</h3><dl class="detail-list"><div><dt>One-way travel</dt><dd>${fmt(travel(s.origin, coord(p)))}</dd></div><div><dt>Distance</dt><dd>${miles(s.origin, coord(p)).toFixed(1)} mi straight-line</dd></div><div><dt>Effort scenario</dt><dd>${effort(p)}</dd></div><div><dt>Season inspiration</dt><dd>${seasons(p).join(', ')}</dd></div></dl><p>Restrooms, passes, parking availability and accessible routes: verify before departure. Sample notes above are not live confirmations.</p></section>${trail}<section class="profile-section"><h3>Explore nearby</h3><p class="muted">Closest entries in the sample catalog, not live recommendations. Check conditions and access.</p>${picks.map(q => `<div class="mini-row"><div><strong>${q.name}</strong><p>${cats[q.cat]} · ${miles(coord(p), coord(q)).toFixed(1)} mi straight-line · ${closure(q, s) || 'Demo location'}</p></div><button data-nearby="${q.id}">View</button></div>`).join('')}</section>`); body.querySelectorAll('[data-nearby]').forEach(b => b.onclick = () => { detail(b.dataset.nearby); $('detailTitle').scrollIntoView({ block: 'start' }); $('closeDetails').focus(); }); }
+        modern: {
+            background: "#F0F5FA",
+            text: "#20324D",
+            button: "#2257A3",
+            buttonText: "#FFFFFF",
+            font: '"DM Sans", sans-serif',
+            radius: "12px"
+        },
 
-$('durationPreset').onchange = () => { if ($('durationPreset').value === 'custom') { $('time').focus(); return; } $('time').value = Number($('durationPreset').value); render() };
-$('journeyAlternative').onclick = e => { const b = e.target.closest('[data-alt]'); if (b) { plan = [b.dataset.alt]; render(); notify('Alternative itinerary selected.') } };
-$('export').onclick = () => { const s = state(), m = metrics(plan, s); const lines = ['POLARIS — DEMONSTRATION ITINERARY', 'Not live or validated for travel.', `Departure: ${$('departDate').value || 'Date unspecified'} ${clock(0)} · ${s.origin[2]} · ${s.transport}`, ...m.events.map(e => `${clock(e.at)} | ${e.type === 'visit' ? e.p.name : e.type} | ${fmt(e.duration)}`), `Return: ${clock(m.minutes)}`, `Total: ${fmt(m.minutes)} / ${money(m.cost)}`, `Activity ${money(m.activity)} | Dining ${money(m.food)} | Parking ${money(m.parking)} | Transport ${money(m.transport)} | Lodging ${money(m.lodging)}`]; const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })); const a = document.createElement('a'); a.href = url; a.download = 'polaris-itinerary.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000) };
+        organic: {
+            background: "#EEF2E8",
+            text: "#26392C",
+            button: "#416B4D",
+            buttonText: "#FFFFFF",
+            font: '"Playfair Display", serif',
+            radius: "24px"
+        },
 
-// Environmental observatory: compare without mutating the active itinerary.
-function renderEnvironment() {
-    const s = state(), preview = { ...s, weather: $('envPreview').value };
-    const restricted = places.filter(p => closure(p, s));
-    const available = places.filter(p => eligible(p, s));
-    const stats = [['Active scenario', scenarioInfo[s.weather][0]], ['Catalog restrictions', restricted.length + ' / ' + places.length], ['Eligible samples', available.length], ['Sheltered eligible', available.filter(p => p.indoor).length]];
-    $('envMetrics').innerHTML = stats.map(([label, value]) => `<div><small>${label}</small><strong>${value}</strong></div>`).join('');
-    $('envCompare').innerHTML = Object.entries(scenarioInfo).map(([key, [label]]) => { const scenario = { ...s, weather: key }, n = places.filter(p => eligible(p, scenario)).length, r = places.filter(p => closure(p, scenario)).length; return `<div class="env-bar-row"><div><strong>${label}</strong><small>${n} eligible · ${r} restricted</small></div><div class="env-track" aria-hidden="true"><span style="width:${100 * n / places.length}%"></span></div></div>` }).join('');
-    const affected = plan.map(byId).filter(p => !eligible(p, preview));
-    $('envImpact').innerHTML = plan.length ? `<p><strong>${affected.length} of ${plan.length} stops affected</strong></p>${affected.length ? `<ul>${affected.map(p => `<li>${p.name} — ${closure(p, preview) || 'Does not fit preferences'}</li>`).join('')}</ul>` : '<p>No individual stops fail the preview constraints.</p>'}<p class="muted">Full itinerary constraints are checked when applied.</p>` : '<p>No active itinerary. Generate a journey to preview its affected stops.</p>';
-    $('envApply').disabled = preview.weather === s.weather;
-    const entries = $('envScope').value === 'all' ? places : restricted;
-    $('envRestrictions').innerHTML = entries.map(p => `<div class="mini-row"><div><strong>${p.name}</strong><p>${closure(p, s) || 'No restriction in this scenario'}</p></div><button data-open="${p.id}">Details</button></div>`).join('') || '<p>No restrictions in this fictional scenario.</p>';
-    $('envAlternatives').innerHTML = places.filter(p => eligible(p, preview) && !plan.includes(p.id)).sort((a, b) => score(b, preview) - score(a, preview)).slice(0, 5).map(p => `<div class="mini-row"><div><strong>${p.name}</strong><p>${fmt(single(p, preview))} · ${money(metrics([p.id], preview).cost)} sample cost</p></div><button data-open="${p.id}">Details</button></div>`).join('') || '<p>No alternatives match your current constraints. Try adjusting time, budget or travel range.</p>';
-}
-const renderBeforeEnvironment = render; render = function () { renderBeforeEnvironment(); renderEnvironment() };
-$('envPreview').value = $('weather').value;
-$('envPreview').onchange = renderEnvironment; $('envScope').onchange = renderEnvironment;
-$('envApply').onclick = () => { if (plan.some(id => !eligible(byId(id), { ...state(), weather: $('envPreview').value })) && !confirm('This scenario may remove itinerary stops. Apply anyway?')) return; $('weather').value = $('envPreview').value; render(); };
-for (const id of ['envRestrictions', 'envAlternatives']) $(id).onclick = e => { const b = e.target.closest('[data-open]'); if (b) detail(b.dataset.open) };
-renderEnvironment();
+        chic: {
+            background: "#F5F0EB",
+            text: "#342B2B",
+            button: "#765C57",
+            buttonText: "#FFFFFF",
+            font: '"Playfair Display", serif',
+            radius: "6px"
+        },
+
+        minimalist: {
+            background: "#FAFAF8",
+            text: "#202020",
+            button: "#202020",
+            buttonText: "#FFFFFF",
+            font: '"DM Sans", sans-serif',
+            radius: "0px"
+        }
+
+    };
+
+
+    /* NORTHSTAR — PALETTE LIBRARY */
+
+    const paletteLibrary = {
+        editorial: [
+            {
+                name: "Timeless Editorial",
+                description: "Sophisticated, neutral and refined.",
+                colors: {
+                    primary: "#252525",
+                    secondary: "#74665A",
+                    accent: "#B89B65",
+                    background: "#F9F7F3",
+                    text: "#252525"
+                }
+            },
+            {
+                name: "Soft Editorial",
+                description: "Warm, inviting and understated.",
+                colors: {
+                    primary: "#79645D",
+                    secondary: "#B8A99A",
+                    accent: "#D4B69B",
+                    background: "#FAF5EF",
+                    text: "#382F2B"
+                }
+            },
+            {
+                name: "Bold Editorial",
+                description: "Expressive, dramatic and confident.",
+                colors: {
+                    primary: "#243348",
+                    secondary: "#8D4545",
+                    accent: "#C5A46D",
+                    background: "#F5F2ED",
+                    text: "#20242B"
+                }
+            },
+            {
+                name: "Cool Editorial",
+                description: "Sophisticated, understated, and contemporary.",
+                colors: {
+                    primary: "#35465B",
+                    secondary: "#64748B",
+                    accent: "#B9C9D8",
+                    background: "#F3F6F9",
+                    text: "#253244"
+                }
+            },
+            {
+                name: "Pastel Editorial",
+                description: "Delicate, romantic, and refined.",
+                colors: {
+                    primary: "#805D70",
+                    secondary: "#77658C",
+                    accent: "#E8CBD9",
+                    background: "#FCF6F8",
+                    text: "#45333F"
+                }
+            },
+            {
+                name: "Vibrant Editorial",
+                description: "Expressive, artistic, and confident.",
+                colors: {
+                    primary: "#A12D45",
+                    secondary: "#285A75",
+                    accent: "#E9B949",
+                    background: "#FFF8EE",
+                    text: "#30252B"
+                }
+            }
+        ],
+        modern: [
+
+            {
+                name: "Clean Modern",
+                description: "Professional, structured and contemporary.",
+                colors: {
+                    primary: "#2257A3",
+                    secondary: "#64748B",
+                    accent: "#38A3A5",
+                    background: "#F0F5FA",
+                    text: "#20324D"
+                }
+            },
+            {
+                name: "Soft Modern",
+                description: "Approachable, calm and refined.",
+                colors: {
+                    primary: "#526D82",
+                    secondary: "#9BAEBF",
+                    accent: "#C8A9A0",
+                    background: "#F5F7FA",
+                    text: "#293847"
+                }
+            },
+            {
+                name: "Bold Modern",
+                description: "Dynamic, innovative and confident.",
+                colors: {
+                    primary: "#4338CA",
+                    secondary: "#172554",
+                    accent: "#F59E0B",
+                    background: "#F8FAFC",
+                    text: "#172033"
+                }
+            },
+            {
+                name: "Warm Modern",
+                description: "Contemporary, inviting, and sophisticated.",
+                colors: {
+                    primary: "#80513B",
+                    secondary: "#6B6257",
+                    accent: "#D9AD78",
+                    background: "#FAF5EF",
+                    text: "#332B26"
+                }
+            },
+            {
+                name: "Neutral Modern",
+                description: "Balanced, architectural, and understated.",
+                colors: {
+                    primary: "#414141",
+                    secondary: "#666666",
+                    accent: "#C4C0B8",
+                    background: "#F5F5F3",
+                    text: "#262626"
+                }
+            },
+            {
+                name: "Pastel Modern",
+                description: "Fresh, approachable, and playful.",
+                colors: {
+                    primary: "#62558C",
+                    secondary: "#426C75",
+                    accent: "#D9C9EF",
+                    background: "#F5F7FC",
+                    text: "#30364A"
+                }
+            }
+        ],
+        organic: [
+
+            {
+                name: "Earthy Organic",
+                description: "Natural, grounded and balanced.",
+                colors: {
+                    primary: "#416B4D",
+                    secondary: "#839478",
+                    accent: "#C49A6C",
+                    background: "#EEF2E8",
+                    text: "#26392C"
+                }
+            },
+            {
+                name: "Soft Organic",
+                description: "Gentle, airy and restful.",
+                colors: {
+                    primary: "#74836B",
+                    secondary: "#C4CDB8",
+                    accent: "#D8BBA5",
+                    background: "#F7F5EF",
+                    text: "#354035"
+                }
+            },
+            {
+                name: "Rich Organic",
+                description: "Botanical, warm and expressive.",
+                colors: {
+                    primary: "#294D3B",
+                    secondary: "#98634D",
+                    accent: "#C9A45C",
+                    background: "#F3EFE5",
+                    text: "#28352D"
+                }
+            },
+            {
+                name: "Coastal Organic",
+                description: "Calming, fluid, and inspired by the ocean.",
+                colors: {
+                    primary: "#365F68",
+                    secondary: "#526B76",
+                    accent: "#A8C9CC",
+                    background: "#F0F6F5",
+                    text: "#263E43"
+                }
+            },
+            {
+                name: "Botanical Pastel",
+                description: "Delicate, fresh, and inspired by spring gardens.",
+                colors: {
+                    primary: "#526B4C",
+                    secondary: "#806478",
+                    accent: "#E5C9D7",
+                    background: "#F7F8F0",
+                    text: "#303D2F"
+                }
+            },
+            {
+                name: "Vibrant Organic",
+                description: "Expressive, energetic, and inspired by tropical landscapes.",
+                colors: {
+                    primary: "#286347",
+                    secondary: "#A14B30",
+                    accent: "#E6BD56",
+                    background: "#FFF8E9",
+                    text: "#293B2D"
+                }
+            }
+        ],
+        chic: [
+
+            {
+                name: "Classic Chic",
+                description: "Elegant, polished and timeless.",
+                colors: {
+                    primary: "#765C57",
+                    secondary: "#A58D82",
+                    accent: "#C4A77D",
+                    background: "#F5F0EB",
+                    text: "#342B2B"
+                }
+            },
+            {
+                name: "Soft Chic",
+                description: "Delicate, romantic and refined.",
+                colors: {
+                    primary: "#916B78",
+                    secondary: "#C9A8B2",
+                    accent: "#D8C3A5",
+                    background: "#FCF6F5",
+                    text: "#49343D"
+                }
+            },
+            {
+                name: "Luxe Chic",
+                description: "Luxurious, dramatic and sophisticated.",
+                colors: {
+                    primary: "#3C2938",
+                    secondary: "#75606B",
+                    accent: "#C5A46D",
+                    background: "#F5F0EC",
+                    text: "#30262D"
+                }
+            },
+            {
+                name: "Cool Chic",
+                description: "Polished, graceful, and quietly luxurious.",
+                colors: {
+                    primary: "#55536F",
+                    secondary: "#596B7C",
+                    accent: "#C9C6DF",
+                    background: "#F5F4F9",
+                    text: "#343344"
+                }
+            },
+            {
+                name: "Neutral Chic",
+                description: "Timeless, refined, and effortlessly elegant.",
+                colors: {
+                    primary: "#49443F",
+                    secondary: "#6D665F",
+                    accent: "#D2C9BD",
+                    background: "#F8F6F2",
+                    text: "#302D2A"
+                }
+            },
+            {
+                name: "Vibrant Chic",
+                description: "Fashion-forward, expressive, and luxurious.",
+                colors: {
+                    primary: "#942D60",
+                    secondary: "#594478",
+                    accent: "#E6B85C",
+                    background: "#FFF5F8",
+                    text: "#392536"
+                }
+            }
+        ],
+        minimalist: [
+
+            {
+                name: "Pure Minimalist",
+                description: "Clean, timeless and monochromatic.",
+                colors: {
+                    primary: "#202020",
+                    secondary: "#737373",
+                    accent: "#BDBDBD",
+                    background: "#FAFAF8",
+                    text: "#202020"
+                }
+            },
+            {
+                name: "Warm Minimalist",
+                description: "Natural, quiet and understated.",
+                colors: {
+                    primary: "#62594F",
+                    secondary: "#A69D90",
+                    accent: "#D4C8B8",
+                    background: "#F7F5F0",
+                    text: "#332F2B"
+                }
+            },
+            {
+                name: "Cool Minimalist",
+                description: "Crisp, calm and contemporary.",
+                colors: {
+                    primary: "#344454",
+                    secondary: "#8796A5",
+                    accent: "#B9C9D4",
+                    background: "#F5F8FA",
+                    text: "#25313C"
+                }
+
+            },
+            {
+                name: "Pastel Minimalist",
+                description: "Airy, gentle, and quietly expressive.",
+                colors: {
+                    primary: "#62617D",
+                    secondary: "#536D75",
+                    accent: "#DED6ED",
+                    background: "#FAF9FC",
+                    text: "#33333F"
+                }
+            },
+            {
+                name: "Vibrant Minimalist",
+                description: "Clean, confident, with purposeful pops of color.",
+                colors: {
+                    primary: "#294BC4",
+                    secondary: "#404040",
+                    accent: "#F4C84B",
+                    background: "#FAFAFA",
+                    text: "#202020"
+                }
+            },
+            {
+                name: "Earthy Minimalist",
+                description: "Natural, grounded, and intentionally simple.",
+                colors: {
+                    primary: "#5D6249",
+                    secondary: "#78614E",
+                    accent: "#D6C5A7",
+                    background: "#F7F5EE",
+                    text: "#35382D"
+                }
+            }
+        ]
+    };
+
+
+    /* NORTHSTAR — WCAG CONTRAST CALCULATOR */
+
+    function getRelativeLuminance(hex) {
+
+        const rgb = hex.replace("#", "")
+            .match(/.{2}/g)
+            .map(value => parseInt(value, 16) / 255);
+
+        const linearRGB = rgb.map(value => {
+            return value <= 0.04045
+                ? value / 12.92
+                : Math.pow((value + 0.055) / 1.055, 2.4);
+        });
+
+        return (
+            linearRGB[0] * 0.2126 +
+            linearRGB[1] * 0.7152 +
+            linearRGB[2] * 0.0722
+        );
+    }
+
+    function getContrastRatio(color1, color2) {
+
+        const luminance1 = getRelativeLuminance(color1);
+        const luminance2 = getRelativeLuminance(color2);
+
+        const lighter = Math.max(luminance1, luminance2);
+        const darker = Math.min(luminance1, luminance2);
+
+        return (lighter + 0.05) / (darker + 0.05);
+    }
+
+    /* NORTHSTAR — PALETTE TEMPERATURE CLASSIFICATION */
+
+    const paletteTemperatures = {
+
+        // Editorial
+        "Timeless Editorial": "neutral",
+        "Soft Editorial": "warm",
+        "Bold Editorial": "warm",
+
+        "Cool Editorial": "cool",
+        "Pastel Editorial": "warm",
+        "Vibrant Editorial": "warm",
+
+        // Modern
+        "Clean Modern": "cool",
+        "Soft Modern": "cool",
+        "Bold Modern": "cool",
+
+        "Warm Modern": "warm",
+        "Neutral Modern": "neutral",
+        "Pastel Modern": "cool",
+
+        // Organic
+        "Earthy Organic": "warm",
+        "Soft Organic": "neutral",
+        "Rich Organic": "warm",
+
+        "Coastal Organic": "cool",
+        "Botanical Pastel": "neutral",
+        "Vibrant Organic": "warm",
+
+        // Chic
+        "Classic Chic": "warm",
+        "Soft Chic": "warm",
+        "Luxe Chic": "warm",
+
+        "Cool Chic": "cool",
+        "Neutral Chic": "neutral",
+        "Vibrant Chic": "warm",
+
+        // Minimalist
+        "Pure Minimalist": "neutral",
+        "Warm Minimalist": "warm",
+        "Cool Minimalist": "cool",
+
+        "Pastel Minimalist": "cool",
+        "Vibrant Minimalist": "cool",
+        "Earthy Minimalist": "warm"
+
+
+    };
+
+    let selectedTemperature = "any";
+
+    /* NORTHSTAR — PALETTE MOOD CLASSIFICATION */
+
+    const paletteMoods = {
+
+        // Editorial
+        "Timeless Editorial": ["muted", "bold"],
+        "Soft Editorial": ["soft", "muted", "earthy"],
+        "Bold Editorial": ["bold", "muted"],
+
+        "Cool Editorial": ["muted", "soft"],
+        "Pastel Editorial": ["pastel", "soft"],
+        "Vibrant Editorial": ["vibrant", "bold"],
+
+        // Modern
+        "Clean Modern": ["vibrant", "bold"],
+        "Soft Modern": ["soft", "muted"],
+        "Bold Modern": ["vibrant", "bold"],
+
+        "Warm Modern": ["earthy", "muted"],
+        "Neutral Modern": ["muted", "bold"],
+        "Pastel Modern": ["pastel", "soft"],
+
+        // Organic
+        "Earthy Organic": ["earthy", "muted"],
+        "Soft Organic": ["soft", "muted", "earthy"],
+        "Rich Organic": ["earthy", "bold"],
+
+        "Coastal Organic": ["soft", "muted"],
+        "Botanical Pastel": ["pastel", "soft", "earthy"],
+        "Vibrant Organic": ["vibrant", "bold", "earthy"],
+
+        // Chic
+        "Classic Chic": ["soft", "muted"],
+        "Soft Chic": ["soft", "muted", "pastel"],
+        "Luxe Chic": ["bold", "muted"],
+
+        "Cool Chic": ["soft", "muted"],
+        "Neutral Chic": ["muted", "earthy"],
+        "Vibrant Chic": ["vibrant", "bold"],
+
+        // Minimalist
+        "Pure Minimalist": ["muted"],
+        "Warm Minimalist": ["soft", "muted", "earthy"],
+        "Cool Minimalist": ["soft", "muted"],
+
+        "Pastel Minimalist": ["pastel", "soft"],
+        "Vibrant Minimalist": ["vibrant", "bold"],
+        "Earthy Minimalist": ["earthy", "muted"]
+    };
+
+    let selectedMood = "any";
+
+    /* NORTHSTAR — COLOR BLENDING ENGINE */
+
+    function blendColors(primaryColor, secondaryColor, weight = 0.75) {
+
+        const channels = [1, 3, 5].map(index => {
+
+            const primary = parseInt(
+                primaryColor.slice(index, index + 2),
+                16
+            );
+
+            const secondary = parseInt(
+                secondaryColor.slice(index, index + 2),
+                16
+            );
+
+            const blended = Math.round(
+                primary * weight +
+                secondary * (1 - weight)
+            );
+
+            return blended.toString(16).padStart(2, "0");
+
+        });
+
+        return "#" + channels.join("").toUpperCase();
+
+    }
+
+    /* NORTHSTAR — HYBRID PALETTE GENERATOR */
+
+    function generateHybridPalette(
+        primaryPalette,
+        secondaryPalette,
+        weight = 0.75
+    ) {
+
+        const colors = {};
+
+        const colorRoles = [
+            "primary",
+            "secondary",
+            "accent",
+            "background",
+            "text"
+        ];
+
+        colorRoles.forEach(role => {
+
+            colors[role] = blendColors(
+                primaryPalette.colors[role],
+                secondaryPalette.colors[role],
+                weight
+            );
+
+        });
+
+        return {
+
+            name: `${primaryPalette.name} + ${secondaryPalette.name}`,
+
+            description: `A custom blend of ${primaryPalette.name} and ${secondaryPalette.name}.`,
+
+            colors: colors,
+
+            isHybrid: true,
+
+            primarySource: primaryPalette.name,
+
+            secondarySource: secondaryPalette.name,
+
+            blendWeight: weight
+
+        };
+
+    }
+
+    /* NORTHSTAR — HYBRID PALETTE RECOMMENDATIONS */
+
+    function generateHybridRecommendations(
+        primaryAesthetic,
+        secondaryAesthetic,
+        weight = 0.75
+    ) {
+
+        if (
+            !secondaryAesthetic ||
+            secondaryAesthetic === "none" ||
+            primaryAesthetic === secondaryAesthetic
+        ) {
+            return [];
+        }
+
+        const primaryPalettes =
+            paletteLibrary[primaryAesthetic] || [];
+
+        const secondaryPalettes =
+            paletteLibrary[secondaryAesthetic] || [];
+
+        const hybridPalettes = [];
+
+        const totalPairs = Math.min(
+            primaryPalettes.length,
+            secondaryPalettes.length
+        );
+
+        for (let i = 0; i < totalPairs; i++) {
+
+            const hybrid = generateHybridPalette(
+                primaryPalettes[i],
+                secondaryPalettes[i],
+                weight
+            );
+
+            hybridPalettes.push(hybrid);
+
+        }
+
+        return hybridPalettes;
+
+    }
+
+    // Shared state: the original light palette stays intact when switching modes.
+    const $ = id => document.getElementById(id);
+    const preview = $('brand-preview');
+    const demo = $('component-preview');
+    const secondarySelect = $('secondary-aesthetic');
+    const roles = ['primary', 'secondary', 'accent', 'background', 'text'];
+    const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    let aesthetic = 'editorial', active = null, harmony = null, custom = null;
+    let corrections = { light: {}, dark: {} };
+    let recent = [];
+    try { const stored = JSON.parse(localStorage.getItem('northstarRecentColors') || '[]'); if (Array.isArray(stored)) recent = stored.filter(c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c)).slice(0, 8); } catch (e) { /* Storage is optional. */ }
+    const weight = () => Number($('blend-weight').value) / 100;
+    const secondary = () => secondarySelect.value !== aesthetic && secondarySelect.value !== 'none' ? secondarySelect.value : null;
+    const mode = () => $('theme-mode').value;
+    const ratio = getContrastRatio;
+    const bestText = bg => ratio('#000000', bg) >= ratio('#FFFFFF', bg) ? '#000000' : '#FFFFFF';
+    const displayRatio = r => (Math.floor(r * 100) / 100).toFixed(2);
+    const defaults = () => secondary() ? generateHybridPalette(paletteLibrary[aesthetic][0], paletteLibrary[secondary()][0], weight()) : paletteLibrary[aesthetic][0];
+    function darkColors(c) {
+        const bg = blendColors('#141820', c.background, .94);
+        return { ...c, background: bg, text: blendColors('#FFFFFF', c.text, .92), primary: blendColors(c.primary, '#FFFFFF', .65), secondary: blendColors(c.secondary, '#FFFFFF', .65), accent: blendColors(c.accent, '#FFFFFF', .8) };
+    }
+    function tokensFor(palette, override = null, fixes = {}) {
+        let c = { ...palette.colors };
+        if (mode() === 'dark') { c = darkColors(c); if (palette.kind === 'harmony') c.primary = palette.colors.primary; }
+        if (override) c.primary = override;
+        return { ...c, onPrimary: mode() === 'dark' ? bestText(c.primary) : '#FFFFFF', onSecondary: mode() === 'dark' ? bestText(c.secondary) : '#FFFFFF', onAccent: mode() === 'dark' ? bestText(c.accent) : '#252525', ...fixes };
+    }
+    const current = () => tokensFor(active || defaults(), custom, corrections[mode()]);
+    function hsl(hex) {
+        const [r, g, b] = hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255);
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2;
+        let h = 0; if (d) h = 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+        return { h, s: d ? d / (1 - Math.abs(2 * l - 1)) : 0, l };
+    }
+    function hexFromHsl(h, s, l) {
+        h = (h % 360 + 360) % 360;
+        const a = s * Math.min(l, 1 - l);
+        const f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
+        return ('#' + f(0) + f(8) + f(4)).toUpperCase();
+    }
+    // Generated labels are descriptive heuristics, not WCAG requirements.
+    function classify(p) {
+        if (paletteTemperatures[p.name]) return { temperature: paletteTemperatures[p.name], moods: paletteMoods[p.name] };
+        const colors = ['primary', 'secondary', 'accent'].map(k => hsl(p.colors[k]));
+        const avg = k => colors.reduce((a, c) => a + c[k], 0) / colors.length;
+        const warm = colors.reduce((a, c) => a + c.s * Math.cos((c.h - 45) * Math.PI / 180), 0);
+        const temperature = avg('s') < .12 || Math.abs(warm) < .18 ? 'neutral' : warm > 0 ? 'warm' : 'cool';
+        const moods = [];
+        if (avg('s') < .42) moods.push('muted');
+        if (avg('l') > .52 && avg('s') < .65) moods.push('soft');
+        if (colors.some(c => c.l > .72 && c.s > .18) && avg('s') < .65) moods.push('pastel');
+        if (avg('s') >= .5) moods.push('vibrant');
+        if (colors.some(c => c.l < .38) || avg('s') >= .55) moods.push('bold');
+        if (colors.some(c => c.h >= 15 && c.h <= 155 && c.s > .12 && c.s < .65)) moods.push('earthy');
+        return { temperature, moods: moods.length ? moods : ['soft'] };
+    }
+    function makeHarmony(color, type) {
+        const { h, s } = hsl(color), sat = Math.max(.18, s);
+        const offsets = { analogous: [30, -30], complementary: [180, 0], triadic: [120, 240], monochromatic: [0, 0] }[type];
+        return { name: cap(type) + ' brand harmony', description: 'Generated from ' + color + ' using HSL hue relationships.', kind: 'harmony', colors: { primary: color, secondary: hexFromHsl(h + offsets[0], sat, type === 'monochromatic' ? .30 : .35), accent: hexFromHsl(h + offsets[1], sat * .65, .76), background: hexFromHsl(h, sat * .15, .97), text: hexFromHsl(h, sat * .25, .15) } };
+    }
+    function checks(c, headingSize = Number($('heading-size').value)) {
+        return [
+            { name: 'Body text', key: 'text', fg: c.text, bg: c.background, aa: 4.5, aaa: 7 },
+            { name: 'Playground heading', key: 'text', fg: c.text, bg: c.background, aa: headingSize >= 24 ? 3 : 4.5, aaa: headingSize >= 24 ? 4.5 : 7 },
+            { name: 'Primary button', key: 'onPrimary', fg: c.onPrimary, bg: c.primary, aa: 4.5, aaa: 7 },
+            { name: 'Secondary button', key: 'onSecondary', fg: c.onSecondary, bg: c.secondary, aa: 4.5, aaa: 7 },
+            { name: 'Accent label', key: 'onAccent', fg: c.onAccent, bg: c.accent, aa: 4.5, aaa: 7 }
+        ].map(x => ({ ...x, r: ratio(x.fg, x.bg) }));
+    }
+    function remember(color) {
+        color = color.toUpperCase(); recent = [color, ...recent.filter(c => c !== color)].slice(0, 8);
+        try { localStorage.setItem('northstarRecentColors', JSON.stringify(recent)); } catch (e) { }
+        renderHistory();
+    }
+    function renderHistory() {
+        $('color-history-swatches').replaceChildren(...recent.map(color => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'color-history-swatch'; b.style.backgroundColor = color; b.title = color; b.setAttribute('aria-label', 'Reuse ' + color); b.onclick = () => { setBrand(color); remember(color); }; return b;
+        }));
+    }
+    function setBrand(color) { custom = color.toUpperCase(); delete corrections.light.onPrimary; delete corrections.dark.onPrimary; renderPreview(); updateSelection(); }
+    function resetFilters() { selectedTemperature = 'any'; selectedMood = 'any'; $('palette-filter').value = 'all'; $('palette-kind').value = 'all'; syncFilters(); }
+    function syncFilters() { for (const [selector, key, value] of [['.temperature-button', 'temperature', selectedTemperature], ['.mood-button', 'mood', selectedMood]]) document.querySelectorAll(selector).forEach(b => { const yes = b.dataset[key] === value; b.classList.toggle('active', yes); b.setAttribute('aria-pressed', String(yes)); }); }
+    function updateSelection() { document.querySelectorAll('.palette-card').forEach(card => { const yes = !!active && !custom && !Object.keys(corrections[mode()]).length && card.dataset.name === active.name; card.classList.toggle('active', yes); const b = card.querySelector('button'); b.textContent = yes ? 'Applied' : 'Apply palette'; b.setAttribute('aria-pressed', String(yes)); }); }
+    function renderPalettes() {
+        const all = [...paletteLibrary[aesthetic], ...(secondary() ? paletteLibrary[secondary()] : []), ...generateHybridRecommendations(aesthetic, secondary(), weight()), ...(harmony ? [harmony] : [])];
+        const container = $('palette-suggestions'); container.replaceChildren();
+        const kind = $('palette-kind').value, filter = $('palette-filter').value;
+        const list = all.filter(p => { const c = classify(p), source = p.kind || (p.isHybrid ? 'hybrid' : 'curated'); const pass = checks(tokensFor(p)).every(x => x.r >= x.aa); return (kind === 'all' || kind === source) && (selectedTemperature === 'any' || c.temperature === selectedTemperature) && (selectedMood === 'any' || c.moods.includes(selectedMood)) && (filter === 'all' || (filter === 'passing' ? pass : !pass)); });
+        $('palette-count').textContent = `${list.length} of ${all.length} palettes · ${cap(mode())} preview`;
+        if (!list.length) { const e = document.createElement('div'); e.className = 'palette-empty-state'; e.innerHTML = '<h5>No matching palettes</h5><p>Try different filters.</p><button type="button" class="show-all-palettes-button">Show all palettes</button>'; e.querySelector('button').onclick = () => { resetFilters(); renderPalettes(); $('palette-filter').focus(); }; container.append(e); return; }
+        list.forEach(p => {
+            const c = tokensFor(p), tags = classify(p), source = p.kind || (p.isHybrid ? 'hybrid' : 'curated'), results = checks(c), pass = results.filter(x => x.r >= x.aa).length;
+            const card = document.createElement('div'); card.className = 'palette-card'; card.dataset.name = p.name;
+            card.innerHTML = `<p class="palette-kind-label">${cap(source)}${p.isHybrid ? ' · ' + Math.round(p.blendWeight * 100) + '/' + Math.round((1 - p.blendWeight) * 100) : ''}</p><h5 class="palette-name">${p.name}</h5><p>${p.description}</p><div class="palette-swatches">${roles.map(k => `<div class="palette-color"><div class="palette-swatch" style="background-color:${c[k]}"></div><span class="palette-role">${cap(k)}</span><span class="palette-hex">${c[k]}</span></div>`).join('')}</div><div class="palette-classification"><div class="palette-classification-group"><h6>Temperature</h6><div class="palette-tags"><span class="palette-tag temperature-tag" data-temperature="${tags.temperature}">${cap(tags.temperature)}</span></div></div><div class="palette-classification-group"><h6>Color moods</h6><div class="palette-tags">${tags.moods.map(m => `<span class="palette-tag mood-tag">${cap(m)}</span>`).join('')}</div></div></div><div class="palette-accessibility"><div class="palette-accessibility-header"><h6>Original palette · AA contrast</h6><span class="palette-accessibility-score">${pass} of ${results.length} pass</span></div><div class="palette-accessibility-results">${results.map(x => `<div class="palette-accessibility-row"><span>${x.name}</span><span>${displayRatio(x.r)}:1</span><span class="${x.r >= x.aa ? 'palette-pass' : 'palette-fail'}">${x.r >= x.aa ? '✓ Pass' : '✕ Fail'}</span></div>`).join('')}</div></div><button type="button" class="apply-palette-button" aria-pressed="false">Apply palette</button>`;
+            card.querySelector('button').onclick = () => { active = p; custom = null; corrections = { light: {}, dark: {} }; renderPreview(); remember(current().primary); updateSelection(); }; container.append(card);
+        }); updateSelection();
+    }
+    function font() { return { sans: '"DM Sans", sans-serif', serif: '"Playfair Display", serif', system: 'system-ui, sans-serif' }[$('font-choice').value] || themes[secondary() || aesthetic].font; }
+    function settings() { return { fontFamily: font(), fontSize: Number($('font-size').value), headingSize: Number($('heading-size').value), lineHeight: Number($('line-height').value), spacing: Number($('spacing').value), radius: Number($('radius').value), targetSize: Number($('target-size').value), reducedMotion: $('reduce-motion').checked }; }
+    // Workspace controls are presentation-only; exported tokens remain unscaled.
+    const viewport = document.querySelector('.ns-viewport-scroll');
+    function fitCanvas() {
+        const available = Math.max(1, viewport.clientWidth - 24);
+        const scale = $('fit-preview').checked ? Math.min(1, available / demo.offsetWidth) : 1;
+        demo.style.zoom = String(scale);
+        $('preview-scale').textContent = `${Math.round(scale * 100)}% display scale · ${scale < 1 ? 'Turn off Fit to screen to inspect actual size.' : 'Actual CSS size.'}`;
+    }
+    function syncWorkspace() {
+        document.querySelectorAll('[data-device]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.device === $('device').value)));
+        $('preview-meta').textContent = `${demo.style.width} · ${cap(mode())} · ${cap($('component-state').value)}`;
+        fitCanvas();
+    }
+    document.querySelectorAll('[data-device]').forEach(b => b.onclick = () => { $('device').value = b.dataset.device; renderPreview(); });
+    function setView(view) {
+        demo.dataset.view = view;
+        document.querySelectorAll('[data-view]').forEach(b => { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
+        fitCanvas();
+    }
+    document.querySelectorAll('button[data-view]').forEach(b => b.onclick = () => setView(b.dataset.view));
+    $('fit-preview').onchange = fitCanvas;
+    new ResizeObserver(fitCanvas).observe(viewport);
+    function renderPreview(focusKey) {
+        const c = current(), s = settings();
+        preview.style.setProperty('--ns-preview-focus', c.text); preview.style.backgroundColor = c.background; preview.style.color = c.text; preview.style.borderRadius = s.radius + 'px'; preview.style.fontFamily = s.fontFamily;
+        preview.querySelector('h3').style.fontFamily = s.fontFamily;
+        for (const [sel, bg, fg] of [['.preview-button', 'primary', 'onPrimary'], ['.preview-secondary-button', 'secondary', 'onSecondary'], ['.preview-accent-label', 'accent', 'onAccent']]) { const el = preview.querySelector(sel); el.style.backgroundColor = c[bg]; el.style.color = c[fg]; el.style.borderRadius = s.radius + 'px'; }
+        preview.querySelector('.preview-feature-card').style.borderColor = c.text;
+        $('brand-color').value = c.primary; $('brand-color-hex').textContent = c.primary.toUpperCase();
+        $('active-palette').textContent = (active || defaults()).name + (custom ? ' · Custom primary' : '') + (Object.keys(corrections[mode()]).length ? ' · Contrast adjusted' : '') + ' · ' + cap(mode());
+        const vars = { bg: c.background, text: c.text, primary: c.primary, secondary: c.secondary, accent: c.accent, 'on-primary': c.onPrimary, 'on-secondary': c.onSecondary, 'on-accent': c.onAccent, font: s.fontFamily, size: s.fontSize + 'px', heading: s.headingSize + 'px', line: s.lineHeight, space: s.spacing + 'px', radius: s.radius + 'px', target: s.targetSize + 'px' };
+        Object.entries(vars).forEach(([k, v]) => demo.style.setProperty('--demo-' + k, v));
+        demo.style.width = { desktop: '1200px', tablet: '768px', mobile: '375px' }[$('device').value]; demo.dataset.reduced = String(s.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches);
+        $('demo-primary').dataset.state = $('component-state').value; $('demo-primary').disabled = $('component-state').value === 'disabled';
+        for (const [id, val] of Object.entries({ 'font-size': s.fontSize + 'px', 'heading-size': s.headingSize + 'px', 'line-height': s.lineHeight.toFixed(1), 'spacing': s.spacing + 'px', 'radius': s.radius + 'px', 'target-size': s.targetSize + 'px' })) $(id + '-value').textContent = val;
+        $('blend-value').textContent = Math.round(weight() * 100) + '%'; $('blend-weight').disabled = !secondary();
+        syncWorkspace();
+        renderContrast(c, focusKey);
+        renderAudit(c, s);
+
+        /* LIVE TYPOGRAPHY CONTRAST */
+
+        const isLargeText = s.headingSize >= 24;
+        const aaRequired = isLargeText ? 3 : 4.5;
+        const aaaRequired = isLargeText ? 4.5 : 7;
+        const actualRatio = ratio(c.text, c.background);
+
+        $('access-results').insertAdjacentHTML(
+            'afterbegin',
+            `
+    <div class="live-contrast-check">
+
+        <h4>Heading contrast</h4>
+
+        <p>
+            <strong>Heading:</strong>
+            ${s.headingSize}px · Weight 600
+        </p>
+
+        <p>
+            ${isLargeText
+                ? 'Large text threshold met.'
+                : 'Normal text threshold used for this weight.'}
+        </p>
+
+        <div class="live-contrast-grid">
+
+            <div>
+                <span>WCAG AA requirement</span>
+                <strong>${aaRequired}:1</strong>
+                <small class="${actualRatio >= aaRequired
+                ? 'wcag-pass' : 'wcag-fail'}">
+                    ${actualRatio >= aaRequired
+                ? 'Pass' : 'Fail'}
+                </small>
+            </div>
+
+            <div>
+                <span>WCAG AAA requirement</span>
+                <strong>${aaaRequired}:1</strong>
+                <small class="${actualRatio >= aaaRequired
+                ? 'wcag-pass' : 'wcag-fail'}">
+                    ${actualRatio >= aaaRequired
+                ? 'Pass' : 'Fail'}
+                </small>
+            </div>
+
+        </div>
+
+        <div class="live-contrast-actual">
+            <span>Actual contrast ratio</span>
+            <strong>${displayRatio(actualRatio)}:1</strong>
+            <small>${c.text} on ${c.background}</small>
+        </div>
+
+    </div>
+    `
+        );
+
+        renderExport();
+    }
+    function renderContrast(c, focusKey) {
+        const box = $('wcag-results'); box.replaceChildren();
+        const results = checks(c);
+        const pass = results.filter(x => x.r >= x.aa).length;
+        const summary = document.createElement('div');
+        summary.className = 'wcag-result';
+        const adjusted = !!custom || Object.keys(corrections[mode()]).length > 0;
+        summary.innerHTML = `<h4>Current design · AA contrast</h4><p>${(active || defaults()).name}${adjusted ? ' · Customized' : ''} · ${cap(mode())}</p><strong>${pass} of ${results.length} pass</strong><p class="${pass === results.length ? 'wcag-pass' : 'wcag-fail'}">${pass === results.length ? 'All evaluated checks pass' : `${results.length - pass} checks need improvement`}</p><p>Live results include your adjustments. Palette cards show the original preset for this mode.</p>`;
+        box.append(summary);
+        results.forEach(x => {
+            const el = document.createElement('div'); el.className = 'wcag-result'; const aa = x.r >= x.aa, aaa = x.r >= x.aaa;
+            el.innerHTML = `<h4 tabindex="-1">${x.name}</h4><p>${x.fg} on ${x.bg} · AA requires ${x.aa}:1</p><strong>${displayRatio(x.r)}:1</strong><p class="${aa ? 'wcag-pass' : 'wcag-fail'}">AA: ${aa ? 'Pass' : 'Fail'}</p><p class="${aaa ? 'wcag-pass' : 'wcag-fail'}">AAA: ${aaa ? 'Pass' : 'Fail'}</p>`;
+            if (!aa) { const candidates = [themes[aesthetic].text, secondary() ? themes[secondary()].text : null, '#FFFFFF', '#000000'].filter(Boolean); const recommended = candidates.find(color => ratio(color, x.bg) >= Math.max(x.aa, x.key === 'text' ? 4.5 : 0)) || bestText(x.bg); const rec = document.createElement('div'); rec.className = 'wcag-recommendation'; rec.innerHTML = `<h5>Recommended improvement</h5><p>Try ${recommended} as your text color.</p><div class="wcag-comparison">${[[x.fg, 'Before'], [recommended, 'After']].map(([fg, label]) => `<div class="wcag-comparison-item"><span>${label}</span><div class="wcag-comparison-sample" style="background:${x.bg};color:${fg}">Sample text</div><p>${displayRatio(ratio(fg, x.bg))}:1</p></div>`).join('')}</div><button type="button" class="wcag-fix-button">Apply recommended color</button>`; rec.querySelector('button').onclick = () => { corrections[mode()][x.key] = recommended; renderPreview(x.name); updateSelection(); }; el.append(rec); }
+            box.append(el); if (focusKey === x.name) el.querySelector('h4').focus({ preventScroll: true });
+        });
+    }
+    function renderAudit(c, s) {
+
+        const button = $('demo-primary');
+        const target = { width: button.offsetWidth, height: button.offsetHeight };
+        const min = Math.min(target.width, target.height);
+
+        const focus = ratio(c.text, c.background);
+
+        const reducedMotion =
+            s.reducedMotion ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        $('access-results').innerHTML = `
+
+        <div class="accessibility-result-grid">
+
+            <!-- BUTTON TARGET SIZE -->
+
+            <div class="accessibility-result-card">
+
+                <h4>Button target size</h4>
+
+                <div class="accessibility-measurement">
+                    ${Math.round(target.width)} ×
+                    ${Math.round(target.height)}px
+                </div>
+
+                <p class="${min >= 24
+                ? 'audit-pass' : 'audit-review'}">
+                    ${min >= 44
+                ? '✓ Meets enhanced size requirement'
+                : min >= 24
+                    ? '✓ Meets minimum size requirement'
+                    : 'Needs size or spacing review'}
+                </p>
+
+                <div class="accessibility-metrics">
+                    <div>
+                        <span>WCAG AA minimum</span>
+                        <strong>24 × 24px</strong>
+                    </div>
+                    <div>
+                        <span>WCAG AAA enhanced</span>
+                        <strong>44 × 44px</strong>
+                    </div>
+                </div>
+
+                <p class="accessibility-description">
+                    Larger buttons are easier to interact with,
+                    especially for people with limited motor control.
+                    WCAG size exceptions may apply.
+                </p>
+
+            </div>
+
+            <!-- FOCUS VISIBILITY -->
+
+            <div class="accessibility-result-card">
+
+                <h4>Focus visibility</h4>
+
+                <div class="accessibility-measurement">
+                    ${displayRatio(focus)}:1
+                </div>
+
+                <p class="${focus >= 3
+                ? 'audit-pass' : 'audit-review'}">
+                    ${focus >= 3
+                ? '✓ Meets 3:1 contrast target'
+                : 'Needs contrast improvement'}
+                </p>
+
+                <div class="accessibility-metrics">
+                    <div>
+                        <span>Contrast target</span>
+                        <strong>3:1</strong>
+                    </div>
+                    <div>
+                        <span>Outline width</span>
+                        <strong>3px</strong>
+                    </div>
+                </div>
+
+                <p class="accessibility-description">
+                    Visible focus indicators help people navigate
+                    without a mouse. Check all adjacent colors
+                    and focus visibility manually.
+                </p>
+
+            </div>
+
+            <!-- BODY TEXT -->
+
+            <div class="accessibility-result-card">
+
+                <h4>Body text & readability</h4>
+
+                <div class="accessibility-metrics">
+                    <div>
+                        <span>Font size</span>
+                        <strong>${s.fontSize}px</strong>
+                    </div>
+                    <div>
+                        <span>Line height</span>
+                        <strong>${s.lineHeight.toFixed(1)}</strong>
+                    </div>
+                </div>
+
+                <p class="accessibility-description">
+                    Comfortable text sizing and spacing support
+                    readability. WCAG does not require a universal
+                    minimum font size.
+                </p>
+
+            </div>
+
+            <!-- MOTION ACCESSIBILITY -->
+
+            <div class="accessibility-result-card">
+
+                <h4>Motion accessibility</h4>
+
+                <div class="accessibility-measurement">
+                    ${reducedMotion
+                ? 'Reduced motion'
+                : 'Standard motion'}
+                </div>
+
+                <p class="accessibility-description">
+                    Reduced motion supports people who are
+                    sensitive to animations and movement.
+                    System motion preferences are respected.
+                </p>
+
+            </div>
+
+        </div>
+
+    `;
+    }
+    function renderExport() {
+        const c = current(), s = settings(); const values = { ...c, fontFamily: s.fontFamily, fontSize: s.fontSize + 'px', headingSize: s.headingSize + 'px', lineHeight: s.lineHeight, spacing: s.spacing + 'px', radius: s.radius + 'px', targetSize: s.targetSize + 'px', motionDuration: s.reducedMotion || matchMedia('(prefers-reduced-motion: reduce)').matches ? '0ms' : '200ms' };
+        const kebab = k => k.replace(/[A-Z]/g, m => '-' + m.toLowerCase());
+        $('export-code').value = $('export-format').value === 'json' ? JSON.stringify({ name: 'Northstar', mode: mode(), tokens: values }, null, 2) : ':root {\n' + Object.entries(values).map(([k, v]) => '  --ns-' + kebab(k) + ': ' + v + ';').join('\n') + '\n}';
+    }
+    function chooseAesthetic(name) { aesthetic = name; active = null; custom = null; corrections = { light: {}, dark: {} }; $('radius').value = parseInt(themes[name].radius); document.querySelectorAll('.aesthetic-button').forEach(b => { const yes = b.dataset.style === name; b.classList.toggle('active', yes); b.setAttribute('aria-pressed', String(yes)); }); renderPreview(); renderPalettes(); }
+    document.querySelectorAll('.aesthetic-button').forEach(b => b.onclick = () => chooseAesthetic(b.dataset.style));
+    secondarySelect.onchange = () => chooseAesthetic(aesthetic);
+    $('blend-weight').oninput = () => { if (active?.isHybrid) { const p = paletteLibrary[aesthetic].find(x => x.name === active.primarySource), q = paletteLibrary[secondary()]?.find(x => x.name === active.secondarySource); active = p && q ? generateHybridPalette(p, q, weight()) : null; } custom = null; corrections = { light: {}, dark: {} }; renderPreview(); renderPalettes(); };
+    $('theme-mode').onchange = () => { renderPreview(); renderPalettes(); };
+    $('brand-color').oninput = e => setBrand(e.target.value); $('brand-color').onchange = e => remember(e.target.value);
+    $('reset-brand-color').onclick = () => chooseAesthetic(aesthetic);
+    $('generate-harmony').onclick = () => { harmony = makeHarmony(current().primary, $('harmony-type').value); resetFilters(); $('palette-kind').value = 'harmony'; renderPalettes(); };
+    for (const [selector, key] of [['.temperature-button', 'temperature'], ['.mood-button', 'mood']]) document.querySelectorAll(selector).forEach(b => b.onclick = () => { if (key === 'temperature') selectedTemperature = b.dataset[key]; else selectedMood = b.dataset[key]; syncFilters(); renderPalettes(); });
+    for (const id of ['palette-filter', 'palette-kind']) $(id).onchange = renderPalettes;
+    for (const id of ['device', 'font-choice', 'font-size', 'heading-size', 'line-height', 'spacing', 'radius', 'target-size', 'component-state', 'reduce-motion']) $(id).addEventListener('input', () => { renderPreview(); if (id === 'heading-size') renderPalettes(); });
+    function errorState(show) { $('demo-error').hidden = !show; $('demo-email').setAttribute('aria-invalid', String(show)); }
+    $('show-error').onchange = e => errorState(e.target.checked);
+    $('demo-form').onsubmit = e => { e.preventDefault(); const valid = $('demo-email').validity.valid; errorState(!valid); $('show-error').checked = !valid; $('demo-message').textContent = valid ? '✓ Success! Demo only; no information was sent.' : ''; if (!valid) $('demo-email').focus(); };
+    $('demo-email').oninput = () => {
+        $('demo-message').textContent = '';
+        if ($('demo-email').validity.valid) {
+            errorState(false);
+            $('show-error').checked = false;
+        }
+    };
+    for (const id of ['demo-primary', 'demo-secondary']) $(id).onclick = () => { $('demo-message').textContent = 'Demo action activated. No external action was taken.'; };
+    preview.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { $('active-palette').textContent = 'Preview button activated · ' + (active || defaults()).name; });
+    function progress() { const all = [...document.querySelectorAll('#manual-checks input')]; $('check-progress').textContent = `${all.filter(x => x.checked).length} of ${all.length} manually reviewed`; }
+    $('manual-checks').onchange = progress;
+    $('export-format').onchange = renderExport;
+    $('copy-tokens').onclick = async () => { try { await navigator.clipboard.writeText($('export-code').value); $('export-status').textContent = 'Copied to clipboard.'; } catch (e) { $('export-code').focus(); $('export-code').select(); $('export-status').textContent = 'Clipboard unavailable. Press Cmd+C or Ctrl+C to copy.'; } };
+    $('download-tokens').onclick = () => { const json = $('export-format').value === 'json'; const url = URL.createObjectURL(new Blob([$('export-code').value], { type: json ? 'application/json' : 'text/css' })); const a = document.createElement('a'); a.href = url; a.download = 'northstar-tokens.' + (json ? 'json' : 'css'); a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); $('export-status').textContent = 'Token download requested.'; };
+    $('reset-all').onclick = () => { $('fit-preview').checked = true; setView('experience'); for (const [id, v] of Object.entries({ 'secondary-aesthetic': 'none', 'blend-weight': '75', 'theme-mode': 'light', 'device': 'desktop', 'font-choice': 'aesthetic', 'font-size': '16', 'heading-size': '32', 'line-height': '1.6', 'spacing': '16', 'target-size': '44', 'component-state': 'default', 'harmony-type': 'analogous', 'export-format': 'css' })) $(id).value = v; for (const id of ['reduce-motion', 'show-error']) $(id).checked = false; document.querySelectorAll('#manual-checks input').forEach(x => x.checked = false); $('demo-email').value = ''; $('demo-message').textContent = ''; $('export-status').textContent = ''; errorState(false); harmony = null; resetFilters(); progress(); chooseAesthetic('editorial'); };
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => renderPreview());
+    renderHistory(); progress(); chooseAesthetic('editorial');
+});
+
+/* ========================================
+   CASE STUDY — EXPANDABLE SCREENSHOTS
+======================================== */
+
+document.querySelectorAll(".nsc-screenshot img").forEach((img) => {
+    if (img.closest("a")) return;
+
+    const link = document.createElement("a");
+
+    link.href = img.src;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "nsc-image-link";
+
+    link.setAttribute(
+        "aria-label",
+        `View full-size image: ${img.alt} (opens in a new tab)`
+    );
+
+    img.parentNode.insertBefore(link, img);
+    link.appendChild(img);
+
+
+    const hint = document.createElement("span");
+    hint.className = "nsc-image-hint";
+    hint.setAttribute("aria-hidden", "true");
+
+    hint.innerHTML = `
+    <svg width="18" height="18"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3
+                 M16 3h3a2 2 0 0 1 2 2v3
+                 M21 16v3a2 2 0 0 1-2 2h-3
+                 M8 21H5a2 2 0 0 1-2-2v-3"/>
+    </svg>
+`;
+
+    link.appendChild(hint);
+
+});
