@@ -8,6 +8,9 @@
     <title>Northstar | Adaptive Design System</title>
     <link href="../assets/CSS/style.css" rel="stylesheet" />
     <link href="northstar.css" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="../assets/images/northstar/northstar-favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/northstar/northstar-favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="../assets/images/northstar/northstar-apple-touch-icon.png" />
 </head>
 
 <body>
@@ -15,26 +18,33 @@
         <a href="../index.html">← Back to Studio by G</a>
     </header>
     <main>
-        <section class="northstar-hero">
-            <p>ADAPTIVE DESIGN SYSTEM</p>
-            <h1>Northstar</h1>
-            <h2>Design with freedom. Build for everyone.</h2>
-            <p>
-                An adaptive design system that brings together
-                visual creativity, accessibility, and scalable
-                components to create thoughtful digital experiences.
-            </p>
-            <div class="ns-hero-actions"><a class="ns-hero-primary" href="#studios">
-                    Explore Northstar
-
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-
-                        <path d="M12 4v16" />
-                        <path d="m5 13 7 7 7-7" />
-
-                    </svg>
-                </a></div>
+        <section class="northstar-hero" aria-labelledby="ns-hero-title">
+            <div class="ns-hero-copy">
+                <p class="ns-hero-kicker">02 / ADAPTIVE DESIGN SYSTEM</p>
+                <h1 id="ns-hero-title">Northstar</h1>
+                <h2>Many expressions. One foundation.</h2>
+                <p class="ns-hero-description">Discover how color, typography and form can evolve without compromising
+                    accessibility.</p>
+                <div class="ns-hero-actions"><a class="ns-hero-primary" href="#studios">Start creating <span
+                            aria-hidden="true">↗</span></a></div>
+            </div>
+            <div class="ns-hero-visual"><svg class="ns-hero-artwork" viewBox="0 0 300 350"
+                    xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <rect x="15" y="18" width="130" height="142" fill="#D8BBA8" />
+                    <path d="M15 160V18Q145 18 145 160Z" fill="#A47760" />
+                    <rect x="155" y="18" width="130" height="142" fill="#C8D1C5" />
+                    <rect x="174" y="33" width="65" height="91" rx="3" fill="#526C79" />
+                    <rect x="201" y="53" width="65" height="91" rx="32" fill="#9EAD96" />
+                    <rect x="201" y="53" width="38" height="71" fill="#24313D" opacity=".7" />
+                    <rect x="15" y="170" width="130" height="160" rx="65" fill="#CBC9DA" />
+                    <text x="80" y="278" font-family="Georgia, serif" font-size="100" fill="#484452"
+                        text-anchor="middle">a</text>
+                    <rect x="155" y="170" width="130" height="160" fill="#24313D" />
+                    <rect x="172" y="188" width="96" height="23" rx="0" fill="#F8F7F3" />
+                    <rect x="172" y="222" width="96" height="23" rx="4" fill="#C8D1C5" />
+                    <rect x="172" y="256" width="96" height="23" rx="8" fill="#D8BBA8" />
+                    <rect x="172" y="290" width="96" height="23" rx="12" fill="#CBC9DA" />
+                </svg></div>
         </section>
 
         <section class="northstar-studios" id="studios">

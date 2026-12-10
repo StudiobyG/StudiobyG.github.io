@@ -5237,3 +5237,91 @@ textarea:focus-visible,
     outline: 3px solid #2257A3;
     outline-offset: 4px;
 }
+
+/* Northstar — artistic canvas hero, scoped to the introduction */
+.northstar-hero {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    align-items: center;
+    gap: clamp(24px, 5vw, 76px);
+    max-width: none;
+    width: 100%;
+    padding: clamp(64px, 9vw, 132px) max(7%, calc((100% - 1180px) / 2));
+    background: #F3EFE8;
+    color: #292923;
+}
+
+.northstar-hero .ns-hero-copy,
+.northstar-hero .ns-hero-visual {
+    min-width: 0;
+}
+
+.northstar-hero .ns-hero-kicker {
+    color: #625F58;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin: 0 0 20px;
+}
+
+.northstar-hero h1 {
+    font-size: clamp(48px, 7.5vw, 112px);
+    letter-spacing: -.045em;
+    line-height: 1.06;
+    margin: 0 0 24px;
+    color: #292923;
+}
+
+.northstar-hero h2 {
+    font-size: clamp(23px, 3vw, 36px);
+    line-height: 1.25;
+    margin: 0 0 20px;
+    color: #292923;
+}
+
+.northstar-hero .ns-hero-description {
+    color: #625F58;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 42ch;
+    margin: 0 0 28px;
+}
+
+.northstar-hero .ns-hero-primary {
+    background: #292923;
+    border-color: #292923;
+    color: #fff;
+    border-radius: 999px;
+    padding: 14px 24px;
+}
+
+.northstar-hero .ns-hero-primary:hover {
+    background: #526C79;
+    border-color: #526C79;
+    color: #fff;
+}
+
+.northstar-hero .ns-hero-artwork {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 480px;
+    margin-inline: auto;
+}
+
+@media (max-width: 820px) {
+    .northstar-hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 64px 7%;
+        gap: 32px;
+    }
+
+    .northstar-hero h1 {
+        font-size: clamp(48px, 12vw, 96px);
+    }
+
+    .northstar-hero .ns-hero-artwork {
+        max-width: 380px;
+    }
+}

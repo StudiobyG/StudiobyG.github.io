@@ -1,0 +1,610 @@
+/* Alliance CaRES — editorial case study; scoped to this page */
+.uw-page {
+    --uw-bg: #F8F7F3;
+    --uw-ink: #24313D;
+    --uw-muted: #59636B;
+    --uw-accent: #4B2E83;
+    --uw-line: #DDDCD6;
+    --uw-panel: #fff;
+    background: var(--uw-bg);
+    color: var(--uw-ink);
+    font-family: "DM Sans", Arial, sans-serif;
+    line-height: 1.7;
+    margin: 0
+}
+
+.uw-page * {
+    box-sizing: border-box
+}
+
+.uw-page a:focus-visible {
+    outline: 3px solid var(--uw-accent);
+    outline-offset: 5px
+}
+
+.uw-page .uw-skip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    transform: translateY(-150%);
+    padding: 12px;
+    background: white;
+    z-index: 10
+}
+
+.uw-page .uw-skip:focus {
+    transform: none
+}
+
+.uw-header {
+    padding: 32px 8%;
+    border-bottom: 1px solid var(--uw-line)
+}
+
+.uw-header a {
+    font-size: 12px;
+    letter-spacing: .3px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px
+}
+
+.uw-header a:hover {
+    color: var(--uw-accent);
+    text-decoration: underline
+}
+
+.uw-container,
+.uw-hero {
+    width: min(1100px, 86%);
+    margin-inline: auto
+}
+
+.uw-hero {
+    padding: clamp(70px, 10vw, 130px) 0 clamp(70px, 10vw, 140px)
+}
+
+.uw-page h1,
+.uw-page h2,
+.uw-page h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    overflow-wrap: break-word
+}
+
+.uw-hero h1 {
+    font-size: clamp(48px, 9vw, 120px);
+    margin: 24px 0;
+    letter-spacing: -.045em
+}
+
+.uw-hero h2 {
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(22px, 3vw, 36px);
+    margin: 0 0 24px
+}
+
+.uw-page p {
+    color: var(--uw-muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 16px;
+    max-width: 75ch
+}
+
+.uw-hero p {
+    max-width: 560px
+}
+
+.uw-page .uw-kicker {
+    display: block;
+    color: var(--uw-accent);
+    font: 600 11px/1.6 "DM Sans", sans-serif;
+    letter-spacing: 2px;
+    margin: 0 0 14px
+}
+
+.uw-page .uw-affiliation {
+    font-size: 13px;
+    margin-top: 24px
+}
+
+.uw-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 48px;
+    padding: 12px 22px;
+    background: var(--uw-ink);
+    color: white;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 20px
+}
+
+.uw-button:hover {
+    background: var(--uw-accent)
+}
+
+.uw-feature {
+    padding: 0 0 70px
+}
+
+.uw-explore {
+    padding: 40px 0 100px
+}
+
+.uw-explore h2,
+.uw-signoff h2 {
+    font-size: clamp(34px, 5vw, 60px);
+    margin: 16px 0 20px
+}
+
+.uw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 28px 0
+}
+
+.uw-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 280px;
+    padding: clamp(24px, 4vw, 42px);
+    background: white;
+    border: 1px solid var(--uw-line);
+    border-radius: 4px;
+    transition: transform .2s, box-shadow .2s
+}
+
+.uw-card svg {
+    width: 30px;
+    height: 30px;
+    color: var(--uw-accent);
+    margin-bottom: 22px
+}
+
+.uw-card h3 {
+    font-size: clamp(25px, 3vw, 30px);
+    margin: 8px 0 14px
+}
+
+.uw-card p {
+    font-size: 14px
+}
+
+.uw-card-link {
+    margin-top: auto;
+    padding-top: 22px;
+    color: var(--uw-accent);
+    font-size: 13px;
+    font-weight: 600
+}
+
+.uw-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #24313d12
+}
+
+.uw-card:hover .uw-card-link {
+    text-decoration: underline
+}
+
+.uw-chapter {
+    padding: clamp(38px, 6vw, 76px) 0;
+    border-bottom: 1px solid var(--uw-line);
+    scroll-margin-top: 32px
+}
+
+.uw-chapter h2 {
+    font-size: clamp(28px, 4vw, 46px);
+    margin: 12px 0 20px
+}
+
+.uw-chapter h3 {
+    font-size: 23px;
+    margin: 0 0 10px
+}
+
+.uw-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 40px;
+    background: white;
+    border: 1px solid var(--uw-line);
+    border-radius: 8px;
+    padding: clamp(24px, 5vw, 48px)
+}
+
+.uw-overview dl {
+    display: grid;
+    gap: 16px;
+    align-content: center
+}
+
+.uw-overview dl div {
+    border-bottom: 1px solid var(--uw-line);
+    padding-bottom: 12px
+}
+
+.uw-overview dt {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--uw-accent)
+}
+
+.uw-overview dd {
+    margin: 5px 0 0;
+    font-size: 14px
+}
+
+.uw-tile,
+.uw-path>div {
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--uw-line);
+    border-radius: 6px;
+    min-width: 0
+}
+
+.uw-tile p:last-child,
+.uw-tile h3:last-child {
+    margin-bottom: 0
+}
+
+.uw-question {
+    background: var(--uw-ink);
+    color: white;
+    border-radius: 6px;
+    padding: clamp(24px, 4vw, 40px);
+    margin-top: 28px
+}
+
+.uw-question .uw-kicker {
+    color: #E4D9F6
+}
+
+.uw-question p {
+    color: white;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(23px, 3vw, 34px);
+    line-height: 1.4;
+    margin: 0
+}
+
+.uw-path {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+    gap: 12px;
+    margin: 24px 0
+}
+
+.uw-path h3 {
+    font-size: 20px
+}
+
+.uw-shot {
+    margin: 32px 0 0;
+    min-width: 0
+}
+
+.uw-shot a {
+    display: block;
+    position: relative;
+    cursor: zoom-in;
+    border-radius: 8px
+}
+
+.uw-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--uw-line);
+    border-radius: 8px
+}
+
+.uw-expand {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--uw-ink);
+    color: white;
+    border-radius: 5px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center
+}
+
+.uw-shot figcaption {
+    font-size: 13px;
+    color: var(--uw-muted);
+    line-height: 1.7;
+    margin-top: 14px
+}
+
+.uw-shot figcaption strong {
+    display: block;
+    color: var(--uw-ink);
+    margin-bottom: 4px
+}
+
+.uw-shot figcaption strong:empty {
+    display: none
+}
+
+.uw-comparison {
+    align-items: start
+}
+
+.uw-comparison .uw-shot {
+    margin: 0
+}
+
+.uw-signoff {
+    width: min(1100px, 86%);
+    margin: auto;
+    padding: 90px 0;
+    text-align: center
+}
+
+.uw-signoff .uw-kicker {
+    max-width: none
+}
+
+.uw-footer {
+    border-top: 1px solid var(--uw-line);
+    padding: 30px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px
+}
+
+.uw-footer a {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 24px
+}
+
+.uw-footer p {
+    font-size: 12px;
+    margin: 0
+}
+
+@media(max-width:768px) {
+
+    .uw-grid,
+    .uw-overview {
+        grid-template-columns: 1fr
+    }
+
+    .uw-container,
+    .uw-hero {
+        width: 86%
+    }
+
+    .uw-header {
+        padding: 20px 7%
+    }
+
+    .uw-explore {
+        padding-bottom: 50px
+    }
+
+    .uw-feature {
+        padding-bottom: 30px
+    }
+
+    .uw-card {
+        min-height: 240px
+    }
+
+    .uw-footer {
+        flex-direction: column;
+        text-align: center
+    }
+
+    .uw-overview {
+        gap: 20px
+    }
+
+    .uw-signoff {
+        padding: 60px 0
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .uw-page *,
+    .uw-page *::before,
+    .uw-page *::after {
+        transition: none !important;
+        scroll-behavior: auto !important
+    }
+
+    .uw-card:hover {
+        transform: none
+    }
+
+    html:has(.uw-page) {
+        scroll-behavior: auto
+    }
+}
+
+/* Compact screenshot presentation; original images remain available on click. */
+.uw-page .uw-shot {
+    width: 100%;
+    max-width: 650px;
+    margin-inline: auto;
+}
+
+.uw-page .uw-comparison {
+    max-width: 820px;
+    margin-inline: auto;
+}
+
+.uw-page .uw-comparison .uw-shot {
+    max-width: 390px;
+    margin-inline: auto;
+}
+
+/* Compact featured image and three-column design showcase. */
+.uw-page .uw-feature .uw-shot {
+    max-width: 350px;
+}
+
+.uw-feature-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 3vw, 36px);
+    border-bottom: 1px solid var(--uw-line);
+}
+
+.uw-feature-trio .uw-chapter {
+    min-width: 0;
+    border-bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.uw-feature-trio .uw-chapter h2 {
+    font-size: clamp(23px, 2.5vw, 32px);
+}
+
+.uw-page .uw-feature-trio .uw-shot {
+    max-width: 240px;
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.uw-feature-trio .uw-shot img {
+    width: 100%;
+    height: auto;
+}
+
+@media(max-width:768px) {
+    .uw-feature-trio {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .uw-feature-trio .uw-chapter:not(:last-child) {
+        border-bottom: 1px solid var(--uw-line);
+    }
+
+    .uw-page .uw-feature-trio .uw-shot {
+        margin-top: 0;
+    }
+}
+
+/* Compact introduction and expanded final chapters */
+.uw-page .uw-hero {
+    padding-bottom: clamp(32px, 5vw, 60px)
+}
+
+.uw-hero-meta {
+    width: min(1100px, 86%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 40px;
+    padding: clamp(24px, 4vw, 40px);
+    background: #F0EDE7;
+    border: 1px solid var(--uw-line);
+    border-radius: 4px
+}
+
+.uw-hero-meta dt {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--uw-accent)
+}
+
+.uw-hero-meta dd {
+    font-size: 14px;
+    margin: 6px 0 0
+}
+
+.uw-page .uw-explore {
+    padding-top: clamp(40px, 6vw, 76px);
+    padding-bottom: 40px
+}
+
+.uw-page .uw-overview {
+    grid-template-columns: 1fr
+}
+
+.uw-process {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    list-style-position: inside;
+    margin: 24px 0;
+    padding: 0
+}
+
+.uw-process li {
+    padding: 18px;
+    background: white;
+    border: 1px solid var(--uw-line);
+    border-radius: 4px;
+    font-weight: 600
+}
+
+.uw-learnings {
+    margin: 24px 0 32px
+}
+
+.uw-learnings h3 {
+    margin-top: 24px
+}
+
+.uw-status {
+    background: #EEEAEF;
+    border: 1px solid var(--uw-line);
+    border-radius: 4px;
+    padding: 24px;
+    margin-top: 28px
+}
+
+.uw-status p {
+    margin-bottom: 0
+}
+
+.uw-page #development .uw-grid,
+.uw-page #outcome .uw-grid {
+    margin-bottom: 36px
+}
+
+@media(max-width:600px) {
+
+    .uw-hero-meta,
+    .uw-process {
+        grid-template-columns: 1fr
+    }
+}
+
+/* UW purple — case study calls to action and design question */
+.uw-page .uw-question,
+.uw-page .uw-button {
+    background: var(--uw-accent);
+    color: #fff;
+}
+
+.uw-page .uw-button:hover {
+    background: #392261;
+    color: #fff;
+}
+
+.uw-page .uw-question p {
+    color: #fff;
+}

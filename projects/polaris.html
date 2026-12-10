@@ -1,335 +1,590 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Polaris, an independent geospatial exploration design prototype by Studio by G.">
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Polaris, an independent geospatial exploration design prototype by Studio by G."
+        name="description" />
     <title>Polaris | Intelligent Geospatial Exploration Platform</title>
-    <link rel="stylesheet" href="polaris.css">
-    <script src="polaris.js" defer></script>
-    <script src="polaris-regional-map.js" defer></script>
-    <script src="polaris-journey-map.js" defer></script>
+    <link href="polaris.css" rel="stylesheet" />
+    <script defer="" src="polaris.js"></script>
+    <script defer="" src="polaris-regional-map.js"></script>
+    <script defer="" src="polaris-journey-map.js"></script>
+    <script defer="" src="polaris-workspaces.js"></script>
+    <script defer="" src="polaris-guide.js"></script>
+    <script defer="" src="polaris-connected.js"></script>
+    <style>
+        .possibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 1.25rem;
+            margin-block: 1.5rem
+        }
+
+        .possibility-card {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem
+        }
+
+        .possibility-card h3,
+        .possibility-card h4,
+        .possibility-card p {
+            margin: 0
+        }
+
+        .possibility-card img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            border-radius: 12px
+        }
+
+        .possibility-card ul {
+            padding-inline-start: 1.25rem;
+            margin: .5rem 0
+        }
+
+        .possibility-card li {
+            margin-bottom: .65rem
+        }
+
+        .possibility-card .commitment {
+            border-top: 1px solid currentColor;
+            padding-top: 1rem;
+            margin-top: auto
+        }
+
+        .possibility-card .personal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem
+        }
+
+        .possibility-card button {
+            max-width: 100%
+        }
+    </style>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/polaris/polaris-favicon.svg">
 </head>
 
 <body><a class="skip" href="#explore">Skip to explorer</a>
-    <header class="site"><a href="../index.html" class="studio"><span aria-hidden="true">←</span> Back to Studio by
+    <header class="site"><a class="studio" href="../index.html"><span aria-hidden="true">←</span> Back to Studio by
             G</a>
-        <nav aria-label="Project navigation"><a href="#explore">Explore</a><a href="#planner">Plan</a><a
-                href="#conditions">Conditions</a><a href="#readiness">Prepare</a><a href="#collection">Saved</a><a
-                href="#developer">Developer</a><a href="#process">Design notes</a><button id="theme"
-                aria-pressed="false">◐ Dark mode</button></nav>
+        <nav aria-label="Page sections" class="workspace-nav">
+            <a data-workspace="home" href="#home">Home</a>
+            <a data-workspace="explore" href="#explore">Explore</a>
+            <a data-workspace="planner" href="#planner">Itinerary</a>
+            <a data-workspace="collection" href="#collection">Possibilities</a>
+            <details class="workspace-more">
+                <summary>More</summary>
+                <div><a data-workspace="developer" href="#developer">Developer Lab</a><a data-workspace="process"
+                        href="#process">Design Case Study</a></div>
+            </details>
+            <button aria-pressed="false" id="theme">◐ Dark mode</button>
+        </nav>
     </header>
     <main>
-        <section class="hero">
+        <section class="hero" id="home">
             <div class="hero-copy">
                 <p class="eyebrow">03 / GEOSPATIAL PRODUCT DESIGN</p>
                 <h1>Polaris<span>✧</span></h1>
-                <p class="hero-sub">Discover what's<br>within reach.</p>
+                <p class="hero-sub">Discover what's<br />within reach.</p>
                 <p>Make more of your time with an exploration experience that brings places, conditions and
                     possibilities together.</p><a class="primary" href="#explore">Start exploring
                     ↗</a><small>Independent interactive concept · Pacific Northwest</small>
             </div>
-            <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 500 500">
+            <div aria-hidden="true" class="hero-art"><svg viewbox="0 0 500 500">
                     <defs>
-                        <radialGradient id="glow">
-                            <stop stop-color="#c9d9d9" stop-opacity=".22" />
-                            <stop offset="1" stop-color="#142d3d" stop-opacity="0" />
-                        </radialGradient>
+                        <radialgradient id="glow">
+                            <stop stop-color="#c9d9d9" stop-opacity=".22"></stop>
+                            <stop offset="1" stop-color="#142d3d" stop-opacity="0"></stop>
+                        </radialgradient>
                     </defs>
-                    <circle cx="250" cy="250" r="235" fill="url(#glow)" />
+                    <circle cx="250" cy="250" fill="url(#glow)" r="235"></circle>
                     <g fill="none" stroke="#a4b9c5" stroke-opacity=".35">
-                        <circle cx="250" cy="250" r="205" />
-                        <circle cx="250" cy="250" r="165" />
-                        <circle cx="250" cy="250" r="120" />
-                        <circle cx="250" cy="250" r="75" />
-                        <ellipse cx="250" cy="250" rx="225" ry="85" transform="rotate(-35 250 250)" />
-                        <path d="M250 15V485M15 250H485M84 84L416 416M84 416L416 84" stroke-dasharray="3 8" />
+                        <circle cx="250" cy="250" r="205"></circle>
+                        <circle cx="250" cy="250" r="165"></circle>
+                        <circle cx="250" cy="250" r="120"></circle>
+                        <circle cx="250" cy="250" r="75"></circle>
+                        <ellipse cx="250" cy="250" rx="225" ry="85" transform="rotate(-35 250 250)"></ellipse>
+                        <path d="M250 15V485M15 250H485M84 84L416 416M84 416L416 84" stroke-dasharray="3 8"></path>
                     </g>
                     <g fill="#dcc99d">
-                        <path d="M250 165Q250 250 335 250Q250 250 250 335Q250 250 165 250Q250 250 250 165" />
-                        <circle cx="104" cy="100" r="3" />
-                        <circle cx="385" cy="145" r="4" />
-                        <circle cx="365" cy="355" r="3" />
-                        <circle cx="112" cy="340" r="2" />
+                        <path d="M250 165Q250 250 335 250Q250 250 250 335Q250 250 165 250Q250 250 250 165"></path>
+                        <circle cx="104" cy="100" r="3"></circle>
+                        <circle cx="385" cy="145" r="4"></circle>
+                        <circle cx="365" cy="355" r="3"></circle>
+                        <circle cx="112" cy="340" r="2"></circle>
                     </g>
-                    <g fill="#a4b9c5" font-size="12" text-anchor="middle" letter-spacing="3"><text x="250"
+                    <g fill="#a4b9c5" font-size="12" letter-spacing="3" text-anchor="middle"><text x="250"
                             y="12">N</text><text x="250" y="498">S</text><text x="10" y="254">W</text><text x="490"
                             y="254">E</text></g>
                 </svg><span>47° N / PACIFIC NORTHWEST</span></div>
         </section>
-        <section class="intro wrap">
+        <section class="intro wrap" id="experience">
             <p class="eyebrow">THE EXPERIENCE</p>
             <h2>Go somewhere meaningful.</h2>
-            <p>Find an outing that fits your interests, time and comfort level — without switching between a dozen
-                planning tools.</p>
-            <div class="module-grid">
-
-                <!-- 01 / Discovery -->
+            <p>Find your next adventure, plan your journey and explore with confidence. Start wherever you like.</p>
+            <div class="module-grid home-workspace-grid">
                 <a class="module" href="#explore">
-                    <span class="module-num">01</span>
-                    <span class="module-icon" aria-hidden="true">✧</span>
-                    <h3>Discovery</h3>
-                    <p>Find places that fit your day.</p>
-                    <span class="module-link">Discover places ↗</span>
+                    <span aria-hidden="true" class="module-icon"><svg fill="none" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="m15.5 8.5-2 5-5 2 2-5z"></path>
+                        </svg></span>
+                    <h3>Explore</h3>
+                    <p>Discover places, activities and local experiences.</p>
+                    <span class="module-link">Explore destinations ↗</span>
                 </a>
-
-                <!-- 02 / Journey Planner -->
                 <a class="module" href="#planner">
-                    <span class="module-num">02</span>
-                    <span class="module-icon" aria-hidden="true">↗</span>
-                    <h3>Journey Planner</h3>
-                    <p>Build a time-aware itinerary.</p>
-                    <span class="module-link">Plan a journey ↗</span>
+                    <span aria-hidden="true" class="module-icon"><svg fill="none" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24">
+                            <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"></path>
+                        </svg></span>
+                    <h3>Itinerary</h3>
+                    <p>Create a personalized itinerary that fits your time and budget.</p>
+                    <span class="module-link">Plan your day ↗</span>
                 </a>
-
-                <!-- 03 / Environmental Intelligence -->
-                <a class="module" href="#conditions">
-                    <span class="module-num">03</span>
-                    <span class="module-icon" aria-hidden="true">☼</span>
-                    <h3>Environmental Intelligence</h3>
-                    <p>Adapt to changing conditions.</p>
-                    <span class="module-link">Explore conditions ↗</span>
-                </a>
-
-                <!-- 04 / Adventure Readiness -->
-                <a class="module" href="#readiness">
-                    <span class="module-num">04</span>
-                    <span class="module-icon" aria-hidden="true">△</span>
-                    <h3>Adventure Readiness</h3>
-                    <p>Know what to check before you go.</p>
-                    <span class="module-link">Prepare for adventure ↗</span>
-                </a>
-
-                <!-- 05 / Personal Explorer -->
                 <a class="module" href="#collection">
-                    <span class="module-num">05</span>
-                    <span class="module-icon" aria-hidden="true">☆</span>
-                    <h3>Personal Explorer</h3>
-                    <p>Save and compare destinations.</p>
-                    <span class="module-link">View your collection ↗</span>
+                    <span aria-hidden="true" class="module-icon"><svg fill="none" stroke="currentColor"
+                            stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24">
+                            <path d="M6 3h12v18l-6-4-6 4z"></path>
+                        </svg></span>
+                    <h3>Possibilities</h3>
+                    <p>Compare possible journeys and discover what makes each special.</p>
+                    <span class="module-link">Compare journeys ↗</span>
                 </a>
-
-                <!-- 06 / Geospatial Developer Lab -->
-                <a class="module" href="#developer">
-                    <span class="module-num">06</span>
-                    <span class="module-icon" aria-hidden="true">⌘</span>
-                    <h3>Geospatial Developer Lab</h3>
-                    <p>Configure layers and explore location data.</p>
-                    <span class="module-link">Open developer lab ↗</span>
-                </a>
-
-                <!-- 07 / Design Process -->
-                <a class="module design-process-banner" href="#process">
-                    <div class="process-banner-content">
-                        <span class="module-num">07 / BEHIND THE DESIGN</span>
-                        <h3>Design Process</h3>
-                        <p>Explore the thinking behind Polaris — from discovery and research to design decisions and
-                            development.</p>
-                        <span class="module-link">View case study ↗</span>
-                    </div>
-
-                    <span class="process-banner-icon" aria-hidden="true">◎</span>
-                </a>
-
             </div>
-        </section>
-        <section class="wrap editorial" id="inspiration" aria-labelledby="inspirationTitle">
-            <div class="editorial-heading">
-                <div>
-                    <p class="eyebrow">THE PACIFIC NORTHWEST / FIELD NOTES</p>
-                    <h2 id="inspirationTitle">A world worth wandering.</h2>
+            <div aria-labelledby="behindTitle" class="home-behind">
+                <p class="eyebrow" id="behindTitle">BEHIND POLARIS</p>
+                <div class="home-behind-grid">
+                    <a class="home-behind-link" href="#developer"><span aria-hidden="true">⌘</span>
+                        <div>
+                            <h3>Developer Lab</h3>
+                            <p>Explore the geospatial technology.</p>
+                        </div><span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="home-behind-link" href="#process"><span aria-hidden="true">◎</span>
+                        <div>
+                            <h3>Design Case Study</h3>
+                            <p>Explore the thinking behind Polaris.</p>
+                        </div><span aria-hidden="true">↗</span>
+                    </a>
                 </div>
-                <p>From forest trails to waterfront streets, discover different ways to spend your time. Open any story
-                    to explore its destination profile.</p>
             </div>
-            <div id="editorialGallery" class="editorial-gallery"></div>
-            <p class="muted editorial-note">Curated inspiration, not live recommendations. Illustrations are not
-                photographs of the named locations.</p>
-            <details class="photo-credits">
-                <summary>Image credits &amp; visual sources</summary>
-                <div id="photoCredits"></div>
-            </details>
         </section>
         <section class="wrap" id="explore">
-            <p class="eyebrow">01 / DISCOVERY</p>
+            <p class="eyebrow">DISCOVERY</p>
             <div class="section-head">
                 <div>
                     <h2>Your world, in reach.</h2>
-                    <p>Choose your preferences to reveal relevant experiences.</p>
+                    <p>Choose your preferences, then search for experiences that fit your day.</p>
                 </div><span class="tag">DEMO DATA · NOT LIVE</span>
             </div>
             <div class="notice" role="note">All conditions, closures, prices, accessibility details, travel times and
                 reservation guidance are illustrative. Verify with official sources before traveling. Destination
                 coordinates and itinerary lines are approximate; maps are not for navigation.</div>
-            <div class="workspace">
-                <aside class="panel filters" aria-label="Exploration preferences">
+            <div class="panel guide-entry" id="guideEntry">
+                <div>
+                    <p class="eyebrow">YOUR NEXT ADVENTURE</p>
+                    <h3>Not sure where to start?</h3>
+                    <p class="muted">Four quick questions to find experiences that fit your day.</p>
+                </div>
+                <div class="guide-actions"><button class="primary" id="guideOpen" type="button">Guide me
+                        →</button><button class="secondary" id="guideSkip" type="button">Explore on my own</button>
+                </div>
+            </div>
+            <div aria-labelledby="guideHeading" class="panel guide-wizard" hidden="" id="guideWizard">
+                <div class="guide-top">
+                    <p aria-live="polite" class="eyebrow" id="guideProgress"></p><button class="secondary"
+                        id="guideCancel" type="button">Exit guide</button>
+                </div>
+                <progress aria-label="Guide progress" id="guideBar" max="4" value="1"></progress>
+                <h3 id="guideHeading" tabindex="-1"></h3>
+                <p class="muted" id="guideHint"></p>
+                <div aria-labelledby="guideHeading" class="guide-choices" id="guideChoices" role="group"></div>
+                <div class="guide-actions guide-bottom"><button class="secondary" id="guideBack"
+                        type="button">Back</button><button class="primary" id="guideNext" type="button">Continue
+                        →</button></div>
+            </div>
+            <p class="muted" hidden="" id="guideStatus" role="status"></p>
+            <div class="workspace" id="discoveryWorkspace">
+                <aside aria-label="Exploration preferences" class="panel filters">
                     <h3>Make it yours</h3><label for="origin">Starting point</label><select id="origin">
                         <option value="seattle">Seattle</option>
                         <option value="lynnwood">Lynnwood</option>
                         <option value="bellevue">Bellevue</option>
                         <option value="everett">Everett</option>
-                    </select><label for="time">Total trip duration (hours) <output id="timeValue" for="time">4
-                            hr</output></label><input type="number" id="time" min="0.25" max="168" value="4"
-                        step="0.25"><label for="budget">Budget per person</label><select id="budget">
+                    </select><label for="time">Total trip duration (hours) <output for="time" id="timeValue">4
+                            hr</output></label><input id="time" max="168" min="0.25" step="0.25" type="number"
+                        value="4" /><select hidden="" id="durationPreset" style="display:none">
+                        <option value=".25">15 minutes</option>
+                        <option value=".5">30 minutes</option>
+                        <option value="1">1 hour</option>
+                        <option value="2">2 hours</option>
+                        <option selected="" value="4">4 hours · Half day</option>
+                        <option value="8">8 hours · Full day</option>
+                        <option value="12">12 hours · Extended day</option>
+                        <option value="24">24 hours · Overnight</option>
+                        <option value="48">2 days</option>
+                        <option value="72">3 days</option>
+                        <option value="168">7 days</option>
+                        <option value="custom">Custom · use Discovery duration</option>
+                    </select><label for="budget">Budget per person</label><select id="budget">
                         <option value="0">Free only</option>
                         <option value="25">Up to $25</option>
-                        <option value="60" selected>Up to $60</option>
+                        <option selected="" value="60">Up to $60</option>
                         <option value="150">Up to $150</option>
                         <option value="300">Up to $300</option>
                         <option value="750">Up to $750</option>
                         <option value="1500">Up to $1,500</option>
                         <option value="3000">Up to $3,000</option>
-                    </select><label for="weather">Weather scenario</label><select id="weather">
-                        <option value="clear">Clear skies</option>
-                        <option value="rain">Light rain</option>
-                        <option value="heavyRain">Heavy rain</option>
-                        <option value="snow">Snow & ice</option>
-                        <option value="wind">Strong winds</option>
-                        <option value="fog">Fog</option>
-                        <option value="heat">Extreme heat</option>
-                        <option value="smoke">Wildfire & smoke</option>
-                        <option value="storm">Thunderstorms</option>
-                    </select><label for="accessScenario">Access scenario (independent of weather)</label><select
-                        id="accessScenario">
-                        <option value="none">No reported restrictions in scenario</option>
-                        <option value="road">Access road closed</option>
-                        <option value="trail">Partial trail closure</option>
-                        <option value="park">Park closed</option>
-                        <option value="parking">Parking lot closed</option>
-                    </select><label class="check"><input id="shelterPreference" type="checkbox"> Prefer sheltered
-                        experiences in adverse weather</label><label for="setting">Experience setting</label><select
-                        id="setting">
-                        <option value="any">Any setting</option>
-                        <option value="indoor">Indoor / sheltered</option>
-                        <option value="outdoor">Outdoors</option>
-                    </select><label for="query">Search places</label><input id="query" type="search"
-                        placeholder="Trail, city, wildlife…">
-                    <details class="advanced" open>
-                        <summary>Advanced discovery filters</summary><label for="difficulty">Activity
+                    </select><label for="query">Search places</label><input id="query"
+                        placeholder="Trail, city, wildlife, sports…" type="search" />
+                    <p class="search-filter-label" id="categoryLabel">Experience type</p>
+                    <div aria-labelledby="categoryLabel" class="categories" id="categories" role="group"></div>
+                    <div class="meal-preferences" hidden="" id="mealPreferences">
+                        <p class="eyebrow">DINING PREFERENCES</p>
+                        <p class="muted">Optional: choose meal times, or leave all selected for any meal.</p>
+                        <div class="meal-checks"><label class="check"><input checked="" id="breakfast"
+                                    type="checkbox" /> Breakfast</label><label class="check"><input checked=""
+                                    id="lunch" type="checkbox" /> Lunch</label><label class="check"><input checked=""
+                                    id="dinner" type="checkbox" /> Dinner</label></div>
+                        <label for="mealSort">Prioritize restaurants by</label><select id="mealSort">
+                            <option value="rated">Recommended</option>
+                            <option value="budget">Budget-friendly</option>
+                            <option value="near">Closest to my journey</option>
+                            <option value="scenic">Scenic dining</option>
+                        </select>
+                        <label for="mealBudget">Budget per person, per meal</label><select id="mealBudget">
+                            <option value="15">Up to $15</option>
+                            <option value="25">Up to $25</option>
+                            <option value="50">Up to $50</option>
+                            <option selected="" value="999">Any budget</option>
+                        </select>
+                        <fieldset id="cuisinePreferences" class="cuisine-preferences">
+                            <legend>Preferred cuisines</legend>
+                            <p class="muted">Select one or more. Leave all unchecked for any cuisine.</p>
+                            <div class="cuisine-checks"><label class="check"><input type="checkbox" value="Cafe"> Cafés
+                                    &amp; bakeries</label>
+                                <label class="check"><input type="checkbox" value="American"> American</label>
+                                <label class="check"><input type="checkbox" value="Korean"> Korean</label>
+                                <label class="check"><input type="checkbox" value="Japanese"> Japanese</label>
+                                <label class="check"><input type="checkbox" value="Thai"> Thai</label>
+                                <label class="check"><input type="checkbox" value="Mexican"> Mexican</label>
+                                <label class="check"><input type="checkbox" value="Seafood"> Seafood</label>
+                                <label class="check"><input type="checkbox" value="Italian"> Italian</label>
+                            </div>
+                        </fieldset>
+                        <select id="mealCuisine" hidden aria-hidden="true" tabindex="-1" style="display:none">
+                            <option value="any">Any cuisine</option>
+                            <option value="Cafe">Cafés &amp; bakeries</option>
+                            <option value="American">American</option>
+                            <option value="Korean">Korean</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Thai">Thai</option>
+                            <option value="Mexican">Mexican</option>
+                            <option value="Seafood">Seafood</option>
+                            <option value="Italian">Italian</option>
+                        </select>
+                        <p class="muted">Actual dining locations; meal windows, prices and parking are planning
+                            estimates. Verify official opening hours. Ratings are not supplied. Meal stops are
+                            scheduled when they fit your selected hours, route and budget. Generate again after
+                            changing preferences.</p>
+                    </div>
+                    <div class="meal-preferences activity-preferences" id="sportsPreferences" hidden>
+                        <p class="eyebrow">RECREATION &amp; LEISURE</p>
+                        <p class="muted">Optional · Leave unchecked for any activity. Catalog coverage varies.</p>
+                        <details>
+                            <summary>Casual entertainment</summary>
+                            <div><label class="check"><input type="checkbox" value="Bowling"> Bowling</label><label
+                                    class="check"><input type="checkbox" value="Pool &amp; billiards"> Pool &amp;
+                                    billiards</label><label class="check"><input type="checkbox" value="Board games">
+                                    Board games</label><label class="check"><input type="checkbox" value="Chess">
+                                    Chess</label><label class="check"><input type="checkbox" value="Arcades">
+                                    Arcades</label><label class="check"><input type="checkbox" value="Movie theaters">
+                                    Movie theaters</label><label class="check"><input type="checkbox"
+                                        value="VR experiences"> VR experiences</label><label class="check"><input
+                                        type="checkbox" value="Escape rooms"> Escape rooms</label><label
+                                    class="check"><input type="checkbox" value="Laser tag"> Laser tag</label><label
+                                    class="check"><input type="checkbox" value="Go-karting"> Go-karting</label><label
+                                    class="check"><input type="checkbox" value="Miniature golf"> Miniature golf</label>
+                            </div>
+                        </details>
+                        <details>
+                            <summary>Sports &amp; games</summary>
+                            <div><label class="check"><input type="checkbox" value="Pickleball">
+                                    Pickleball</label><label class="check"><input type="checkbox" value="Tennis">
+                                    Tennis</label><label class="check"><input type="checkbox" value="Basketball">
+                                    Basketball</label><label class="check"><input type="checkbox" value="Flag football">
+                                    Flag football</label><label class="check"><input type="checkbox" value="Golf">
+                                    Golf</label><label class="check"><input type="checkbox" value="Disc golf"> Disc
+                                    golf</label><label class="check"><input type="checkbox" value="Volleyball">
+                                    Volleyball</label><label class="check"><input type="checkbox" value="Badminton">
+                                    Badminton</label><label class="check"><input type="checkbox" value="Table tennis">
+                                    Table tennis</label><label class="check"><input type="checkbox" value="Soccer">
+                                    Soccer</label><label class="check"><input type="checkbox"
+                                        value="Baseball &amp; softball"> Baseball &amp; softball</label></div>
+                        </details>
+                        <details>
+                            <summary>Active recreation</summary>
+                            <div><label class="check"><input type="checkbox" value="Walking"> Walking</label><label
+                                    class="check"><input type="checkbox" value="Running &amp; jogging"> Running &amp;
+                                    jogging</label><label class="check"><input type="checkbox" value="Cycling">
+                                    Cycling</label><label class="check"><input type="checkbox" value="Ice skating"> Ice
+                                    skating</label><label class="check"><input type="checkbox" value="Roller skating">
+                                    Roller skating</label><label class="check"><input type="checkbox"
+                                        value="Rock climbing"> Rock climbing</label><label class="check"><input
+                                        type="checkbox" value="Horseback riding"> Horseback riding</label></div>
+                        </details>
+                    </div>
+                    <div class="meal-preferences activity-preferences" id="creativePreferences" hidden>
+                        <p class="eyebrow">ARTS &amp; CREATIVE EXPERIENCES</p>
+                        <p class="muted">Optional · Leave unchecked for any activity. Catalog coverage varies.</p>
+                        <details>
+                            <summary>Creative activities</summary>
+                            <div><label class="check"><input type="checkbox" value="Candle making"> Candle
+                                    making</label><label class="check"><input type="checkbox" value="Pottery classes">
+                                    Pottery classes</label><label class="check"><input type="checkbox" value="Painting">
+                                    Painting</label><label class="check"><input type="checkbox" value="Art walks"> Art
+                                    walks</label><label class="check"><input type="checkbox" value="Glassblowing">
+                                    Glassblowing</label><label class="check"><input type="checkbox"
+                                        value="Jewelry making"> Jewelry making</label><label class="check"><input
+                                        type="checkbox" value="Photography"> Photography</label><label
+                                    class="check"><input type="checkbox" value="Flower arranging"> Flower
+                                    arranging</label><label class="check"><input type="checkbox"
+                                        value="Cooking classes"> Cooking classes</label><label class="check"><input
+                                        type="checkbox" value="Craft workshops"> Craft workshops</label><label
+                                    class="check"><input type="checkbox" value="Dance classes"> Dance classes</label>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="meal-preferences activity-preferences" id="coastPreferences" hidden>
+                        <p class="eyebrow">WATER &amp; COASTAL ACTIVITIES</p>
+                        <p class="muted">Optional · Leave unchecked for any activity. Catalog coverage varies.</p>
+                        <details>
+                            <summary>Water activities</summary>
+                            <div><label class="check"><input type="checkbox" value="Paddleboarding">
+                                    Paddleboarding</label><label class="check"><input type="checkbox" value="Kayaking">
+                                    Kayaking</label><label class="check"><input type="checkbox" value="Sailing">
+                                    Sailing</label><label class="check"><input type="checkbox" value="Canoeing">
+                                    Canoeing</label><label class="check"><input type="checkbox" value="Swimming">
+                                    Swimming</label><label class="check"><input type="checkbox" value="Rowing">
+                                    Rowing</label><label class="check"><input type="checkbox" value="Surfing">
+                                    Surfing</label><label class="check"><input type="checkbox" value="Boating">
+                                    Boating</label><label class="check"><input type="checkbox" value="Fishing">
+                                    Fishing</label><label class="check"><input type="checkbox" value="Crabbing">
+                                    Crabbing</label><label class="check"><input type="checkbox" value="Squidding">
+                                    Squidding</label><label class="check"><input type="checkbox" value="Clam digging">
+                                    Clam digging</label><label class="check"><input type="checkbox"
+                                        value="Oyster digging"> Oyster digging</label></div>
+                        </details>
+                    </div>
+                    <div class="meal-preferences activity-preferences" id="spectatorPreferences" hidden>
+                        <p class="eyebrow">SPORTING EVENTS</p>
+                        <p class="muted">Optional · Leave unchecked for any activity. Catalog coverage varies.</p>
+                        <details>
+                            <summary>Sports to watch</summary>
+                            <div><label class="check"><input type="checkbox" value="Baseball"> Baseball</label><label
+                                    class="check"><input type="checkbox" value="Football"> Football</label><label
+                                    class="check"><input type="checkbox" value="Basketball"> Basketball</label><label
+                                    class="check"><input type="checkbox" value="Soccer"> Soccer</label><label
+                                    class="check"><input type="checkbox" value="Hockey"> Hockey</label><label
+                                    class="check"><input type="checkbox" value="Tennis"> Tennis</label><label
+                                    class="check"><input type="checkbox" value="Golf"> Golf</label><label
+                                    class="check"><input type="checkbox" value="Other sports"> Other sports</label>
+                            </div>
+                        </details>
+                    </div>
+                    <div class="meal-preferences" id="eventPreferences" hidden>
+                        <p class="eyebrow">LOCAL EVENT PREFERENCES</p>
+                        <p class="muted">Optional: select one or more, or leave all unchecked for any event. Schedules
+                            are simulated.</p>
+                        <label class="check"><input type="checkbox" value="Music &amp; entertainment" /> Music &amp;
+                            entertainment</label>
+                        <label class="check"><input type="checkbox" value="Arts &amp; culture" /> Arts &amp;
+                            culture</label>
+                        <label class="check"><input type="checkbox" value="Markets &amp; festivals" /> Markets &amp;
+                            festivals</label>
+                        <label class="check"><input type="checkbox" value="Seasonal celebrations" /> Seasonal
+                            celebrations</label>
+                        <label class="check"><input type="checkbox" value="Family &amp; community" /> Family &amp;
+                            community</label>
+                        <label class="check"><input type="checkbox" value="Nature &amp; outdoors" /> Nature &amp;
+                            outdoors</label>
+                        <label class="check"><input type="checkbox" value="Workshops &amp; classes" /> Workshops &amp;
+                            classes</label>
+                    </div>
+                    <p class="muted">Includes places and events that fit your trip. Event schedules and ticket estimates
+                        are simulated; check official listings.</p>
+                    <div class="search-reach advanced">
+                        <h4>Travel preferences</h4>
+                        <p class="muted">Filter by estimated one-way travel time. Your total outing time and budget
+                            still apply.</p>
+                        <div aria-label="One-way travel time" class="reach-buttons" id="reachButtons"><button
+                                aria-pressed="true" data-reach="999">Any</button><button aria-pressed="false"
+                                data-reach="15">15 min</button><button aria-pressed="false" data-reach="30">30
+                                min</button><button aria-pressed="false" data-reach="60">60 min</button><button
+                                aria-pressed="false" data-reach="120">120 min</button><button aria-pressed="false"
+                                data-reach="180">3 hr</button><button aria-pressed="false" data-reach="240">4
+                                hr</button><button aria-pressed="false" data-reach="360">6 hr</button></div>
+                        <div hidden="" style="display:none"><select id="distanceLimit">
+                                <option value="999">Any distance</option>
+                                <option value="10">Within 10 miles</option>
+                                <option value="25">Within 25 miles</option>
+                                <option value="50">Within 50 miles</option>
+                            </select></div><label for="parkingLimit">Estimated parking cost</label><select
+                            id="parkingLimit">
+                            <option value="999">Any cost</option>
+                            <option value="0">Free</option>
+                            <option value="5">Up to $5</option>
+                            <option value="10">Up to $10</option>
+                        </select><label class="check"><input id="parking" type="checkbox" /> Free parking
+                            only</label>
+                    </div>
+                    <div class="advanced"><label for="setting">Experience setting</label><select id="setting">
+                            <option value="any">Any setting</option>
+                            <option value="indoor">Indoor / sheltered</option>
+                            <option value="outdoor">Outdoors</option>
+                        </select></div>
+                    <div class="advanced">
+                        <h4 class="search-filter-label">Activity preferences</h4><label for="difficulty">Activity
                             effort</label><select id="difficulty">
                             <option value="any">Any effort</option>
                             <option>Easy</option>
                             <option>Moderate</option>
                             <option>Challenging</option>
-                        </select><label for="discoverySeason">Seasonal inspiration</label><select id="discoverySeason">
-                            <option value="any">Any season</option>
-                            <option>Spring</option>
-                            <option>Summer</option>
-                            <option>Autumn</option>
-                            <option>Winter</option>
-                        </select><label for="distanceLimit">Straight-line distance</label><select id="distanceLimit">
-                            <option value="999">Any distance</option>
-                            <option value="10">Within 10 miles</option>
-                            <option value="25">Within 25 miles</option>
-                            <option value="50">Within 50 miles</option>
-                        </select><label for="parkingLimit">Sample parking cost</label><select id="parkingLimit">
-                            <option value="999">Any cost</option>
-                            <option value="0">Free</option>
-                            <option value="5">Up to $5</option>
-                            <option value="10">Up to $10</option>
                         </select>
-                    </details>
-                    <fieldset>
-                        <legend>Preferences</legend><label class="check"><input id="access" type="checkbox"> Step-free
-                            sample options</label><label class="check"><input id="parking" type="checkbox"> Free parking
-                            only</label><label class="check"><input id="savedOnly" type="checkbox"> Saved places
-                            only</label><label class="check"><input id="closed" type="checkbox" checked> Show
-                            destinations with access restrictions</label>
-                    </fieldset><button id="reset" class="secondary">Reset preferences</button>
+                        <label class="check"><input id="access" type="checkbox" /> No stairs required</label>
+                        <p class="muted">Shows destinations with a modeled step-free option. Verify actual access before
+                            visiting.</p>
+                    </div>
+                    <div aria-hidden="true" hidden="" style="display:none"><select id="eventType" tabindex="-1">
+                            <option selected="" value="any">Any event type</option>
+                        </select><input id="eventFamily" tabindex="-1" type="checkbox" /><input id="eventNoReg"
+                            tabindex="-1" type="checkbox" /></div>
+                    <div class="planner-group">
+                        <p class="eyebrow">TRAVEL PREFERENCES</p><label for="transport">Transportation
+                            scenario</label><select id="transport">
+                            <option value="drive">Driving</option>
+                            <option value="walk">Walking</option>
+                            <option value="cycle">Cycling</option>
+                            <option value="transit">Public transit</option>
+                            <option value="ferry">Ferry + ground travel</option>
+                        </select>
+                        <details class="disclosure">
+                            <summary>Travel preferences</summary><label for="pace">Pace</label><select id="pace">
+                                <option value="relaxed">Relaxed · 20 min buffer</option>
+                                <option selected="" value="balanced">Balanced · 10 min buffer</option>
+                                <option value="active">Active · 5 min buffer</option>
+                            </select><label class="check"><input id="daylightAware" type="checkbox" /> Prefer daylight
+                                visits (ranking only)</label>
+                        </details>
+                        <div hidden="" id="plannerOvernight"><label for="dailyHours">Daily exploration
+                                window</label><select id="dailyHours">
+                                <option value="6">6 hours · Slow days</option>
+                                <option value="8">8 hours · Easy days</option>
+                                <option selected="" value="10">10 hours · Balanced days</option>
+                                <option value="12">12 hours · Extended days</option>
+                            </select>
+                            <p class="muted" id="dailyWindowHint"></p><label for="stay">Overnight preference (sample
+                                per-person cost)</label><select id="stay">
+                                <option value="camp">Camping · $25/night</option>
+                                <option value="hotel">Hotel · $120/night</option>
+                                <option value="cabin">Cabin · $85/night</option>
+                            </select>
+                            <p class="muted">For longer journeys the model reserves overnight rest. Lodging and
+                                transportation are not booked or verified.</p>
+                        </div>
+                    </div>
+                    <div class="planner-group">
+                        <select hidden="" id="plannerBudget" style="display:none">
+                            <option value="0">Free only</option>
+                            <option value="25">Up to $25</option>
+                            <option selected="" value="60">Up to $60</option>
+                            <option value="150">Up to $150</option>
+                            <option value="300">Up to $300</option>
+                            <option value="750">Up to $750</option>
+                            <option value="1500">Up to $1,500</option>
+                            <option value="3000">Up to $3,000</option>
+                        </select>
+                        <input id="meal" type="checkbox" hidden aria-hidden="true" tabindex="-1" />
+
+                    </div><button class="primary discovery-search-button" id="discoverySearch" type="button">Search
+                        experiences</button><a class="secondary link-button" href="#planner">Review journey →</a><button
+                        class="secondary" id="reset" type="button">Reset preferences</button>
                 </aside>
                 <div class="explorer">
-                    <div class="categories" id="categories" aria-label="Experience categories"></div>
-                    <details class="panel event-controls">
-                        <summary>Local event preferences</summary>
-                        <p class="muted">Free admission events with fictional recurring schedules. Uses your Journey
-                            Planner departure date (today if unset), available time and budget.</p><label
-                            class="check"><input type="checkbox" id="includeEvents"> Include local events in All
-                            experiences</label><label for="eventType">Event type</label><select id="eventType">
-                            <option value="any">All event types</option>
-                            <option>Markets &amp; festivals</option>
-                            <option>Music &amp; entertainment</option>
-                            <option>Arts &amp; culture</option>
-                            <option>Nature &amp; outdoors</option>
-                            <option>Family &amp; community</option>
-                            <option>Seasonal celebrations</option>
-                        </select><label class="check"><input type="checkbox" id="eventFamily"> Family-friendly
-                            only</label><label class="check"><input type="checkbox" id="eventNoReg"> No registration
-                            required</label>
-                    </details>
-                    <div class="panel reach-panel">
-                        <p class="eyebrow">TIME-AWARE DISCOVERY</p>
-                        <h3>How far would you go?</h3>
-                        <p class="muted">Filter by estimated one-way travel time. Your total outing time and budget
-                            still apply.</p>
-                        <div id="reachButtons" class="reach-buttons" aria-label="One-way travel time"><button
-                                data-reach="999" aria-pressed="true">Any</button><button data-reach="15"
-                                aria-pressed="false">15 min</button><button data-reach="30" aria-pressed="false">30
-                                min</button><button data-reach="60" aria-pressed="false">60 min</button><button
-                                data-reach="120" aria-pressed="false">120 min</button><button data-reach="180"
-                                aria-pressed="false">3 hr</button><button data-reach="240" aria-pressed="false">4
-                                hr</button><button data-reach="360" aria-pressed="false">6 hr</button></div>
-                        <div id="reachStats" class="reach-stats" aria-live="polite"></div>
+                    <div class="panel discovery-empty" id="discoveryEmpty"><span aria-hidden="true"
+                            class="search-compass">✧</span>
+                        <p class="eyebrow">YOUR NEXT ADVENTURE</p>
+                        <h3>Where will today take you?</h3>
+                        <p id="discoveryPrompt" role="status">Choose your preferences, then select Search experiences to
+                            find places that fit your day.</p>
                     </div>
-                    <div class="panel map-panel">
-                        <div class="map-head">
-                            <div>
-                                <p class="eyebrow">REGIONAL OVERVIEW</p>
-                                <h3>Puget Sound & beyond</h3>
+                    <div hidden="" id="discoveryMatches">
+                        <div aria-live="polite" class="reach-stats" id="reachStats"></div>
+                        <div class="panel map-panel">
+                            <div class="map-head">
+                                <div>
+                                    <p class="eyebrow">REGIONAL OVERVIEW</p>
+                                    <h3>Puget Sound &amp; beyond</h3>
+                                </div>
+                                <div class="map-controls"><button aria-label="Zoom out" id="zoomOut">−</button><button
+                                        aria-label="Zoom in" id="zoomIn">+</button><button aria-label="Reset map zoom"
+                                        id="mapReset">↺</button></div>
                             </div>
-                            <div class="map-controls"><button id="zoomOut" aria-label="Zoom out">−</button><button
-                                    id="zoomIn" aria-label="Zoom in">+</button><button id="mapReset"
-                                    aria-label="Reset map zoom">↺</button></div>
+                            <div aria-label="Map layers" class="layer-controls"><label class="check"><input checked=""
+                                        id="layerRange" type="checkbox" /> Range illustration</label><label
+                                    class="check"><input checked="" id="layerRoute" type="checkbox" /> Itinerary
+                                    line</label><label class="check"><input checked="" id="layerLabels"
+                                        type="checkbox" /> Region labels</label>
+                            </div>
+                            <div aria-label="Schematic map with selectable destinations" class="map" id="map"></div>
+                            <div class="map-legend"><span>● Available in selected scenario</span><span>◇
+                                    Selected</span><span>× Simulated
+                                    closure</span><span>★ Starting point</span></div>
                         </div>
-                        <div class="layer-controls" aria-label="Map layers"><label class="check"><input type="checkbox"
-                                    id="layerRange" checked> Range illustration</label><label class="check"><input
-                                    type="checkbox" id="layerRoute" checked> Itinerary line</label><label
-                                class="check"><input type="checkbox" id="layerLabels" checked> Region labels</label>
+                        <div class="notice" id="alerts" role="status"></div>
+                        <div class="results-head">
+                            <h3 aria-live="polite" id="count"></h3><label>Sort <select id="sort">
+                                    <option value="recommended">Recommended</option>
+                                    <option value="time">Shortest outing</option>
+                                    <option value="cost">Lowest cost</option>
+                                </select></label>
                         </div>
-                        <div id="map" class="map" aria-label="Schematic map with selectable destinations"></div>
-                        <div class="map-legend"><span>● Available in selected scenario</span><span>◇
-                                Selected</span><span>× Simulated
-                                closure</span><span>★ Starting point</span></div>
+                        <div class="layer-controls"><label class="check"><input id="compact" type="checkbox" /> Compact
+                                list
+                                view</label></div>
+                        <div class="results" id="results"></div>
                     </div>
-                    <div id="alerts" class="notice" role="status"></div>
-                    <div class="results-head">
-                        <h3 id="count" aria-live="polite"></h3><label>Sort <select id="sort">
-                                <option value="recommended">Recommended</option>
-                                <option value="time">Shortest outing</option>
-                                <option value="cost">Lowest cost</option>
-                            </select></label>
+                    <div class="connected-panel" id="exploreHandoff">
+                        <div>
+                            <p class="eyebrow">YOUR JOURNEY</p>
+                            <p id="connectedExploreStatus" role="status"></p>
+                        </div><a class="secondary link-button" href="#planner">Open itinerary →</a>
                     </div>
-                    <div class="layer-controls"><label class="check"><input type="checkbox" id="compact"> Compact list
-                            view</label></div>
-                    <div id="results" class="results"></div>
                 </div>
             </div>
         </section>
         <section class="wrap" id="planner">
-            <p class="eyebrow">02 / JOURNEY PLANNER</p>
+            <p class="eyebrow">JOURNEY PLANNER</p>
             <h2>Make every moment count.</h2>
             <p>Build a round trip from your chosen starting point. Estimates include travel between stops and
                 return travel.</p>
             <div class="plan-grid">
                 <div class="panel plan-options">
-                    <p class="eyebrow">YOUR TIME, YOUR JOURNEY</p>
-                    <h3>Shape your adventure</h3>
+                    <p class="eyebrow">YOUR SELECTED EXPERIENCES</p>
+                    <h3>Organize your journey</h3>
+                    <div class="journey-box" id="simpleJourneySummary"></div><a class="secondary link-button"
+                        href="#explore">Edit preferences in Explore</a>
                     <div class="planner-group">
-                        <p class="eyebrow">01 / TIME &amp; SCHEDULE</p><label for="durationPreset">Available
-                            time</label><select id="durationPreset">
-                            <option value=".25">15 minutes</option>
-                            <option value=".5">30 minutes</option>
-                            <option value="1">1 hour</option>
-                            <option value="2">2 hours</option>
-                            <option selected="" value="4">4 hours · Half day</option>
-                            <option value="8">8 hours · Full day</option>
-                            <option value="12">12 hours · Extended day</option>
-                            <option value="24">24 hours · Overnight</option>
-                            <option value="48">2 days</option>
-                            <option value="72">3 days</option>
-                            <option value="168">7 days</option>
-                            <option value="custom">Custom · use Discovery duration</option>
-                        </select>
+                        <p class="eyebrow">TIME &amp; SCHEDULE</p>
                         <p class="muted">Whole-day trips of 2 days or more end by 11:59 PM on the final calendar day.
                             Shorter trips use elapsed hours.</p><label for="departDate">Departure date</label><input
                             id="departDate" type="date" /><label for="start">Start time</label><input id="start"
@@ -341,132 +596,54 @@
                                 selected.</p>
                         </details>
                     </div>
-                    <div class="planner-group">
-                        <p class="eyebrow">02 / TRAVEL PREFERENCES</p><label for="transport">Transportation
-                            scenario</label><select id="transport">
-                            <option value="drive">Driving</option>
-                            <option value="walk">Walking</option>
-                            <option value="cycle">Cycling</option>
-                            <option value="transit">Public transit</option>
-                            <option value="ferry">Ferry + ground travel</option>
-                        </select><label for="pace">Pace</label><select id="pace">
-                            <option value="relaxed">Relaxed · 20 min buffer</option>
-                            <option selected="" value="balanced">Balanced · 10 min buffer</option>
-                            <option value="active">Active · 5 min buffer</option>
-                        </select>
-                        <div class="daylight-panel">
-                            <p class="eyebrow">DAILY CONDITIONS</p><label class="check"><input id="daylightAware"
-                                    type="checkbox" /> Prefer daylight visits (ranking only)</label>
-                            <div id="daylightInfo"></div>
-                        </div>
-                        <div id="plannerOvernight" hidden><label for="dailyHours">Daily exploration
-                                window</label><select id="dailyHours">
-                                <option value="6">6 hours · Slow days</option>
-                                <option value="8">8 hours · Easy days</option>
-                                <option value="10" selected>10 hours · Balanced days</option>
-                                <option value="12">12 hours · Extended days</option>
-                            </select>
-                            <p id="dailyWindowHint" class="muted"></p><label for="stay">Overnight preference (sample
-                                per-person cost)</label><select id="stay">
-                                <option value="camp">Camping · $25/night</option>
-                                <option value="hotel">Hotel · $120/night</option>
-                                <option value="cabin">Cabin · $85/night</option>
-                            </select>
-                            <p class="muted">For longer journeys the model reserves overnight rest. Lodging and
-                                transportation are not booked or verified.</p>
-                        </div>
-                    </div>
-                    <div class="planner-group">
-                        <p class="eyebrow">03 / PERSONALIZE</p><label for="plannerBudget">Budget per
-                            person</label><select id="plannerBudget">
-                            <option value="0">Free only</option>
-                            <option value="25">Up to $25</option>
-                            <option value="60" selected>Up to $60</option>
-                            <option value="150">Up to $150</option>
-                            <option value="300">Up to $300</option>
-                            <option value="750">Up to $750</option>
-                            <option value="1500">Up to $1,500</option>
-                            <option value="3000">Up to $3,000</option>
-                        </select>
-                        <p class="muted">Shared with Discovery.</p><label class="check"><input id="meal"
-                                type="checkbox" /> Include meals in your journey</label>
-                        <div id="mealPreferences" hidden class="meal-preferences">
-                            <p class="eyebrow">DINING PREFERENCES</p>
-                            <div class="meal-checks"><label class="check"><input type="checkbox" id="breakfast" checked>
-                                    Breakfast</label><label class="check"><input type="checkbox" id="lunch" checked>
-                                    Lunch</label><label class="check"><input type="checkbox" id="dinner" checked>
-                                    Dinner</label></div>
-                            <label for="mealSort">Prioritize restaurants by</label><select id="mealSort">
-                                <option value="rated">Highest rated</option>
-                                <option value="popular">Most popular</option>
-                                <option value="budget">Budget-friendly</option>
-                                <option value="near">Closest to my journey</option>
-                                <option value="local">Local favorites &amp; hidden gems</option>
-                                <option value="scenic">Scenic dining</option>
-                            </select>
-                            <label for="mealBudget">Budget per person, per meal</label><select id="mealBudget">
-                                <option value="15">Up to $15</option>
-                                <option value="25" selected>Up to $25</option>
-                                <option value="50">Up to $50</option>
-                                <option value="999">Flexible</option>
-                            </select>
-                            <label for="mealCuisine">Cuisine preference</label><select id="mealCuisine">
-                                <option value="any">Any cuisine</option>
-                                <option value="Cafe">Cafés &amp; bakeries</option>
-                                <option value="American">American</option>
-                                <option value="Korean">Korean</option>
-                                <option value="Japanese">Japanese</option>
-                                <option value="Thai">Thai</option>
-                                <option value="Mexican">Mexican</option>
-                                <option value="Seafood">Seafood</option>
-                                <option value="Italian">Italian</option>
-                            </select>
-                            <p class="muted">Fictional restaurant names, ratings and hours for prototype exploration.
-                                Meal stops are scheduled when they fit your selected hours, route and budget. Generate
-                                again after changing preferences.</p>
-                        </div>
-                    </div><button id="generate" class="primary">Generate itinerary ✧</button><button id="optimize"
-                        class="secondary">Optimize stop order</button><button id="savePlan" class="secondary">Save
-                        current itinerary</button><button id="clearPlan" class="secondary">Clear
-                        itinerary</button>
+
+                    <div class="muted" id="journeyModeHelp">Generate a route from your selected places, or ask Polaris
+                        to recommend a journey using your Explore preferences.</div><button class="primary"
+                        id="generate">Generate itinerary</button><button class="secondary" id="recommendJourney"
+                        type="button">Recommend a journey</button>
+                    <details class="disclosure">
+                        <summary>More itinerary actions</summary><button class="secondary" id="optimize">Reduce
+                            unnecessary travel</button><button class="secondary" id="clearPlan">Clear
+                            itinerary</button>
+                    </details><button class="secondary" id="savePlan">Add to comparison</button>
                     <p class="muted">Or add individual places from the explorer. Plans update when preferences change.
                     </p>
                 </div>
                 <div class="panel itinerary">
                     <div class="section-head">
-                        <h3>Suggested itinerary</h3><button id="export" class="secondary" disabled>Download plan
+                        <h3>Suggested itinerary</h3><button class="secondary" disabled="" id="export">Download plan
                             ↓</button>
                     </div>
-                    <div id="summary" class="stats"></div>
+                    <div class="stats" id="summary"></div>
                     <div id="journeyBreakdown"></div>
-                    <section class="journey-map-panel" aria-labelledby="journeyMapTitle">
+                    <section aria-labelledby="journeyMapTitle" class="journey-map-panel">
                         <p class="eyebrow">YOUR JOURNEY / GEOGRAPHIC OVERVIEW</p>
                         <h3 id="journeyMapTitle">See where the day takes you.</h3>
                         <p class="muted">Explore the sequence of your planned stops, meals and events.</p>
-                        <p id="journeyMapEmpty" class="muted">Generate an itinerary or add a destination to see your
+                        <p class="muted" id="journeyMapEmpty">Generate an itinerary or add a destination to see your
                             journey here.</p>
-                        <div id="journeyMapContent" hidden>
+                        <div hidden="" id="journeyMapContent">
                             <div class="journey-map-controls"><label for="journeyMapDay">Show travel day</label><select
                                     id="journeyMapDay">
                                     <option value="all">All days</option>
-                                </select><button type="button" id="journeyMapFit">Fit journey</button><button
-                                    type="button" id="journeyMapRetry" hidden>Retry map</button></div>
-                            <div id="journeyMapLegend" class="journey-map-legend"></div>
-                            <div id="journeyMapCanvas" aria-label="Interactive geographic itinerary map"></div>
-                            <p id="journeyMapStatus" class="muted" role="status"></p>
+                                </select><button id="journeyMapFit" type="button">Fit journey</button><button hidden=""
+                                    id="journeyMapRetry" type="button">Retry map</button></div>
+                            <div class="journey-map-legend" id="journeyMapLegend"></div>
+                            <div aria-label="Interactive geographic itinerary map" id="journeyMapCanvas"></div>
+                            <p class="muted" id="journeyMapStatus" role="status"></p>
                             <p class="muted">Lines show approximate straight-line stop order, not road routes or
                                 navigation. Overnight locations are conceptual. Conditions and ratings are prototype
                                 estimates.</p>
-                            <div id="journeyMapStops" class="journey-map-stops" aria-label="Journey stop list"></div>
+                            <div aria-label="Journey stop list" class="journey-map-stops" id="journeyMapStops"></div>
                         </div>
                     </section>
-                    <div id="plannerFeedback" class="journey-box" role="status" hidden></div>
-                    <div id="plannerView" class="planner-view" hidden><label for="plannerDensity">Itinerary
+                    <div class="journey-box" hidden="" id="plannerFeedback" role="status"></div>
+                    <div class="planner-view" hidden="" id="plannerView"><label for="plannerDensity">Itinerary
                             view</label><select id="plannerDensity">
                             <option value="detailed">Detailed</option>
                             <option value="compact">Compact</option>
                         </select></div>
-                    <div id="timeline" aria-live="polite"></div>
+                    <div aria-live="polite" id="timeline"></div>
                     <div id="journeyAlternative"></div>
                     <p class="muted">Travel estimates use straight-line distance and illustrative mode speeds, not
                         actual roads, transit or ferry schedules. Overnight stops are conceptual, not verified
@@ -474,449 +651,760 @@
                 </div>
             </div>
         </section>
-        <section class="wrap" id="conditions">
-            <p class="eyebrow">03 / ENVIRONMENTAL INTELLIGENCE</p>
-            <h2>Let the day guide you.</h2>
-            <p>Experiment with changing conditions and see how the discovery engine responds. All scenarios are
-                fictional, not forecasts or safety advice.</p>
-            <div class="scenario-grid" id="scenarios"><button data-weather="clear"><strong>Clear
-                        skies</strong><small>Normal outdoor exposure; verify local conditions.</small></button><button
-                    data-weather="rain"><strong>Light rain</strong><small>Wet surfaces and slippery paths are
-                        possible.</small></button><button data-weather="heavyRain"><strong>Heavy
-                        rain</strong><small>Flooding, muddy trails and reduced visibility are
-                        possible.</small></button><button data-weather="snow"><strong>Snow & ice</strong><small>Icy
-                        roads and trails; check traction requirements.</small></button><button
-                    data-weather="wind"><strong>Strong winds</strong><small>Exposed terrain, falling branches and rough
-                        water are possible.</small></button><button
-                    data-weather="fog"><strong>Fog</strong><small>Reduced visibility on roads and
-                        trails.</small></button><button data-weather="heat"><strong>Extreme heat</strong><small>Heat
-                        exposure and dehydration are possible.</small></button><button
-                    data-weather="smoke"><strong>Wildfire & smoke</strong><small>Check air quality and official fire
-                        alerts.</small></button><button
-                    data-weather="storm"><strong>Thunderstorms</strong><small>Lightning and exposed terrain hazards are
-                        possible.</small></button></div>
-            <article class="panel comfort-panel">
-                <div class="section-head">
-                    <div>
-                        <p class="eyebrow">WEATHER &amp; COMFORT</p>
-                        <h3>Dress for the day.</h3>
-                        <p>Illustrative temperature outlook for your selected date and weather scenario.</p>
-                    </div>
-                    <div><label for="comfortUnit">Temperature unit</label><select id="comfortUnit">
-                            <option value="F">°F Fahrenheit</option>
-                            <option value="C">°C Celsius</option>
-                        </select></div>
-                </div>
-                <div id="comfortOutlook"></div>
-            </article>
-            <div class="studio-grid">
-                <article class="panel">
-                    <p class="eyebrow">CONTEXT SNAPSHOT</p>
-                    <h3 id="conditionTitle"></h3>
-                    <div id="conditionStats" class="stats"></div>
-                    <p id="conditionText" class="muted"></p><a class="secondary link-button" href="#explore">Review
-                        updated explorer ↗</a>
-                </article>
-                <article class="panel">
-                    <p class="eyebrow">ALTERNATIVE EXPERIENCES</p>
-                    <h3>Change plans, not possibilities.</h3>
-                    <div id="alternatives"></div>
-                </article>
+        <section class="wrap" id="conditions" hidden style="display:none">
+            <p class="eyebrow">ENVIRONMENTAL INTELLIGENCE</p>
+            <h2>Conditions for your journey.</h2>
+            <p>Review simulated weather and access conditions for your selected date. Individual stop estimates appear
+                in your itinerary.</p>
+            <div class="panel journey-conditions-summary" id="journeyConditionsSummary">
+                <p class="eyebrow">SELECTED SCENARIO · NOT LIVE</p>
+                <div aria-live="polite" class="condition-brief" id="journeyConditionsBrief"></div>
+                <div id="contextualJourneyDays"></div>
+                <p class="muted">Check official conditions before departure. Stop-specific advisories remain visible in
+                    your itinerary.</p>
             </div>
-            <div class="env-dashboard panel">
-                <div class="section-head">
-                    <div>
-                        <p class="eyebrow">ENVIRONMENTAL OBSERVATORY</p>
-                        <h3>See the bigger picture.</h3>
-                        <p>Compare fictional conditions before changing your active journey.</p>
-                    </div><span class="tag">SCENARIO LAB · NOT LIVE</span>
-                </div>
-                <div id="envMetrics" class="env-metrics"></div>
-                <div class="env-split">
-                    <div>
-                        <h3>Compare conditions</h3>
-                        <p class="muted">Eligible catalog entries use your time, budget, travel range and access
-                            preferences; category and search filters are not included.</p>
-                        <div id="envCompare"></div>
-                    </div>
-                    <div>
-                        <h3>Preview a change</h3><label for="envPreview">Test a different scenario</label><select
-                            id="envPreview">
+            <details class="disclosure conditions-disclosure" id="journeyConditionsDetails">
+                <summary>View detailed conditions</summary>
+                <div id="daylightInfo"></div>
+                <details class="disclosure">
+                    <summary>Prototype testing — simulated weather &amp; access</summary>
+                    <p class="muted">Optional demonstration controls only. Polaris uses sample conditions, not live
+                        forecasts or verified closures. These are not required to search.</p>
+                    <div class="scenario-grid" id="scenarios"><button data-weather="clear"><strong>Clear
+                                skies</strong><small>Normal outdoor exposure; verify local
+                                conditions.</small></button><button data-weather="rain"><strong>Light
+                                rain</strong><small>Wet surfaces and slippery paths are
+                                possible.</small></button><button data-weather="heavyRain"><strong>Heavy
+                                rain</strong><small>Flooding, muddy trails and reduced visibility are
+                                possible.</small></button><button data-weather="snow"><strong>Snow &amp;
+                                ice</strong><small>Icy roads and trails; check traction
+                                requirements.</small></button><button data-weather="wind"><strong>Strong
+                                winds</strong><small>Exposed terrain, falling branches and rough water are
+                                possible.</small></button><button data-weather="fog"><strong>Fog</strong><small>Reduced
+                                visibility on roads and trails.</small></button><button
+                            data-weather="heat"><strong>Extreme heat</strong><small>Heat exposure and dehydration are
+                                possible.</small></button><button data-weather="smoke"><strong>Wildfire &amp;
+                                smoke</strong><small>Check air quality and official fire alerts.</small></button><button
+                            data-weather="storm"><strong>Thunderstorms</strong><small>Lightning and exposed terrain
+                                hazards are possible.</small></button></div><label for="accessScenario">Access scenario
+                        (independent of weather)</label><select id="accessScenario">
+                        <option value="none">No reported restrictions in scenario</option>
+                        <option value="road">Access road closed</option>
+                        <option value="trail">Partial trail closure</option>
+                        <option value="park">Park closed</option>
+                        <option value="parking">Parking lot closed</option>
+                    </select>
+                    <div aria-hidden="true" hidden=""><select id="weather">
                             <option value="clear">Clear skies</option>
                             <option value="rain">Light rain</option>
                             <option value="heavyRain">Heavy rain</option>
-                            <option value="snow">Snow & ice</option>
+                            <option value="snow">Snow &amp; ice</option>
                             <option value="wind">Strong winds</option>
                             <option value="fog">Fog</option>
                             <option value="heat">Extreme heat</option>
-                            <option value="smoke">Wildfire & smoke</option>
+                            <option value="smoke">Wildfire &amp; smoke</option>
                             <option value="storm">Thunderstorms</option>
-                        </select>
-                        <div id="envImpact" aria-live="polite"></div><button class="primary" id="envApply">Apply
-                            scenario</button>
-                        <p class="muted">Weather changes provide advisories without removing stops. Access restrictions
-                            are selected separately in Discovery.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="studio-grid env-detail">
-                <article class="panel">
-                    <p class="eyebrow">CONDITION MONITOR</p>
-                    <h3>Destination & access alerts</h3><label for="envScope">Show</label><select id="envScope">
-                        <option value="restricted">Destinations with alerts</option>
-                        <option value="all">All catalog destinations</option>
-                    </select>
-                    <div id="envRestrictions" class="env-list"></div>
-                </article>
-                <article class="panel">
-                    <p class="eyebrow">ADAPT YOUR JOURNEY</p>
-                    <h3>Explore alternatives</h3>
-                    <p class="muted">Individual round-trip options under the preview scenario, not a replacement
-                        itinerary.</p>
-                    <div id="envAlternatives"></div>
-                </article>
-            </div>
-            <article class="panel env-resources">
-                <p class="eyebrow">VERIFY BEFORE YOU GO</p>
-                <h3>Connect to official information.</h3>
-                <p>Polaris does not retrieve live forecasts, road conditions, fire activity or park alerts. Check these
-                    external resources independently.</p>
-                <div class="env-resource-grid"><a href="https://www.weather.gov/" target="_blank"
-                        rel="noopener">National Weather Service ↗<small>Forecasts and warnings</small></a><a
-                        href="https://www.airnow.gov/" target="_blank" rel="noopener">AirNow ↗<small>Air quality
-                            information</small></a><a href="https://wsdot.wa.gov/" target="_blank" rel="noopener">WSDOT
-                        ↗<small>Road and ferry conditions</small></a><a href="https://parks.wa.gov/" target="_blank"
-                        rel="noopener">Washington State Parks ↗<small>Park alerts and access</small></a><a
-                        href="https://www.nps.gov/" target="_blank" rel="noopener">National Park Service
-                        ↗<small>Park-specific alerts</small></a><a href="https://www.dnr.wa.gov/" target="_blank"
-                        rel="noopener">Washington DNR ↗<small>Wildfire and recreation information</small></a></div>
-            </article>
-            <article class="panel season-panel">
-                <div class="section-head">
-                    <div>
-                        <p class="eyebrow">SEASONAL DISCOVERY</p>
-                        <h3>Explore through the seasons</h3>
-                    </div><label>Season <select id="season">
+                        </select><select id="discoverySeason">
+                            <option value="any">Any season</option>
                             <option>Spring</option>
                             <option>Summer</option>
                             <option>Autumn</option>
                             <option>Winter</option>
-                        </select></label>
-                </div>
-                <div id="seasonCards" class="season-cards"></div>
-                <p class="muted">Seasonal ideas are inspiration only, not confirmation of opening dates, harvest seasons
-                    or wildlife sightings.</p>
-            </article>
-        </section>
-        <section class="wrap" id="readiness">
-            <p class="eyebrow">04 / ADVENTURE READINESS</p>
-            <h2>Go with confidence.</h2>
-            <p>Prepare for the details that are easy to overlook. This is a planning checklist, not a safety
-                certification.</p>
-            <div class="studio-grid">
-                <article class="panel"><label for="prepPlace">Choose a destination</label><select
-                        id="prepPlace"></select>
-                    <div id="prepDetails"></div>
-                    <h3>My preparation checklist</h3>
-                    <div id="prepProgress" role="status"></div>
-                    <div id="prepChecks"></div>
-                </article>
-                <article class="panel">
-                    <p class="eyebrow">CAMPING & COASTAL PLANNING</p>
-                    <h3>Know before you book or harvest.</h3><label for="prepType">Activity</label><select
-                        id="prepType">
-                        <option value="camp">Camping</option>
-                        <option value="fish">Fishing</option>
-                        <option value="crab">Crabbing</option>
-                        <option value="squid">Squidding</option>
-                        <option value="shell">Clams & oysters</option>
-                        <option value="wildlife">Wildlife viewing</option>
-                    </select>
-                    <div id="prepGuide"></div>
-                    <p class="muted">Official resources are external; no reservation or license status is fetched.</p>
-                </article>
-            </div>
-        </section>
-        <section class="wrap ready-studio" id="readinessAdvanced">
-            <p class="eyebrow">PREPARATION WORKSPACE</p>
-            <h2>Make every detail count.</h2>
-            <p>Build a personal preparation plan. Mark tasks you have reviewed; completion does not establish safety,
-                legal access or availability.</p>
-            <div class="ready-banner">
-                <div>
-                    <p class="eyebrow">YOUR FIELD GUIDE</p>
-                    <h3>From inspiration to preparation.</h3>
-                    <p>Choose an activity, destination and travel needs to personalize your checklist.</p>
-                </div><span aria-hidden="true">✧</span>
-            </div>
-            <div class="studio-grid">
-                <article class="panel">
-                    <h3>Customize your adventure</h3><label for="readyActivity">Activity</label><select
-                        id="readyActivity">
-                        <option value="hike">Hiking & trails</option>
-                        <option value="camp">Camping</option>
-                        <option value="fish">Fishing</option>
-                        <option value="crab">Crabbing</option>
-                        <option value="squid">Squidding</option>
-                        <option value="shell">Clams & oysters</option>
-                        <option value="wildlife">Wildlife viewing</option>
-                        <option value="city">City exploration</option>
-                        <option value="scenic">Scenic road trip</option>
-                    </select><label for="readyDestination">Destination</label><select
-                        id="readyDestination"></select><button id="readyImport">Use active itinerary</button>
-                    <p id="readyTrip" class="muted" role="status"></p>
-                    <h3>Personalize your needs</h3><label class="check"><input type="checkbox" id="readyAccess">
-                        Mobility and step-free access</label><label class="check"><input type="checkbox" id="readyKids">
-                        Traveling with children</label><label class="check"><input type="checkbox" id="readyOvernight">
-                        Overnight stay</label><label class="check"><input type="checkbox" id="readyOffline"> Limited
-                        connectivity</label><label for="readyNotes">Personal notes</label><textarea id="readyNotes"
-                        rows="4"
-                        placeholder="Reservation references, questions to verify, packing reminders…"></textarea>
-                </article>
-                <article class="panel">
-                    <p class="eyebrow">PREPARATION OVERVIEW</p>
-                    <h3 id="readyTitle"></h3>
-                    <div id="readySummary"></div>
-                    <div id="readyProgress" role="status"></div>
-                    <div class="prep-meter"><span id="readyMeter"></span></div>
-                    <div id="readyResources"></div>
-                    <p class="notice">No live permits, tides, reservations, health closures or safety conditions are
-                        checked by Polaris. Confirm with official sources before departure.</p>
-                </article>
-            </div>
-            <article class="panel season-panel">
-                <div class="ready-head">
-                    <div>
-                        <p class="eyebrow">PERSONAL FIELD CHECKLIST</p>
-                        <h3>Review before departure</h3>
+                        </select><input id="shelterPreference" type="checkbox" /><input checked="" id="closed"
+                            type="checkbox" /></div>
+                </details>
+                <article class="panel comfort-panel">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">WEATHER &amp; COMFORT</p>
+                            <h3>Dress for the day.</h3>
+                            <p>Illustrative temperature outlook for your selected date and weather scenario.</p>
+                        </div>
+                        <div><label for="comfortUnit">Temperature unit</label><select id="comfortUnit">
+                                <option value="F">°F Fahrenheit</option>
+                                <option value="C">°C Celsius</option>
+                            </select></div>
                     </div>
-                    <div><button id="readyReset">Reset checklist</button> <button id="readyExport">Download
-                            plan</button></div>
+                    <div id="comfortOutlook"></div>
+                </article>
+                <div class="studio-grid">
+                    <article class="panel">
+                        <p class="eyebrow">CONTEXT SNAPSHOT</p>
+                        <h3 id="conditionTitle"></h3>
+                        <div class="stats" id="conditionStats"></div>
+                        <p class="muted" id="conditionText"></p><a class="secondary link-button" href="#explore">Review
+                            updated explorer ↗</a>
+                    </article>
+                    <article class="panel">
+                        <p class="eyebrow">ALTERNATIVE EXPERIENCES</p>
+                        <h3>Change plans, not possibilities.</h3>
+                        <div id="alternatives"></div>
+                    </article>
                 </div>
-                <div id="readyTasks" class="ready-task-grid"></div>
-                <p class="muted">Your selections, notes and checkmarks are stored locally on this browser when storage
-                    is available.</p>
-            </article>
+                <details class="disclosure">
+                    <summary>Compare scenarios and alternatives</summary>
+                    <div class="env-dashboard panel">
+                        <div class="section-head">
+                            <div>
+                                <p class="eyebrow">ENVIRONMENTAL OBSERVATORY</p>
+                                <h3>See the bigger picture.</h3>
+                                <p>Compare fictional conditions before changing your active journey.</p>
+                            </div><span class="tag">SCENARIO LAB · NOT LIVE</span>
+                        </div>
+                        <div class="env-metrics" id="envMetrics"></div>
+                        <div class="env-split">
+                            <div>
+                                <h3>Compare conditions</h3>
+                                <p class="muted">Eligible catalog entries use your time, budget, travel range and access
+                                    preferences; category and search filters are not included.</p>
+                                <div id="envCompare"></div>
+                            </div>
+                            <div>
+                                <h3>Preview a change</h3><label for="envPreview">Test a different
+                                    scenario</label><select id="envPreview">
+                                    <option value="clear">Clear skies</option>
+                                    <option value="rain">Light rain</option>
+                                    <option value="heavyRain">Heavy rain</option>
+                                    <option value="snow">Snow &amp; ice</option>
+                                    <option value="wind">Strong winds</option>
+                                    <option value="fog">Fog</option>
+                                    <option value="heat">Extreme heat</option>
+                                    <option value="smoke">Wildfire &amp; smoke</option>
+                                    <option value="storm">Thunderstorms</option>
+                                </select>
+                                <div aria-live="polite" id="envImpact"></div><button class="primary" id="envApply">Apply
+                                    scenario</button>
+                                <p class="muted">Weather changes provide advisories without removing stops. Access
+                                    restrictions are selected separately in Discovery.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="studio-grid env-detail">
+                        <article class="panel">
+                            <p class="eyebrow">CONDITION MONITOR</p>
+                            <h3>Destination &amp; access alerts</h3><label for="envScope">Show</label><select
+                                id="envScope">
+                                <option value="restricted">Destinations with alerts</option>
+                                <option value="all">All catalog destinations</option>
+                            </select>
+                            <div class="env-list" id="envRestrictions"></div>
+                        </article>
+                        <article class="panel">
+                            <p class="eyebrow">ADAPT YOUR JOURNEY</p>
+                            <h3>Explore alternatives</h3>
+                            <p class="muted">Individual round-trip options under the preview scenario, not a replacement
+                                itinerary.</p>
+                            <div id="envAlternatives"></div>
+                        </article>
+                    </div>
+                </details>
+                <article class="panel env-resources">
+                    <p class="eyebrow">VERIFY BEFORE YOU GO</p>
+                    <h3>Connect to official information.</h3>
+                    <p>Polaris does not retrieve live forecasts, road conditions, fire activity or park alerts. Check
+                        these
+                        external resources independently.</p>
+                    <div class="env-resource-grid"><a href="https://www.weather.gov/" rel="noopener"
+                            target="_blank">National Weather Service ↗<small>Forecasts and warnings</small></a><a
+                            href="https://www.airnow.gov/" rel="noopener" target="_blank">AirNow ↗<small>Air quality
+                                information</small></a><a href="https://wsdot.wa.gov/" rel="noopener"
+                            target="_blank">WSDOT
+                            ↗<small>Road and ferry conditions</small></a><a href="https://parks.wa.gov/" rel="noopener"
+                            target="_blank">Washington State Parks ↗<small>Park alerts and access</small></a><a
+                            href="https://www.nps.gov/" rel="noopener" target="_blank">National Park Service
+                            ↗<small>Park-specific alerts</small></a><a href="https://www.dnr.wa.gov/" rel="noopener"
+                            target="_blank">Washington DNR ↗<small>Wildfire and recreation information</small></a></div>
+                </article>
+                <article class="panel season-panel">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">SEASONAL DISCOVERY</p>
+                            <h3>Explore through the seasons</h3>
+                        </div><label>Season <select id="season">
+                                <option>Spring</option>
+                                <option>Summer</option>
+                                <option>Autumn</option>
+                                <option>Winter</option>
+                            </select></label>
+                    </div>
+                    <div class="season-cards" id="seasonCards"></div>
+                    <p class="muted">Seasonal ideas are inspiration only, not confirmation of opening dates, harvest
+                        seasons
+                        or wildlife sightings.</p>
+                </article>
+            </details>
         </section>
         <section class="wrap" id="collection">
-            <p class="eyebrow">05 / PERSONAL EXPLORER</p>
-            <h2>Keep possibilities close.</h2>
-            <p>Build your own collection of places, compare sample trip requirements and revisit saved itineraries on
-                this browser.</p>
-            <div class="studio-grid">
-                <article class="panel">
-                    <h3>Saved destinations <span id="savedCount"></span></h3>
-                    <div id="savedList"></div>
-                </article>
-                <article class="panel">
-                    <h3>Saved itineraries</h3>
-                    <div id="savedPlans"></div>
-                </article>
-            </div>
-            <article class="panel season-panel">
+            <p class="eyebrow">POSSIBILITIES</p>
+            <h2>Find the day that feels right.</h2>
+            <p>Discover what makes each journey distinctive and decide which experience is worth your time.</p>
+            <article class="panel">
+                <h3>Compare your possibilities</h3>
+                <p>Generate a journey, select Add to comparison, then try different preferences. Compare up to three
+                    temporary options. They disappear when you reload this page.</p>
+                <div aria-live="polite" id="possibilityStatus" role="status"></div>
+                <div class="personal-actions"><a class="secondary link-button" href="#planner">Create another journey
+                        →</a><button id="clearPossibilities" type="button">Clear comparisons</button></div>
+                <div id="savedPlans" class="possibility-grid"></div>
+                <p class="muted">Sample travel, costs and conditions, not live information. Daily schedules are
+                    available
+                    within each option; choosing an option replaces the whole active journey.</p>
+            </article>
+
+            <article class="panel season-panel" hidden style="display:none">
                 <h3>Compare experiences</h3>
                 <div class="studio-grid"><label>Destination A<select id="compareA"></select></label><label>Destination
                         B<select id="compareB"></select></label></div>
-                <div id="comparison" class="compare-wrap"></div>
-            </article>
-            <article class="panel season-panel personal-workspace" id="personalWorkspace">
-                <div class="personal-banner">
-                    <div>
-                        <p class="eyebrow">YOUR EXPLORATION LIBRARY</p>
-                        <h3>Collect moments yet to come.</h3>
-                        <p>Curate places for the days, seasons and adventures that matter to you.</p>
-                    </div><span aria-hidden="true">✧</span>
-                </div>
-                <div id="personalStats" class="stats"></div>
-                <div class="personal-grid">
-                    <div>
-                        <h3>Your collections</h3>
-                        <form id="personalCreate"><label for="personalName">New collection name</label><input
-                                id="personalName" maxlength="60" required placeholder="e.g. Rainy day escapes"><button
-                                class="primary" type="submit">Create collection</button></form>
-                        <div id="personalCollections"></div>
-                    </div>
-                    <div>
-                        <h3 id="personalTitle">All destinations</h3>
-                        <div class="personal-filters"><label>Search library<input id="personalSearch" type="search"
-                                    placeholder="Find a place…"></label><label>Visit status<select id="personalStatus">
-                                    <option value="all">Any status</option>
-                                    <option value="wish">Want to visit</option>
-                                    <option value="visited">Visited</option>
-                                    <option value="none">Not marked</option>
-                                </select></label><label>Category<select id="personalCategory"></select></label></div>
-                        <div id="personalItems" class="personal-items"></div>
-                        <div class="personal-actions"><button id="personalExport">Download library
-                                (JSON)</button><button id="personalPlan">Add collection to journey</button></div>
-                        <p class="muted">Collections and notes are stored on this browser, not synced to an account.
-                            Adding a collection respects the current journey constraints.</p>
-                    </div>
-                </div>
-            </article>
-            <article class="panel season-panel">
-                <p class="eyebrow">DECISION WORKSPACE</p>
-                <h3>Find the right fit.</h3>
-                <p>Compare up to three destinations against your current travel preferences. Estimates are illustrative.
-                </p>
-                <div class="personal-compare-select"><label>First destination<select
-                            id="personalA"></select></label><label>Second destination<select
-                            id="personalB"></select></label><label>Third destination (optional)<select
-                            id="personalC"></select></label></div>
-                <div id="personalCompare" class="compare-wrap"></div>
+                <div class="compare-wrap" id="comparison"></div>
             </article>
         </section>
         <section class="wrap" id="developer">
-            <p class="eyebrow">06 / GEOSPATIAL DEVELOPER LAB</p>
-            <h2>Build with location.</h2>
-            <p>Explore the relationship between geographic data, map configuration and the experiences people discover.
-            </p>
-            <div class="panel dev-workspace">
-                <div class="dev-banner">
-                    <p class="eyebrow">POLARIS / DEVELOPER WORKBENCH</p>
-                    <h3>From coordinates to experiences.</h3>
-                    <p>Configure, inspect and export the sample destination dataset. Geographic points are approximate;
-                        connecting lines are not navigable routes.</p>
-                </div>
-                <div class="dev-metrics" id="devMetrics" aria-live="polite"></div>
-                <div class="dev-grid">
-                    <aside class="dev-controls">
-                        <h3>Map configuration</h3><label for="devCategory">Feature category</label><select
-                            id="devCategory"></select><label for="devQuery">Search features</label><input id="devQuery"
-                            type="search" placeholder="Search by name"><label for="devStyle">Map
-                            appearance</label><select id="devStyle">
-                            <option value="atlas">Atlas · light</option>
-                            <option value="night">Night · dark</option>
-                            <option value="terrain">Terrain · muted</option>
-                        </select><label for="devSize">Marker size <output id="devSizeValue">7</output></label><input
-                            id="devSize" type="range" min="4" max="12" value="7">
-                        <fieldset>
-                            <legend>Map layers</legend><label class="check"><input id="devGrid" type="checkbox" checked>
-                                Coordinate grid</label><label class="check"><input id="devLabels" type="checkbox">
-                                Feature labels</label><label class="check"><input id="devOrigin" type="checkbox"
-                                    checked> Selected origin</label><label class="check"><input id="devRoute"
-                                    type="checkbox" checked> Itinerary connections</label><label class="check"><input
-                                    id="devAccess" type="checkbox"> Sample step-free features only</label>
-                        </fieldset><button id="devReset" type="button">Reset configuration</button>
-                    </aside>
-                    <div class="dev-map-col">
-                        <div class="dev-toolbar">
-                            <div><strong>Puget Sound region</strong><small>Coordinate plot · no basemap</small></div>
-                            <div><button id="devZoomOut" aria-label="Zoom out" type="button">−</button> <button
-                                    id="devZoomIn" aria-label="Zoom in" type="button">+</button> <button id="devFit"
-                                    type="button">Fit</button></div>
-                        </div><svg id="devMap" viewBox="0 0 680 470" role="group"
-                            aria-label="Interactive geographic feature plot"></svg>
-                        <div id="devLegend" class="dev-legend"></div>
-                        <p class="muted">Select a marker or feature in the table to inspect its data. Coordinates use
-                            WGS 84; the plot uses a simple local projection.</p>
+            <details class="disclosure portfolio-disclosure" id="developerDisclosure">
+                <summary>Explore the Developer Lab</summary>
+                <p class="eyebrow">GEOSPATIAL DEVELOPER LAB</p>
+                <h2>Build with location.</h2>
+                <p>Explore the relationship between geographic data, map configuration and the experiences people
+                    discover.
+                </p>
+                <div class="panel dev-workspace">
+                    <div class="dev-banner">
+                        <p class="eyebrow">POLARIS / DEVELOPER WORKBENCH</p>
+                        <h3>From coordinates to experiences.</h3>
+                        <p>Configure, inspect and export the sample destination dataset. Geographic points are
+                            approximate;
+                            connecting lines are not navigable routes.</p>
                     </div>
-                </div>
-                <div class="dev-grid dev-bottom">
-                    <div>
-                        <h3>Feature explorer</h3>
-                        <div class="dev-table">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>Feature</th>
-                                        <th>Category</th>
-                                        <th>Latitude</th>
-                                        <th>Longitude</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="devRows"></tbody>
-                            </table>
+                    <div aria-live="polite" class="dev-metrics" id="devMetrics"></div>
+                    <div class="dev-grid">
+                        <aside class="dev-controls">
+                            <h3>Map configuration</h3><label for="devCategory">Feature category</label><select
+                                id="devCategory"></select><label for="devQuery">Search features</label><input
+                                id="devQuery" placeholder="Search by name" type="search" /><label for="devStyle">Map
+                                appearance</label><select id="devStyle">
+                                <option value="atlas">Atlas · light</option>
+                                <option value="night">Night · dark</option>
+                                <option value="terrain">Terrain · muted</option>
+                            </select><label for="devSize">Marker size <output id="devSizeValue">7</output></label><input
+                                id="devSize" max="12" min="4" type="range" value="7" />
+                            <fieldset>
+                                <legend>Map layers</legend><label class="check"><input checked="" id="devGrid"
+                                        type="checkbox" />
+                                    Coordinate grid</label><label class="check"><input id="devLabels" type="checkbox" />
+                                    Feature labels</label><label class="check"><input checked="" id="devOrigin"
+                                        type="checkbox" /> Selected origin</label><label class="check"><input checked=""
+                                        id="devRoute" type="checkbox" /> Itinerary connections</label><label
+                                    class="check"><input id="devAccess" type="checkbox" /> Sample step-free features
+                                    only</label>
+                            </fieldset><button id="devReset" type="button">Reset configuration</button>
+                        </aside>
+                        <div class="dev-map-col">
+                            <div class="dev-toolbar">
+                                <div><strong>Puget Sound region</strong><small>Coordinate plot · no basemap</small>
+                                </div>
+                                <div><button aria-label="Zoom out" id="devZoomOut" type="button">−</button> <button
+                                        aria-label="Zoom in" id="devZoomIn" type="button">+</button> <button id="devFit"
+                                        type="button">Fit</button></div>
+                            </div><svg aria-label="Interactive geographic feature plot" id="devMap" role="group"
+                                viewbox="0 0 680 470"></svg>
+                            <div class="dev-legend" id="devLegend"></div>
+                            <p class="muted">Select a marker or feature in the table to inspect its data. Coordinates
+                                use
+                                WGS 84; the plot uses a simple local projection.</p>
                         </div>
                     </div>
-                    <div>
-                        <h3>Feature inspector</h3>
-                        <div id="devInspector" aria-live="polite"></div>
-                        <h3>Export workspace</h3>
-                        <p class="muted">GeoJSON exports the currently filtered point features. Configuration JSON
-                            stores layer and style settings.</p>
-                        <div class="personal-actions"><button id="devGeo" type="button">Download GeoJSON</button><button
-                                id="devConfig" type="button">Download config</button><button id="devCopy"
-                                type="button">Copy GeoJSON</button></div><label for="devCode">GeoJSON
-                            preview</label><textarea id="devCode" rows="10" readonly spellcheck="false"></textarea>
-                        <p id="devMessage" role="status" class="muted"></p>
+                    <div class="dev-grid dev-bottom">
+                        <div>
+                            <h3>Feature explorer</h3>
+                            <div class="dev-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Feature</th>
+                                            <th>Category</th>
+                                            <th>Latitude</th>
+                                            <th>Longitude</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="devRows"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div>
+                            <h3>Feature inspector</h3>
+                            <div aria-live="polite" id="devInspector"></div>
+                            <h3>Export workspace</h3>
+                            <p class="muted">GeoJSON exports the currently filtered point features. Configuration JSON
+                                stores layer and style settings.</p>
+                            <div class="personal-actions"><button id="devGeo" type="button">Download
+                                    GeoJSON</button><button id="devConfig" type="button">Download config</button><button
+                                    id="devCopy" type="button">Copy GeoJSON</button></div><label for="devCode">GeoJSON
+                                preview</label><textarea id="devCode" readonly="" rows="10"
+                                spellcheck="false"></textarea>
+                            <p class="muted" id="devMessage" role="status"></p>
+                        </div>
                     </div>
                 </div>
-            </div>
+            </details>
         </section>
         <section class="wrap process" id="process">
-            <p class="eyebrow">07 / DESIGN PROCESS</p>
-            <h2>Designed around real decisions.</h2>
-            <div class="principles">
-                <article>
-                    <h3>Context over clutter</h3>
-                    <p>Progressive disclosure keeps essential constraints visible and details available on demand.</p>
-                </article>
-                <article>
-                    <h3>Time as a design input</h3>
-                    <p>Travel, dwell time and return buffers are evaluated together rather than treating distance as the
-                        only measure.</p>
-                </article>
-                <article>
-                    <h3>Accessible by intention</h3>
-                    <p>Semantic controls, keyboard-selectable map pins, visible focus and reduced-motion support. Formal
-                        accessibility testing remains future work.</p>
-                </article>
-            </div>
-            <div class="case-grid">
-                <article class="panel">
-                    <p class="eyebrow">01 / PROBLEM</p>
-                    <h3>Fragmented planning</h3>
-                    <p>Maps, weather, parking and access information often live in separate tools. Polaris explores how
-                        to bring those decisions together.</p>
-                </article>
-                <article class="panel">
-                    <p class="eyebrow">02 / HYPOTHESES</p>
-                    <h3>Three exploration needs</h3>
-                    <p>Time-limited locals, spontaneous visitors and people who need predictable access are proposed
-                        audiences, not research-validated personas.</p>
-                </article>
-                <article class="panel">
-                    <p class="eyebrow">03 / USER FLOW</p>
-                    <h3>From intent to itinerary</h3>
-                    <div class="flow-steps"><span>Set
-                            constraints</span><span>Discover</span><span>Compare</span><span>Plan</span><span>Prepare</span>
+            <details class="disclosure portfolio-disclosure" id="processDisclosure" open>
+                <summary>Design Case Study</summary>
+                <div class="pcs-content">
+                    <div class="pcs-heading">
+                        <p class="pcs-kicker">Behind the experience</p>
+                        <h2>The making of Polaris.</h2>
+                        <p>An in-depth look at the product strategy, design decisions, and development behind Polaris.
+                        </p><a class="pcs-return" href="#explore">← Return to the interactive experience</a>
                     </div>
-                </article>
-                <article class="panel">
-                    <p class="eyebrow">04 / SYSTEM LOGIC</p>
-                    <h3>Constraint-aware recommendations</h3>
-                    <p>Filter by time, budget, access and conditions; rank by estimated trip effort; evaluate the full
-                        round trip before adding a stop.</p>
-                </article>
-                <article class="panel">
-                    <p class="eyebrow">05 / VISUAL SYSTEM</p>
-                    <h3>Celestial cartography</h3>
-                    <div class="brand-swatches"><i style="background:#142d3d"></i><i style="background:#3f6557"></i><i
-                            style="background:#a4b9c5"></i><i style="background:#dcc99d"></i><i
-                            style="background:#f5f2e9"></i></div>
-                    <p>Midnight, evergreen, glacier, starlight and ivory.</p>
-                </article>
-                <article class="panel">
-                    <p class="eyebrow">06 / NEXT STEPS</p>
-                    <h3>Validate before launch</h3>
-                    <p>Usability studies, verified accessibility data, real routing, official conditions and reservation
-                        integrations are future work.</p>
-                </article>
-            </div>
-            <p class="notice">Prototype scope: client-side recommendation logic and fictional scenarios using real place
-                names. No user research, live API integration, booking, or validated routing is claimed.</p>
+                    <div class="pcs-meta">
+                        <div><small>Project type</small><strong>Independent product concept</strong></div>
+                        <div><small>My role</small><strong>Product Designer &amp; Front-End Developer</strong></div>
+                        <div><small>Focus</small><strong>Geospatial experience design</strong></div>
+                        <div><small>Region</small><strong>Greater Seattle &amp; Pacific Northwest</strong></div>
+                        <div><small>Tools</small><strong>HTML, CSS, JavaScript, VS Code</strong></div>
+                        <div><small>Status</small><strong>Interactive prototype</strong></div>
+                    </div>
+                    <section class="pcs-intro">
+                        <p class="pcs-kicker">Three connected experiences</p>
+                        <h2>From curiosity to possibility.</h2>
+                        <div class="pcs-grid"><a class="pcs-tile" href="#chapter-07"><span>✧</span>
+                                <h3>Explore</h3>
+                                <p>Discover what is nearby.</p>
+                            </a><a class="pcs-tile" href="#chapter-08"><span>↝</span>
+                                <h3>Itinerary</h3>
+                                <p>Turn interests into journeys.</p>
+                            </a><a class="pcs-tile" href="#chapter-09"><span>⇄</span>
+                                <h3>Possibilities</h3>
+                                <p>Compare meaningful experiences.</p>
+                            </a></div>
+                        <details>
+                            <summary>Case study contents</summary>
+                            <nav aria-label="Case study chapters"><a href="#chapter-01">01 · Project overview</a><a
+                                    href="#chapter-02">02 · The challenge</a><a href="#chapter-03">03 · Design
+                                    opportunity</a><a href="#chapter-04">04 · Product strategy</a><a
+                                    href="#chapter-05">05 · Information architecture</a><a href="#chapter-06">06 ·
+                                    Design process</a><a href="#chapter-07">07 · Explore</a><a href="#chapter-08">08 ·
+                                    Itinerary</a><a href="#chapter-09">09 · Possibilities</a><a href="#chapter-10">10 ·
+                                    Geospatial intelligence</a><a href="#chapter-11">11 · Visual design system</a><a
+                                    href="#chapter-12">12 · Responsive design</a><a href="#chapter-13">13 ·
+                                    Accessibility</a><a href="#chapter-14">14 · Testing &amp; validation</a><a
+                                    href="#chapter-15">15 · Technical implementation</a><a href="#chapter-16">16 ·
+                                    Reflection &amp; future opportunities</a></nav>
+                        </details>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-01">
+                        <p class="pcs-kicker">01 / Project overview</p>
+                        <h2>A different way to discover a place.</h2>
+                        <p>Polaris is an independent interactive prototype for spontaneous exploration in Greater
+                            Seattle and the Pacific Northwest. I designed and developed the experience to help people
+                            discover activities, organize a realistic day, and compare alternatives without starting from
+                            a blank map.</p>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-02">
+                        <p class="pcs-kicker">02 / The challenge</p>
+                        <h2>Too many choices. Too little time.</h2>
+                        <p>Finding somewhere to go can require switching between maps, event listings, restaurant
+                            searches, and personal notes. A list of nearby places does not necessarily explain whether
+                            they fit together within a limited afternoon.</p>
+                        <div class="pcs-grid">
+                            <article>
+                                <h3>Fragmented discovery</h3>
+                                <p>Information about activities, location, and practical constraints can be spread across
+                                    different services.</p>
+                            </article>
+                            <article>
+                                <h3>Decision uncertainty</h3>
+                                <p>A visitor may know how much time they have but not which experiences are worth
+                                    prioritizing.</p>
+                            </article>
+                            <article>
+                                <h3>Planning friction</h3>
+                                <p>A promising destination can become impractical when travel, cost, or timing is
+                                    considered.</p>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-03">
+                        <p class="pcs-kicker">03 / Design opportunity</p>
+                        <h2>Start with the time people actually have.</h2>
+                        <p>Instead of asking people to commit to a destination first, Polaris starts with interests and
+                            practical constraints. The concept is intended for flexible, spontaneous exploration rather
+                            than long-term trip management.</p>
+                        <div class="pcs-grid">
+                            <article>
+                                <h3>Time</h3>
+                                <p>Make the available duration a meaningful planning constraint.</p>
+                            </article>
+                            <article>
+                                <h3>Place</h3>
+                                <p>Connect discovery to a departure location and regional context.</p>
+                            </article>
+                            <article>
+                                <h3>Preference</h3>
+                                <p>Let people choose activities and cuisines without forcing a fixed itinerary.</p>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-04">
+                        <p class="pcs-kicker">04 / Product strategy</p>
+                        <h2>Three workspaces, one connected journey.</h2>
+                        <p>Explore supports discovery, Itinerary turns selections into a plan, and Possibilities helps
+                            users evaluate alternatives. Each workspace has a distinct purpose while sharing the context
+                            of the journey.</p>
+                        <div class="pcs-grid">
+                            <article>
+                                <h3>Explore</h3>
+                                <p>Discover relevant experiences and understand where they are.</p>
+                            </article>
+                            <article>
+                                <h3>Itinerary</h3>
+                                <p>Organize stops around duration, budget and travel.</p>
+                            </article>
+                            <article>
+                                <h3>Possibilities</h3>
+                                <p>Compare highlights and trade-offs before deciding.</p>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-05">
+                        <p class="pcs-kicker">05 / Information architecture</p>
+                        <h2>Make the next step obvious.</h2>
+                        <p>I separated discovery preferences from planning controls to reduce duplicated decisions. The
+                            journey status connects the workspaces without introducing a separate preparation area.</p>
+                        <div class="pcs-flow">
+                            <span>Explore</span><b>→</b><span>Itinerary</span><b>→</b><span>Possibilities</span></div>
+                        <p>Users can revisit discovery and adjust their choices rather than treating the journey as a
+                            rigid sequence.</p>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-06">
+                        <p class="pcs-kicker">06 / Design process</p>
+                        <h2>Refinement through implementation.</h2>
+                        <p>I iterated directly in the working prototype, reviewing the interface, and testing changes as
+                            features evolved. These were design and functional reviews, not formal participant research.
+                        </p>
+                        <div class="pcs-grid">
+                            <article>
+                                <h3>Simplify</h3>
+                                <p>Removed duplicated filters and separated dining preferences from meal inclusion.</p>
+                            </article>
+                            <article>
+                                <h3>Clarify</h3>
+                                <p>Distinguished local events from sports and recreation and clarified trip duration.
+                                </p>
+                            </article>
+                            <article>
+                                <h3>Connect</h3>
+                                <p>Refined journey status, navigation, and itinerary generation.</p>
+                            </article>
+                            <article>
+                                <h3>Refine</h3>
+                                <p>Expanded experience categories, improved imagery, and reviewed responsive layouts.</p>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-07">
+                        <p class="pcs-kicker">07 / Explore</p>
+                        <h2>Discovery that respects personal interests.</h2>
+                        <p>Explore combines category filters, cuisine preferences, and regional context. Users can browse
+                            diverse activities, from outdoor recreation, and culture to dining and local events.
+                            Multi-select cuisine choices support more flexible discovery.</p>
+                        <div class="pcs-photos">
+                            <figure><a href="../assets/images/polaris/case-study/explore-desktop.webp" rel="noopener"
+                                    target="_blank"><img alt="Explore workspace and discovery controls." loading="lazy"
+                                        src="../assets/images/polaris/case-study/explore-desktop.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Explore workspace and discovery controls.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/discovery-results.webp" rel="noopener"
+                                    target="_blank"><img
+                                        alt="Experience results with imagery and practical information." loading="lazy"
+                                        src="../assets/images/polaris/case-study/discovery-results.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Experience results with imagery and practical information.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/dining-preferences.webp" rel="noopener"
+                                    target="_blank"><img alt="Cuisine preferences and dining discovery." loading="lazy"
+                                        src="../assets/images/polaris/case-study/dining-preferences.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Cuisine preferences and dining discovery.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/recreation-preferences.webp"
+                                    rel="noopener" target="_blank"><img alt="Recreation preferences." loading="lazy"
+                                        src="../assets/images/polaris/case-study/recreation-preferences.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Recreation preferences.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/recreation-preferences2.webp"
+                                    rel="noopener" target="_blank"><img alt="Expanded recreation options."
+                                        loading="lazy"
+                                        src="../assets/images/polaris/case-study/recreation-preferences2.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Expanded recreation options.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/event-preferences.webp" rel="noopener"
+                                    target="_blank"><img alt="Date-based local event discovery." loading="lazy"
+                                        src="../assets/images/polaris/case-study/event-preferences.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Date-based local event discovery.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-08">
+                        <p class="pcs-kicker">08 / Itinerary</p>
+                        <h2>Make every moment count.</h2>
+                        <p>The planner combines available time, departure location, budget, and selected experiences into
+                            a proposed journey. Including meals is a planning decision rather than a duplicate discovery
+                            filter. The summary helps users evaluate stops and remaining time before committing.</p>
+                        <div class="pcs-photos">
+                            <figure><a href="../assets/images/polaris/case-study/itinerary-desktop.webp" rel="noopener"
+                                    target="_blank"><img alt="Generated itinerary and planning summary." loading="lazy"
+                                        src="../assets/images/polaris/case-study/itinerary-desktop.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Generated itinerary and planning summary.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/journey-map.webp" rel="noopener"
+                                    target="_blank"><img
+                                        alt="Journey map showing the spatial relationship between stops." loading="lazy"
+                                        src="../assets/images/polaris/case-study/journey-map.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Journey map showing the spatial relationship between stops.</figcaption>
+                            </figure>
+                        </div>
+                        <p class="pcs-note">Travel times, costs, and schedules are prototype estimates, not verified live
+                            routing or booking information.</p>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-09">
+                        <p class="pcs-kicker">09 / Possibilities</p>
+                        <h2>Compare the day, not just the destinations.</h2>
+                        <p>Possibilities is designed to help people decide whether a journey is worth their time. Rather
+                            than repeating a checklist, it emphasizes the character of each option, distinctive
+                            highlights and practical trade-offs.</p>
+                        <div class="pcs-photos">
+                            <figure><a href="../assets/images/polaris/case-study/possibilities-desktop.webp"
+                                    rel="noopener" target="_blank"><img
+                                        alt="Journey highlights and visual storytelling." loading="lazy"
+                                        src="../assets/images/polaris/case-study/possibilities-desktop.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Journey highlights and visual storytelling.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/possibilities-desktop2.webp"
+                                    rel="noopener" target="_blank"><img alt="Supporting comparison details."
+                                        loading="lazy"
+                                        src="../assets/images/polaris/case-study/possibilities-desktop2.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Supporting comparison details.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-10">
+                        <p class="pcs-kicker">10 / Geospatial intelligence</p>
+                        <h2>Make location part of the decision.</h2>
+                        <p>The regional map supports discovery by showing the distribution of experiences. The journey
+                            map connects selected stops to the departure point and makes spatial relationships easier to
+                            interpret.</p>
+                        <div class="pcs-photos">
+                            <figure><a href="../assets/images/polaris/case-study/regional-map.webp" rel="noopener"
+                                    target="_blank"><img alt="Regional discovery map." loading="lazy"
+                                        src="../assets/images/polaris/case-study/regional-map.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Regional discovery map.</figcaption>
+                            </figure>
+                        </div>
+                        <div class="pcs-grid">
+                            <article>
+                                <h3>Spatial context</h3>
+                                <p>Use geographic distribution to understand where experiences are clustered.</p>
+                            </article>
+                            <article>
+                                <h3>Journey context</h3>
+                                <p>Numbered stops help connect the itinerary with the map.</p>
+                            </article>
+                            <article>
+                                <h3>Honest representation</h3>
+                                <p>Straight-line connections are visual guides, not road routes or navigation
+                                    instructions.</p>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-11">
+                        <p class="pcs-kicker">11 / Visual design system</p>
+                        <h2>A calm, exploratory visual language.</h2>
+                        <p>The visual direction balances editorial typography, nature-inspired colors, and clear
+                            information hierarchy. Reusable cards, controls, and status patterns help the three
+                            workspaces feel connected. The prototype also includes a dark appearance option.</p>
+                        <div class="pcs-swatches">
+                            <div><i style="background:#F8F7F3"></i>Ivory<small>#F8F7F3</small></div>
+                            <div><i style="background:#24313D"></i>Slate<small>#24313D</small></div>
+                            <div><i style="background:#526C5D"></i>Forest<small>#526C5D</small></div>
+                            <div><i style="background:#C8D1C5"></i>Sage<small>#C8D1C5</small></div>
+                            <div><i style="background:#B99A60"></i>Gold<small>#B99A60</small></div>
+                        </div>
+                        <p class="pcs-note">Palette shown is the case study’s editorial interpretation of the product
+                            direction.</p>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-12">
+                        <p class="pcs-kicker">12 / Responsive design</p>
+                        <h2>An experience that travels with you.</h2>
+                        <p>Responsive layouts adapt discovery controls, itinerary summaries, and comparison content to
+                            narrower screens. The goal is to retain meaningful information without requiring
+                            desktop-sized layouts.</p>
+                        <div class="pcs-photos pcs-mobile">
+                            <figure><a href="../assets/images/polaris/case-study/explore-mobile.webp" rel="noopener"
+                                    target="_blank"><img alt="Explore on a narrow viewport." loading="lazy"
+                                        src="../assets/images/polaris/case-study/explore-mobile.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Explore on a narrow viewport.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/itinerary-mobile.webp" rel="noopener"
+                                    target="_blank"><img alt="Journey map on a narrow viewport." loading="lazy"
+                                        src="../assets/images/polaris/case-study/itinerary-mobile.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Journey map on a narrow viewport.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/itinerary-mobile2.webp" rel="noopener"
+                                    target="_blank"><img alt="Itinerary summary on a narrow viewport." loading="lazy"
+                                        src="../assets/images/polaris/case-study/itinerary-mobile2.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Itinerary summary on a narrow viewport.</figcaption>
+                            </figure>
+                            <figure><a href="../assets/images/polaris/case-study/possibilities-mobile.webp"
+                                    rel="noopener" target="_blank"><img alt="Possibilities on a narrow viewport."
+                                        loading="lazy"
+                                        src="../assets/images/polaris/case-study/possibilities-mobile.webp" /><span
+                                        aria-hidden="true" class="pcs-expand">↗</span></a>
+                                <figcaption>Possibilities on a narrow viewport.</figcaption>
+                            </figure>
+                        </div>
+                        <div class="pcs-photos">
+                            <figure><a href="../assets/images/polaris/case-study/tablet.webp" rel="noopener"
+                                    target="_blank"><img alt="Explore at an intermediate viewport width." loading="lazy"
+                                        src="../assets/images/polaris/case-study/tablet.webp" /><span aria-hidden="true"
+                                        class="pcs-expand">↗</span></a>
+                                <figcaption>Explore at an intermediate viewport width.</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-13">
+                        <p class="pcs-kicker">13 / Accessibility</p>
+                        <h2>Design for more ways to explore.</h2>
+                        <p>Accessibility considerations informed the prototype through visible keyboard focus, readable
+                            hierarchy, responsive layouts, and meaningful control labels. I reviewed keyboard interaction
+                            and visual states during development.</p>
+                        <div class="pcs-grid">
+                            <article>
+                                <h3>Keyboard interaction</h3>
+                                <p>Support navigation through interactive controls with visible focus.</p>
+                            </article>
+                            <article>
+                                <h3>Readability</h3>
+                                <p>Use clear headings, labels, and contrast-conscious visual choices.</p>
+                            </article>
+                            <article>
+                                <h3>Next steps</h3>
+                                <p>Conduct a formal accessibility audit and assistive technology testing.</p>
+                            </article>
+                        </div>
+                        <p class="pcs-note">These are design considerations and manual checks, not a claim of WCAG
+                            conformance.</p>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-14">
+                        <p class="pcs-kicker">14 / Testing &amp; validation</p>
+                        <h2>Test, refine, repeat.</h2>
+                        <p>Manual functional checks accompanied the iterative development process, including discovery
+                            filters, itinerary generation, maps, responsive layouts, and keyboard interaction.</p>
+                        <div class="pcs-grid">
+                            <article>
+                                <h3>Discovery</h3>
+                                <p>Reviewed category and cuisine filters, results, and event selection.</p>
+                            </article>
+                            <article>
+                                <h3>Journey generation</h3>
+                                <p>Checked planning controls, generated summaries, and map behavior.</p>
+                            </article>
+                            <article>
+                                <h3>Responsive review</h3>
+                                <p>Reviewed desktop, tablet, and mobile viewport layouts.</p>
+                            </article>
+                            <article>
+                                <h3>Regression checks</h3>
+                                <p>Revisited previously working features after changes to catch unintended effects.</p>
+                            </article>
+                        </div>
+                        <p>These checks helped identify and resolve issues during development. They do not establish
+                            production reliability or measured user outcomes.</p>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-15">
+                        <p class="pcs-kicker">15 / Technical implementation</p>
+                        <h2>From product concept to working prototype.</h2>
+                        <p>I built Polaris using HTML, CSS and JavaScript in VS Code, with GitHub Pages as the portfolio
+                            hosting environment. The implementation separates interface structure, styling, discovery,
+                            and planning logic, map behavior, and workspace interactions.</p>
+                        <div class="pcs-grid">
+                            <article>
+                                <h3>HTML &amp; CSS</h3>
+                                <p>Semantic page structure, responsive layouts, and reusable visual patterns.</p>
+                            </article>
+                            <article>
+                                <h3>JavaScript</h3>
+                                <p>Filtering, itinerary generation, comparison, and connected workspace state.</p>
+                            </article>
+                            <article>
+                                <h3>Map modules</h3>
+                                <p>Regional and journey map presentation.</p>
+                            </article>
+                            <article>
+                                <h3>Deployment</h3>
+                                <p>Static web hosting and iterative version control.</p>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="pcs-chapter" id="chapter-16">
+                        <p class="pcs-kicker">16 / Reflection &amp; future opportunities</p>
+                        <h2>Less planning. More experiencing.</h2>
+                        <p>Polaris reinforced the importance of designing around the decision a person is trying to
+                            make, rather than simply presenting more information. Connecting spatial context with time
+                            and preferences creates a more purposeful exploration experience.</p>
+                        <div class="pcs-grid">
+                            <article>
+                                <h3>Live geographic data</h3>
+                                <p>Integrate verified routing, travel times, and parking information.</p>
+                            </article>
+                            <article>
+                                <h3>Timely information</h3>
+                                <p>Validate event schedules, closures, weather alerts, and availability.</p>
+                            </article>
+                            <article>
+                                <h3>Inclusive discovery</h3>
+                                <p>Improve verified accessibility information and conduct user research.</p>
+                            </article>
+                            <article>
+                                <h3>Broader coverage</h3>
+                                <p>Explore camping, wildlife, and seasonal recreation with reliable local data.</p>
+                            </article>
+                        </div>
+                        <p class="pcs-note">Polaris remains an independent prototype. Future integrations and research
+                            are proposed, not completed capabilities.</p>
+                    </section><a class="pcs-return" href="#home">↑ Back to the Polaris experience</a>
+                </div>
+            </details>
         </section>
+        <div class="wrap">
+            <details class="photo-credits">
+                <summary>Image credits &amp; visual sources</summary>
+                <div id="photoCredits"></div>
+            </details>
+        </div>
     </main>
-    <footer><a href="../index.html">← Back to Studio by G</a>
+    <footer><a class="back-to-top" href="#home">↑ Back to top</a> <a href="../index.html">← Back to Studio by G</a>
         <p>Polaris is an independent portfolio concept, not affiliated with existing products using the name.</p>
     </footer>
-    <dialog id="details" aria-labelledby="detailTitle">
+    <dialog aria-labelledby="detailTitle" id="details">
         <div class="dialog-head">
-            <h2 id="detailTitle"></h2><button id="closeDetails" aria-label="Close details">×</button>
+            <h2 id="detailTitle"></h2><button aria-label="Close details" id="closeDetails">×</button>
         </div>
         <div id="detailBody"></div>
     </dialog>
-    <div id="toast" role="status" class="toast" hidden></div>
+    <div class="toast" hidden="" id="toast" role="status"></div>
 </body>
 
 </html>
