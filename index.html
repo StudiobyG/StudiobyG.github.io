@@ -4,62 +4,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Studio by G | UX/UI & Digital Design</title>
   <meta name="description" content="The portfolio of an independent designer creating thoughtful digital experiences.">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
     rel="stylesheet">
-
   <link rel="stylesheet" href="assets/CSS/style.css">
-  <!-- Studio by G Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon/favicon-32x32.png">
   <link rel="apple-touch-icon" href="assets/images/favicon/apple-touch-icon.png">
+  <style>
+    .project-image.brand-art {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .project-image.brand-art svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+
+    .project-image.northstar-project-image {
+      background: #F2EFE6;
+    }
+
+    .project-image.polaris-project-image {
+      background: radial-gradient(ellipse at 50% 40%,
+          #416A55 0%,
+          #103B2B 65%);
+    }
+
+    .polaris-project-image svg>rect {
+      fill: transparent;
+    }
+
+    .project-image.alcor-project-image {
+      background: #132431;
+    }
+  </style>
 </head>
 
 <body>
-
-  <!-- Navigation -->
-  <header class="navbar">
-    <a href="#" class="logo">studio by g<span>.</span></a>
-
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <header class="navbar"><a href="#" class="logo">studio by g<span>.</span></a>
+    <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
-
   <main>
-
-    <!-- Hero Section -->
     <section class="hero">
       <p class="eyebrow">UX/UI DESIGNER & DIGITAL CREATIVE</p>
-
-      <h1>
-        Designing digital experiences
-        with <span>purpose.</span>
-      </h1>
-
-      <p class="hero-description">
-        I bring together thoughtful design, technology, and creativity
-        to create meaningful digital experiences.
-      </p>
-
-      <a href="#work" class="primary-button">
-        Explore my work <span>↗</span>
-      </a>
-
+      <h1>Designing digital experiences with <span>purpose.</span></h1>
+      <p class="hero-description">I bring together thoughtful design, technology, and creativity to create meaningful
+        digital experiences.</p><a href="#work" class="primary-button">Explore my work <span>↗</span></a>
       <p class="hero-note">Based in Seattle, Washington · Available for opportunities</p>
     </section>
-
-    <!-- Selected Work -->
     <section class="work-section" id="work">
-
       <div class="section-heading">
         <div>
           <p class="eyebrow">A SELECTION OF MY WORK</p>
@@ -67,99 +72,106 @@
         </div>
         <p class="section-note">Designing with intention, building with purpose.</p>
       </div>
-
       <div class="project-grid">
-
-
         <article class="project-card">
-
-          <div class="project-image uw-project-image">
-            <img src="assets/images/uw-brand/uw-stacked-white.png" alt="University of Washington official stacked logo">
-          </div>
-
-
+          <div class="project-image uw-project-image"><img src="assets/images/uw-brand/uw-stacked-white.png"
+              alt="University of Washington official stacked logo"></div>
           <p class="project-category">WEB DESIGN · UX/UI</p>
-
           <h3>University Web Experience</h3>
-
-          <p>
-            Designing thoughtful, accessible digital experiences
-            for the University of Washington.
-          </p>
-
-          <a href="projects/uw-website.html" class="stretched-link">
-            View case study ↗
-          </a>
-
+          <p>Designing thoughtful, accessible digital experiences for the University of Washington.</p><a
+            href="projects/uw-website.html" class="stretched-link">View case study ↗</a>
         </article>
-
-
-
         <article class="project-card">
-          <div class="project-image project-two">
-            <span>02</span>
-          </div>
-          <p class="project-category">DESIGN SYSTEM · VISUAL DESIGN</p>
-          <h3>A Connected Design System</h3>
-          <p>Building a consistent and reusable visual language.</p>
-          <a href="projects/northstar.html">View case study ↗</a>
+          <div class="project-image brand-art northstar-project-image"><svg viewBox="0 0 480 300" role="img"
+              aria-label="Northstar Design System">
+              <g transform="translate(175 35) scale(1.3)">
+                <path d="M0 0H50V50H0Z" fill="#4D6772" />
+                <path d="M50 0A50 50 0 0 1 100 50H50Z" fill="#A77B62" />
+                <path d="M0 50H50V100A50 50 0 0 1 0 50Z" fill="#9EAE96" />
+                <circle cx="75" cy="75" r="25" fill="#22313B" />
+              </g><text x="240" y="218" text-anchor="middle" font-family="Georgia,serif" font-size="42"
+                fill="#22313B">Northstar</text><text x="240" y="245" text-anchor="middle" font-family="Arial,sans-serif"
+                font-size="11" letter-spacing="5" fill="#4D6772">DESIGN SYSTEM</text>
+            </svg></div>
+          <p class="project-category">DESIGN SYSTEM · ACCESSIBILITY</p>
+          <h3>Northstar — Adaptive Design System</h3>
+          <p>Empowering designers to create accessible, adaptable and cohesive digital experiences.</p><a
+            href="projects/northstar.html" class="stretched-link">View case study ↗</a>
         </article>
-
         <article class="project-card">
-          <div class="project-image project-three">
-            <span>03</span>
-          </div>
-          <p class="project-category">PRODUCT DESIGN · GEO</p>
-          <h3>Geospatial Developer Experience</h3>
-          <p>Making complex mapping tools easier to understand and use.</p>
-          <a href="projects/polaris.html">View case study ↗</a>
+          <div class="project-image brand-art polaris-project-image"><svg viewBox="0 0 480 300" role="img"
+              aria-label="Polaris Geospatial Planner">
+              <defs>
+                <radialGradient id="polaris-glow" cx="50%" cy="40%" r="65%">
+                  <stop offset="0%" stop-color="#416A55" />
+                  <stop offset="100%" stop-color="#103B2B" />
+                </radialGradient>
+              </defs>
+              <rect width="480" height="300" fill="url(#polaris-glow)" />
+              <g transform="translate(240 108) scale(.78)">
+                <g fill="none" stroke="#A5BBA0" stroke-width=".8" opacity=".4">
+                  <circle r="35" />
+                  <circle r="56" />
+                  <circle r="77" />
+                  <circle r="96" />
+                  <ellipse rx="111" ry="43" transform="rotate(-37)" />
+                  <path d="M-113 0H113M0 -113V113M-79 -79L79 79M-79 79L79 -79" stroke-dasharray="2 4" />
+                </g>
+                <g fill="#A5BBA0" font-size="10" text-anchor="middle"><text y="-115">N</text><text y="121">S</text><text
+                    x="-120" y="3">W</text><text x="120" y="3">E</text></g>
+                <path d="M0 -38C2 -13 13 -2 38 0C13 2 2 13 0 38C-2 13 -13 2 -38 0C-13 -2 -2 -13 0 -38Z"
+                  fill="#DFC68E" />
+                <g fill="#DFC68E">
+                  <circle cx="-68" cy="-70" r="1.6" />
+                  <circle cx="63" cy="-49" r="2" />
+                  <circle cx="-64" cy="42" r="1.2" />
+                  <circle cx="54" cy="49" r="1.6" />
+                </g>
+              </g><text x="240" y="238" text-anchor="middle" font-family="Georgia,serif" font-size="42"
+                fill="#F8F6EE">Polaris</text><text x="240" y="264" text-anchor="middle" font-family="Arial,sans-serif"
+                font-size="10" letter-spacing="4" fill="#DFC68E">GEOSPATIAL PLANNER</text>
+            </svg></div>
+          <p class="project-category">PRODUCT DESIGN · GEOSPATIAL UX</p>
+          <h3>Polaris — Intelligent Experience Planner</h3>
+          <p>Helping people discover, plan and compare meaningful experiences through location-aware exploration.</p><a
+            href="projects/polaris.html" class="stretched-link">View case study ↗</a>
         </article>
-
         <article class="project-card">
-          <div class="project-image project-four">
-            <span>04</span>
-          </div>
-          <p class="project-category">PRODUCT DESIGN · E-COMMERCE</p>
-          <h3>Automotive Shopping Experience</h3>
-          <p>Exploring a more intuitive vehicle discovery experience.</p>
-          <a href="projects/automotive.html">View case study ↗</a>
+          <div class="project-image brand-art alcor-project-image"><svg viewBox="0 0 480 300" role="img"
+              aria-label="Alcor Optical Precision">
+              <g transform="translate(150 20)">
+                <path
+                  d="M90 32C94 66 114 86 148 90C114 94 94 114 90 148C86 114 66 94 32 90C66 86 86 66 90 32Z M90 55C84 73 73 84 55 90C73 96 84 107 90 125C96 107 107 96 125 90C107 84 96 73 90 55Z"
+                  fill="#B9A48C" fill-rule="evenodd" />
+              </g><text x="244" y="210" text-anchor="middle" font-size="36" letter-spacing="10"
+                fill="#B9A48C">ALCOR</text><text x="240" y="235" text-anchor="middle" font-size="10" letter-spacing="4"
+                fill="#B9A48C">OPTICAL PRECISION</text>
+            </svg></div>
+          <p class="project-category">PRODUCT DESIGN · CONNECTED TECHNOLOGY</p>
+          <h3>Alcor — Intelligent Eyewear</h3>
+          <p>Designing a connected eyewear ecosystem that brings together personalized style, adaptive vision, and
+            intelligent technology.</p><a href="projects/alcor.html" class="stretched-link">View case study ↗</a>
         </article>
-
       </div>
     </section>
-
-    <!-- About Section -->
     <section class="about-section" id="about">
       <p class="eyebrow">A LITTLE ABOUT ME</p>
       <h2>Design meets functionality.</h2>
-      <p>
-        I'm a multidisciplinary designer interested in creating
-        thoughtful digital experiences through user-centered design,
-        visual storytelling, and front-end development.
-      </p>
-      <a href="about.html" class="text-link">More about me ↗</a>
+      <p>I'm a multidisciplinary designer interested in creating thoughtful digital experiences through user-centered
+        design, visual storytelling, and front-end development.</p><a href="about.html" class="text-link">More about me
+        ↗</a>
     </section>
-
-    <!-- Contact Section -->
     <section class="contact-section" id="contact">
       <p class="eyebrow">LET'S CONNECT</p>
       <h2>Have a project in mind?</h2>
-      <p>I'd love to connect and explore new opportunities.</p>
-      <a href="mailto:YOUR-EMAIL@example.com" class="primary-button">
-        Get in touch ↗
-      </a>
+      <p>I'd love to connect and explore new opportunities.</p><a href="mailto:YOUR-EMAIL@example.com"
+        class="primary-button">Get in touch ↗</a>
     </section>
-
   </main>
-
-  <!-- Footer -->
-  <footer>
-    <a href="#" class="logo">studio by g<span>.</span></a>
+  <footer><a href="#" class="logo">studio by g<span>.</span></a>
     <p>© 2026 Studio by G. Designed with intention.</p>
   </footer>
-
   <script src="assets/js/script.js"></script>
-
 </body>
 
 </html>

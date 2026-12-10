@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Alcor — Optical Precision</title>
+    <link rel="icon" href="../assets/images/alcor/alcor-favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="alcor.css">
+    <script defer src="alcor.js"></script>
+</head>
+
+<body><a class="skip" href="#main">Skip to content</a>
+    <header><a class="brand" href="#home">✧ ALCOR <small>OPTICAL PRECISION</small></a>
+        <nav aria-label="Workspaces"><a href="#collections">Collections</a><a href="#discover">Discover</a><a
+                href="#studio">Studio</a><a href="#compare">Compare</a><a href="#technology">Technology</a><a
+                href="#companion">Companion</a><a href="#process">Case study</a></nav><button id="theme"
+            aria-pressed="false">Dark mode</button>
+    </header>
+    <main id="main">
+        <section class="hero" id="home">
+            <div>
+                <p class="eyebrow">ALCOR / OPTICAL PRECISION</p>
+                <h1>See beyond<br>the ordinary.</h1>
+                <p>Precision in every detail. Intelligence in every moment. Eyewear designed around you.</p><a
+                    class="cta" href="#discover">Discover your Alcor ↗</a> <a class="outline"
+                    href="#collections">Explore collections</a>
+            </div>
+            <div class="hero-art" id="heroArt"></div>
+        </section>
+        <section id="collections">
+            <p class="eyebrow">01 / THE ECOSYSTEM</p>
+            <h2>Designed for the way you see.</h2>
+            <div class="cards" id="products"></div>
+        </section>
+        <section id="discover">
+            <p class="eyebrow">02 / PERSONAL DISCOVERY</p>
+            <h2>Find your perspective.</h2>
+            <div class="split">
+                <form id="discovery" class="panel">
+                    <div id="questions"></div><button class="cta" type="submit">Find my eyewear</button>
+                </form>
+                <div class="panel" id="recommendation" aria-live="polite">Choose your preferences to discover a
+                    personalized collection.</div>
+            </div>
+        </section>
+        <section id="studio">
+            <p class="eyebrow">03 / DESIGN STUDIO</p>
+            <h2>Make it yours.</h2>
+            <div class="split">
+                <div class="panel">
+                    <div id="studioControls"></div><label>Frame width (mm)<input id="width" type="range" min="120"
+                            max="155" value="138"><output id="widthOut">138 mm</output></label><label>Frame finish
+                        <input id="color" type="color" value="#b9a48c"></label>
+                    <div class="actions"><button id="save">Save configuration</button><button id="export">Download
+                            configuration</button><button id="reset">Reset</button></div>
+                    <p id="studioStatus" role="status"></p>
+                </div>
+                <div class="panel preview">
+                    <div class="actions"><button id="tryon" aria-pressed="false">Illustrative try-on</button><button
+                            id="rotate">Change view</button></div>
+                    <div id="framePreview"></div>
+                    <p id="specs"></p><small>Illustrative rendering; not a measurement or optical fitting.</small>
+                </div>
+            </div>
+        </section>
+        <section id="compare">
+            <p class="eyebrow">04 / COMPARE</p>
+            <h2>Clarity in every choice.</h2>
+            <div class="panel">
+                <div class="split" id="compareControls"></div>
+                <div id="comparison" class="scroll"></div>
+            </div>
+        </section>
+        <section id="technology">
+            <p class="eyebrow">05 / INTELLIGENT TECHNOLOGY</p>
+            <h2>Technology that feels natural.</h2>
+            <div class="split">
+                <article class="panel">
+                    <h3>Intelligence / display simulator</h3><label>Experience mode<select
+                            id="mode"></select></label><label>Display brightness<input id="brightness" type="range"
+                            min="20" max="100" value="85"></label>
+                    <div class="hud" id="hud" aria-live="polite"></div><small>Simulated display. Driving mode suppresses
+                        visual overlays.</small>
+                </article>
+                <article class="panel">
+                    <h3>Adaptive / optical concept</h3><label>Environment<select id="environment">
+                            <option>Indoor</option>
+                            <option>Outdoor</option>
+                            <option>Low light</option>
+                            <option>Screen work</option>
+                        </select></label><label>Vision task<select id="vision">
+                            <option>Distance</option>
+                            <option>Near</option>
+                            <option>Intermediate</option>
+                        </select></label>
+                    <div id="adaptive" class="optical"></div>
+                    <p id="adaptiveText"></p><small>Research concept only; no prescription is calculated or
+                        changed.</small>
+                </article>
+                <article class="panel">
+                    <h3>Care / cleaning dock</h3>
+                    <div id="dock" class="dock">✧<span>Ready</span></div>
+                    <div class="actions"><button id="clean">Simulate cleaning</button><button id="charge">Simulate
+                            charging</button></div>
+                    <p id="careStatus" role="status">No cycle running.</p><small>Spray-free mechanism requires lens
+                        coating and abrasion testing.</small>
+                </article>
+                <article class="panel">
+                    <h3>Connect / belongings</h3><label>Alert distance (simulated meters)<input id="threshold"
+                            type="range" min="5" max="50" value="15"><output id="thresholdOut">15 m</output></label>
+                    <div id="trackers"></div>
+                    <p id="alerts" role="status"></p>
+                </article>
+            </div>
+        </section>
+        <section id="companion">
+            <p class="eyebrow">06 / COMPANION</p>
+            <h2>Your world, connected.</h2>
+            <div class="split">
+                <div class="phone">
+                    <p class="eyebrow">✧ ALCOR</p>
+                    <h3 id="appTitle">Overview</h3>
+                    <div id="appContent"></div>
+                    <div class="appnav" id="appNav"></div>
+                </div>
+                <div class="panel">
+                    <h3>Control your experience</h3>
+                    <div id="settings"></div><button id="clear">Clear saved local preferences</button>
+                    <p>All data stays in this browser. No camera, location, account or device connection is requested.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <section id="process">
+            <p class="eyebrow">07 / DESIGN CASE STUDY</p>
+            <h2>From vision to experience.</h2>
+            <div class="cards">
+                <article class="panel">
+                    <h3>Problem</h3>
+                    <p>Eyewear discovery can overwhelm people with choices while connected devices add complexity.</p>
+                </article>
+                <article class="panel">
+                    <h3>Approach</h3>
+                    <p>Explainable recommendations, inclusive customization, transparent comparisons and context-aware
+                        controls.</p>
+                </article>
+                <article class="panel">
+                    <h3>Validation plan</h3>
+                    <p>Test discovery completion, recommendation comprehension, keyboard access, fit guidance and
+                        notification preferences. No user research outcomes are claimed.</p>
+                </article>
+                <article class="panel">
+                    <h3>Engineering boundaries</h3>
+                    <p>Adaptive prescriptions, low-light enhancement, protective goggles, cleaning hardware and vehicle
+                        integration require specialist engineering and safety validation. Vehicle camera integration is
+                        future research, not a driving aid.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer>ALCOR / OPTICAL PRECISION · Independent portfolio concept <a href="../index.html">Studio by G ↗</a></footer>
+</body>
+
+</html>
