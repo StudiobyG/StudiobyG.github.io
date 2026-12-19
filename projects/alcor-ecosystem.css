@@ -1,0 +1,2181 @@
+/* Alcor Connected Ecosystem — section 06 only. */
+#care {
+    --eco-bg: #f4f1ea;
+    --eco-paper: #fbf8f2;
+    --eco-ink: #132431;
+    --eco-muted: #625e57;
+    --eco-line: #d7cfc2;
+    --eco-accent: #75614c;
+    --eco-warm: #eae3d8;
+    --eco-serif: "Alcor Compare Display", Georgia, serif;
+    --eco-sans: "Alcor Compare Sans", Arial, sans-serif;
+    --ink: var(--eco-ink);
+    --bg: var(--eco-bg);
+    --panel: var(--eco-paper);
+    --line: var(--eco-line);
+    max-width: 1440px;
+    margin: auto;
+    padding: clamp(46px, 6vw, 84px) 5%;
+    background: var(--eco-bg);
+    color: var(--eco-ink);
+    font-family: var(--eco-sans);
+    scroll-margin-top: 86px;
+}
+
+body.dark #care {
+    --eco-bg: #132431;
+    --eco-paper: #203746;
+    --eco-ink: #f4f1ea;
+    --eco-muted: #ddd5c9;
+    --eco-line: #5a6b73;
+    --eco-accent: #d9c4a9;
+    --eco-warm: #263d49;
+}
+
+#care :is(h2, h3, h4) {
+    margin: 0;
+    font-family: var(--eco-serif);
+    color: var(--eco-ink);
+    font-weight: 400;
+    letter-spacing: -.025em;
+    line-height: 1.14;
+}
+
+#care p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+#care .eco-eyebrow,
+#care .eco-kicker {
+    font: 700 11px/1.5 var(--eco-sans);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--eco-accent);
+    margin: 0 0 13px;
+}
+
+#care .eco-eyebrow {
+    color: var(--eco-ink);
+}
+
+#care .eco-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(20px, 4vw, 56px);
+    margin-bottom: clamp(30px, 4vw, 55px);
+}
+
+#care .eco-intro h2 {
+    font-size: clamp(39px, 5vw, 70px);
+    letter-spacing: -.045em;
+}
+
+#care .eco-intro>p {
+    color: var(--eco-muted);
+    max-width: 365px;
+    font-size: clamp(15px, 1.3vw, 18px);
+}
+
+#care .eco-gateway {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--eco-line);
+    background: var(--eco-line);
+    margin: 0 0 clamp(36px, 5vw, 68px);
+}
+
+#care .eco-gateway-card {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+    background: var(--eco-paper);
+    padding: clamp(22px, 3vw, 36px);
+    min-width: 0;
+}
+
+#care .eco-gateway-card h3 {
+    font-size: clamp(25px, 2.7vw, 38px);
+}
+
+#care .eco-gateway-card p {
+    color: var(--eco-muted);
+    font-size: 14px;
+}
+
+#care :is(.eco-gateway-card a, .eco-module-link) {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 44px;
+    color: var(--eco-ink);
+    text-underline-offset: 5px;
+    font-size: 13px;
+}
+
+#care .eco-gateway-card a {
+    margin-top: auto;
+}
+
+#care :is(.eco-gateway-card a, .eco-module-link) span {
+    color: var(--eco-accent);
+}
+
+#care .eco-workspaces {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(15px, 1.8vw, 26px);
+}
+
+#care .eco-workspace {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--eco-line);
+    background: var(--eco-paper);
+    scroll-margin-top: 105px;
+}
+
+#care .eco-workspace-head,
+#care .eco-module-body {
+    padding: clamp(20px, 2vw, 29px);
+}
+
+#care .eco-workspace-head {
+    min-height: 184px;
+}
+
+#care .eco-workspace-head h3 {
+    font-size: clamp(32px, 3vw, 44px);
+    margin: 0 0 10px;
+}
+
+#care .eco-workspace-head>p:last-child {
+    color: var(--eco-muted);
+    font-size: 15px;
+}
+
+#care .eco-product-image,
+#care .eco-phone-stage {
+    width: 100%;
+    aspect-ratio: 3/2;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-block: 1px solid var(--eco-line);
+    flex-shrink: 0;
+}
+
+#care .eco-module-body {
+    flex: 1;
+}
+
+#care .eco-dock,
+#care .eco-threshold {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+#care .eco-dock {
+    padding: 14px;
+    border: 1px solid var(--eco-line);
+    background: var(--eco-warm);
+}
+
+#care .eco-dock span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-align: right;
+}
+
+#care .eco-dock span::before {
+    content: "";
+    display: inline-block;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    background: #516d56;
+    border-radius: 50%;
+}
+
+#care .eco-dock[data-busy="true"] span::before {
+    background: var(--eco-accent);
+}
+
+#care .eco-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+#care button {
+    border: 1px solid var(--eco-line);
+    border-radius: 0;
+    color: var(--eco-ink);
+    background: transparent;
+    min-height: 44px;
+    font: 500 13px/1.35 var(--eco-sans);
+    padding: 11px 14px;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+#care #clean,
+#care #ecoPlayCleaning:not([data-running="true"]) {
+    background: var(--eco-ink);
+    color: var(--eco-bg);
+    border-color: var(--eco-ink);
+}
+
+#care button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+#care button:not(:disabled):hover {
+    border-color: var(--eco-accent);
+}
+
+#care :is(button, a, input, [tabindex]):focus-visible {
+    outline: 2px solid var(--eco-accent);
+    outline-offset: 4px;
+}
+
+#care .eco-status {
+    padding: 13px 0;
+    font-size: 14px;
+    color: var(--eco-ink);
+    border-top: 1px solid var(--eco-line);
+    margin-top: 14px;
+}
+
+#care .eco-note {
+    font: 400 12px/1.65 var(--eco-sans);
+    color: var(--eco-muted);
+    display: block;
+}
+
+#care .eco-module-link {
+    margin-top: 13px;
+}
+
+#care .eco-threshold label {
+    margin: 0;
+    font-weight: 600;
+}
+
+#care input[type=range] {
+    width: 100%;
+    margin: 10px 0 13px;
+    accent-color: var(--eco-accent);
+    cursor: pointer;
+}
+
+#care #trackers {
+    display: grid;
+    gap: 0;
+    margin-top: 16px;
+}
+
+#care #trackers label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 12px;
+    align-items: center;
+    padding: 10px 0;
+    margin: 0;
+    border-top: 1px solid var(--eco-line);
+    font-size: 14px;
+}
+
+#care .eco-tracker-name {
+    font-weight: 600;
+}
+
+#care #trackers input {
+    grid-column: 1 / -1;
+    margin: 3px 0;
+}
+
+#care #trackers output,
+#care #thresholdOut {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--eco-ink);
+}
+
+#care .eco-tracker-state {
+    grid-column: 1 / -1;
+    color: var(--eco-muted);
+    font-size: 11px;
+}
+
+#care [data-outside="true"] .eco-tracker-state,
+#care #alerts[data-outside="true"] {
+    color: var(--eco-accent);
+    font-weight: 700;
+}
+
+/* The interactive phone is the Companion card's visual — not a duplicate screenshot. */
+#care .eco-phone-stage {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    padding: 9px 14px;
+    background: var(--eco-warm);
+}
+
+#care #companion .phone {
+    --eco-ink: #132431;
+    --eco-bg: #fbf8f2;
+    --eco-line: #d7cfc2;
+    --eco-muted: #625e57;
+    --eco-accent: #75614c;
+    width: min(100%, 256px);
+    height: 100%;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    padding: 10px 11px 7px;
+    border: 4px solid #132431;
+    border-radius: 21px;
+    background: #fbf8f2;
+    color: #132431;
+    box-shadow: 0 8px 21px rgba(19, 36, 49, .16);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: absolute;
+    top: 9px;
+    bottom: 9px;
+    height: calc(100% - 18px);
+}
+
+#care .phone .eco-phone-brand {
+    color: #75614c;
+    font: 600 10px/1.35 var(--eco-sans);
+    letter-spacing: 2px;
+    margin: 0 0 7px;
+}
+
+#care #appTitle {
+    font-size: 23px;
+    margin: 0 0 5px;
+    flex-shrink: 0;
+}
+
+#care #appContent {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    margin-bottom: 4px;
+    scrollbar-width: thin;
+}
+
+#care .phone .appcard {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    color: #132431;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid #d7cfc2;
+    border-radius: 0;
+    padding: 5px 0;
+    margin: 0;
+    font-size: 12px;
+}
+
+#care .eco-app-label {
+    font-size: 10px;
+    color: #625e57;
+}
+
+#care .eco-app-value {
+    font-size: 12px;
+    line-height: 1.25;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#care .appnav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid #d7cfc2;
+    margin: 0;
+    padding-top: 3px;
+    flex-shrink: 0;
+}
+
+#care .appnav button {
+    margin: 0;
+    border: 1px solid transparent;
+    min-width: 0;
+    padding: 3px 0;
+    font-size: 10px;
+    min-height: 34px;
+    color: #625e57;
+}
+
+#care .appnav button[aria-pressed="true"] {
+    background: #eae3d8;
+    border-color: #d7cfc2;
+    color: #132431;
+}
+
+#care .eco-control-title {
+    font-size: clamp(22px, 2vw, 28px);
+    margin: 0 0 9px;
+}
+
+#care #settings {
+    margin: 14px 0 16px;
+}
+
+#care #settings label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 10px 0;
+    border-top: 1px solid var(--eco-line);
+    min-height: 43px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#care #settings label:last-child {
+    border-bottom: 1px solid var(--eco-line);
+}
+
+#care #settings input {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--eco-accent);
+    flex-shrink: 0;
+}
+
+#care #clear {
+    text-align: left;
+    margin: 14px 0 5px;
+    width: 100%;
+}
+
+#care #ecoClearStatus:empty {
+    display: none;
+}
+
+/* Care process walkthrough. The diagram is a schematic, not an engineering drawing. */
+#care .eco-process {
+    margin-top: clamp(48px, 6vw, 84px);
+    scroll-margin-top: 105px;
+}
+
+#care .eco-process-intro {
+    margin-bottom: 26px;
+}
+
+#care .eco-process-intro h3 {
+    font-size: clamp(34px, 4vw, 52px);
+    letter-spacing: -.035em;
+}
+
+#care .eco-process-panel {
+    border: 1px solid var(--eco-line);
+    background: var(--eco-paper);
+}
+
+#care .eco-step-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-bottom: 1px solid var(--eco-line);
+}
+
+#care .eco-step-tabs button {
+    border: 0;
+    border-right: 1px solid var(--eco-line);
+    min-height: 58px;
+    font-size: 14px;
+}
+
+#care .eco-step-tabs button:last-child {
+    border-right: 0;
+}
+
+#care .eco-step-tabs button[aria-pressed="true"] {
+    background: var(--eco-warm);
+    box-shadow: inset 0 -2px 0 var(--eco-accent);
+    font-weight: 700;
+}
+
+#care .eco-process-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+}
+
+#care .eco-mechanism {
+    background: #eae3d8;
+    color: #132431;
+    min-width: 0;
+    border-right: 1px solid var(--eco-line);
+    padding: clamp(16px, 2.5vw, 30px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#care .eco-mechanism-caption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: #75614c;
+    font-size: 11px;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+#care .eco-mechanism-visual {
+    position: relative;
+    min-height: 295px;
+    isolation: isolate;
+}
+
+#care .eco-lens-scene,
+#care .eco-charge-scene {
+    position: absolute;
+    inset: 0;
+}
+
+#care .eco-lens {
+    position: absolute;
+    left: 50%;
+    top: 19%;
+    width: 16%;
+    height: 52%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, rgba(62, 90, 103, .13), rgba(255, 255, 255, .75) 40%, rgba(145, 180, 194, .45) 75%, rgba(60, 96, 113, .19));
+    border: 2px solid #82949c;
+    border-radius: 44% 44% 42% 42% / 12% 12% 12% 12%;
+    box-shadow: inset 2px 0 6px rgba(255, 255, 255, .9), 0 12px 20px rgba(19, 36, 49, .06);
+}
+
+#care .eco-lens span {
+    position: absolute;
+    inset: 6% 25%;
+    border-left: 1px solid #fffaf2;
+    border-radius: 50%;
+}
+
+#care .eco-air-unit {
+    position: absolute;
+    width: 16%;
+    height: 17%;
+    top: 32%;
+    border: 1px solid #132431;
+    background: linear-gradient(145deg, #304f63, #132431);
+    border-radius: 6px;
+    box-shadow: 0 5px 10px rgba(19, 36, 49, .12);
+}
+
+#care .eco-air-unit::after {
+    content: "";
+    position: absolute;
+    top: 29%;
+    width: 30%;
+    height: 42%;
+    border: 1px solid #b9a48c;
+    background: #75614c;
+}
+
+#care .eco-air-left {
+    left: 3%;
+}
+
+#care .eco-air-right {
+    right: 3%;
+}
+
+#care .eco-air-left::after {
+    right: -28%;
+}
+
+#care .eco-air-right::after {
+    left: -28%;
+}
+
+#care .eco-air-stream {
+    position: absolute;
+    display: grid;
+    gap: 12px;
+    width: 22%;
+    top: 33%;
+}
+
+#care .eco-air-stream-left {
+    left: 23%;
+    transform: rotate(-11deg);
+}
+
+#care .eco-air-stream-right {
+    right: 23%;
+    transform: rotate(11deg);
+}
+
+#care .eco-air-stream i {
+    height: 1px;
+    display: block;
+    position: relative;
+    background: #7893a5;
+}
+
+#care .eco-air-stream i::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid #7893a5;
+    border-right: 1px solid #7893a5;
+    transform: rotate(45deg);
+}
+
+#care .eco-air-stream-right i::after {
+    right: auto;
+    left: 0;
+    transform: rotate(-135deg);
+}
+
+#care .eco-dust-particles,
+#care .eco-droplets {
+    position: absolute;
+    inset: 0;
+}
+
+#care .eco-dust-particles i {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #978468;
+}
+
+#care .eco-dust-particles i:nth-child(1) {
+    left: 38%;
+    top: 22%;
+}
+
+#care .eco-dust-particles i:nth-child(2) {
+    left: 36%;
+    top: 16%;
+    width: 4px;
+    height: 4px;
+}
+
+#care .eco-dust-particles i:nth-child(3) {
+    left: 40%;
+    top: 59%;
+    width: 5px;
+    height: 5px;
+}
+
+#care .eco-dust-particles i:nth-child(4) {
+    right: 37%;
+    top: 22%;
+    width: 5px;
+    height: 5px;
+}
+
+#care .eco-dust-particles i:nth-child(5) {
+    right: 35%;
+    top: 14%;
+    width: 4px;
+    height: 4px;
+}
+
+#care .eco-dust-particles i:nth-child(6) {
+    right: 39%;
+    top: 62%;
+}
+
+#care .eco-pad {
+    display: none;
+    position: absolute;
+    top: 28%;
+    width: 19%;
+    height: 35%;
+    border: 1px solid #132431;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #304f63, #132431);
+    box-shadow: 0 5px 10px rgba(19, 36, 49, .13);
+}
+
+#care .eco-pad span {
+    display: block;
+    position: absolute;
+    height: 100%;
+    width: 37%;
+    top: 0;
+    border: 1px solid #b9a48c;
+    background: repeating-linear-gradient(0deg, #d2c4af 0px, #d2c4af 3px, #e3d8c7 4px, #e3d8c7 5px);
+    border-radius: 6px;
+}
+
+#care .eco-pad-left {
+    left: 18%;
+}
+
+#care .eco-pad-right {
+    right: 18%;
+}
+
+#care .eco-pad-left span {
+    right: -27%;
+}
+
+#care .eco-pad-right span {
+    left: -27%;
+}
+
+#care .eco-pad-motion {
+    display: none;
+    position: absolute;
+    font-size: 28px;
+    color: #75614c;
+    top: 33%;
+}
+
+#care .eco-motion-left {
+    left: 11%;
+}
+
+#care .eco-motion-right {
+    right: 11%;
+}
+
+#care .eco-droplets {
+    display: none;
+}
+
+#care .eco-droplets i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #7fabb9;
+    border-radius: 60% 40% 50% 50%;
+    transform: rotate(45deg);
+}
+
+#care .eco-droplets i:nth-child(1) {
+    left: 42%;
+    top: 27%;
+}
+
+#care .eco-droplets i:nth-child(2) {
+    left: 40%;
+    top: 65%;
+    width: 5px;
+    height: 5px;
+}
+
+#care .eco-droplets i:nth-child(3) {
+    right: 42%;
+    top: 42%;
+}
+
+#care .eco-droplets i:nth-child(4) {
+    right: 40%;
+    top: 20%;
+    width: 6px;
+    height: 6px;
+}
+
+#care .eco-diagram-label {
+    position: absolute;
+    color: #544a3e;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.25;
+}
+
+#care .eco-diagram-left {
+    left: 1%;
+    width: 38%;
+    top: 76%;
+}
+
+#care .eco-diagram-right {
+    right: 1%;
+    width: 38%;
+    top: 76%;
+}
+
+#care .eco-diagram-lens {
+    left: 42%;
+    width: 16%;
+    top: 76%;
+}
+
+#care .eco-charge-scene {
+    display: none;
+}
+
+#care .eco-charge-body {
+    position: absolute;
+    top: 20%;
+    left: 15%;
+    right: 15%;
+    height: 45%;
+    border: 1px solid #132431;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #304f63, #132431);
+    box-shadow: 0 7px 16px rgba(19, 36, 49, .18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+#care .eco-charge-connectors {
+    display: flex;
+    gap: 7px;
+    padding: 14px 10px;
+    border: 1px solid #b9a48c;
+    border-radius: 4px;
+}
+
+#care .eco-charge-connectors i {
+    width: 8px;
+    height: 22px;
+    display: block;
+    background: #b9a48c;
+    border-radius: 4px;
+}
+
+#care .eco-charge-receiver {
+    color: #e2d5c5;
+    font-size: 12px;
+    text-align: center;
+}
+
+#care .eco-dry-check {
+    position: absolute;
+    top: 5%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #465d4b;
+    font-weight: 600;
+}
+
+#care .eco-dry-check span {
+    padding-right: 5px;
+}
+
+#care .eco-charge-label {
+    top: 76%;
+    left: 0;
+    right: 0;
+}
+
+#care [data-stage="clean"] :is(.eco-air-unit, .eco-air-stream, .eco-dust-particles),
+#care [data-stage="dry"] .eco-dust-particles,
+#care [data-stage="charge"] .eco-lens-scene {
+    display: none;
+}
+
+#care [data-stage="clean"] :is(.eco-pad, .eco-pad-motion),
+#care [data-stage="dry"] .eco-droplets,
+#care [data-stage="charge"] .eco-charge-scene {
+    display: block;
+}
+
+#care .eco-stage-detail {
+    padding: clamp(25px, 3.5vw, 47px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+#care .eco-stage-detail h4 {
+    font-size: clamp(26px, 3vw, 38px);
+    margin: 0 0 11px;
+}
+
+#care .eco-stage-detail>p {
+    color: var(--eco-muted);
+}
+
+#care .eco-stage-component {
+    width: 100%;
+    padding: 16px 0;
+    margin-top: 18px;
+    border-top: 1px solid var(--eco-line);
+}
+
+#care .eco-stage-component .eco-kicker {
+    margin: 0 0 6px;
+}
+
+#care .eco-stage-component>p:last-child {
+    font-size: 14px;
+}
+
+#care .eco-stage-navigation {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#care .eco-process-note {
+    color: var(--eco-muted);
+    border-top: 1px solid var(--eco-line);
+    padding: 16px 24px;
+    font-size: 12px;
+}
+
+#care .eco-process-actions {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+#care #ecoProcessStatus {
+    color: var(--eco-muted);
+    font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+    #care .eco-workspaces {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #care .eco-workspace-head {
+        min-height: 168px;
+    }
+
+    #care #companion {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #care #companion .eco-workspace-head {
+        grid-column: 1 / -1;
+        min-height: 0;
+    }
+
+    #care #companion .eco-phone-stage {
+        min-height: 350px;
+        height: 100%;
+        aspect-ratio: auto;
+        border-bottom: 0;
+        border-right: 1px solid var(--eco-line);
+    }
+
+    #care #companion .eco-module-body {
+        border-top: 1px solid var(--eco-line);
+    }
+
+    #care #companion .phone {
+        max-height: 350px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+@media (max-width: 760px) {
+    #care .eco-intro {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #care .eco-gateway,
+    #care .eco-workspaces,
+    #care .eco-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #care .eco-workspace-head {
+        min-height: 0;
+    }
+
+    #care #companion {
+        display: flex;
+        grid-column: auto;
+    }
+
+    #care #companion .eco-phone-stage {
+        aspect-ratio: 3/2;
+        min-height: 275px;
+        height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--eco-line);
+    }
+
+    #care #companion .eco-module-body {
+        border-top: 0;
+    }
+
+    #care .eco-mechanism {
+        border-right: 0;
+        border-bottom: 1px solid var(--eco-line);
+    }
+
+    #care .eco-step-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #care .eco-step-tabs button:nth-child(-n+2) {
+        border-bottom: 1px solid var(--eco-line);
+    }
+
+    #care .eco-step-tabs button:nth-child(2) {
+        border-right: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    #care .eco-actions>button {
+        flex: 1 1 100%;
+    }
+
+    #care .eco-mechanism-visual {
+        min-height: 250px;
+    }
+
+    #care .eco-diagram-label {
+        font-size: 10px;
+    }
+
+    #care .eco-charge-body {
+        gap: 8px;
+        left: 5%;
+        right: 5%;
+    }
+}
+
+#care #companion .phone {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@media (max-width:1100px) {
+    #care #companion .phone {
+        transform: translate(-50%, -50%);
+    }
+}
+
+@media(min-width:1101px) {
+    #care .eco-workspace-head {
+        min-height: 215px;
+    }
+
+    @supports (grid-template-rows: subgrid) {
+        #care .eco-workspaces {
+            grid-template-rows: auto auto 1fr;
+            row-gap: 0;
+        }
+
+        #care .eco-workspace {
+            display: grid;
+            grid-row: span 3;
+            grid-template-rows: subgrid;
+            row-gap: 0;
+        }
+
+        #care .eco-workspace-head {
+            min-height: 0;
+        }
+    }
+}
+
+/* The three product workspaces already introduce Care, Connect and Companion.
+   Retain the legacy container for alcor.js, but remove it from visual layout
+   and the accessibility tree. The detailed cards and their controls remain. */
+#care #ecosystemProducts {
+    display: none !important;
+}
+
+/* Slim Care Dock — matched open/closed imagery and dry-care walkthrough. */
+#care .eco-dock-views {
+    display: flex;
+    gap: 0;
+    margin: 0 0 14px;
+    width: 100%;
+    border: 1px solid var(--eco-line);
+}
+
+#care .eco-dock-views button {
+    flex: 1 1 50%;
+    min-width: 0;
+    border: 0;
+    border-right: 1px solid var(--eco-line);
+}
+
+#care .eco-dock-views button:last-child {
+    border-right: 0;
+}
+
+#care .eco-dock-views button[aria-pressed="true"] {
+    background: var(--eco-warm);
+    box-shadow: inset 0 -2px 0 var(--eco-accent);
+    font-weight: 700;
+}
+
+#care .eco-uv-scene {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#care .eco-uv-scene img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    max-height: 82%;
+    height: auto;
+    object-fit: contain;
+    border: 1px solid #d7cfc2;
+}
+
+#care .eco-uv-scene p {
+    font-size: 11px;
+    font-weight: 600;
+    color: #544a3e;
+    text-align: center;
+}
+
+#care [data-stage="uv"] .eco-lens-scene {
+    display: none;
+}
+
+#care [data-stage="uv"] .eco-uv-scene {
+    display: flex;
+}
+
+/* Animated original care diagrams, realistic before/after, and battery states. */
+#care [data-stage="clean"] .eco-lens-scene {
+    display: none;
+}
+
+#care .eco-clean-scene {
+    display: none;
+    width: 100%;
+    min-width: 0;
+}
+
+#care [data-stage="clean"] .eco-clean-scene {
+    display: block;
+}
+
+#care .eco-lens-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#care .eco-lens-comparison figure {
+    margin: 0;
+    min-width: 0;
+}
+
+#care .eco-lens-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.61;
+    overflow: hidden;
+    border: 1px solid #cfc3b4;
+    background: #dcc7b3;
+}
+
+#care .eco-lens-photo img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    margin: 0;
+}
+
+#care .eco-lens-photo .eco-clean-photo {
+    opacity: 1;
+}
+
+#care .eco-lens-comparison figcaption {
+    margin: 9px 0 0;
+    color: #544a3e;
+    font-weight: 600;
+    font-size: clamp(11px, 1vw, 13px);
+    text-align: center;
+    line-height: 1.4;
+}
+
+#care .eco-comparison-caption {
+    margin: 15px 0 0;
+    color: #544a3e;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 400;
+    text-align: center;
+}
+
+#care [data-stage="clean"] .eco-mechanism,
+#care [data-stage="uv"] .eco-mechanism,
+#care [data-stage="charge"] .eco-mechanism {
+    justify-content: flex-start;
+    gap: 22px;
+}
+
+#care [data-stage="clean"] .eco-mechanism-visual,
+#care [data-stage="uv"] .eco-mechanism-visual,
+#care [data-stage="charge"] .eco-mechanism-visual {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-height: 295px;
+}
+
+/* One-shot motion is activated on selection or when Play cleaning demo starts. */
+#care [data-stage="dust"][data-motion="active"] .eco-air-stream i {
+    background: linear-gradient(90deg, #7893a5 0%, #7893a5 28%, #b3deec 47%, #7893a5 66%, #7893a5 100%);
+    background-size: 220% 100%;
+    animation: eco-airflow-sweep 1.05s linear 4;
+}
+
+#care [data-stage="dust"][data-motion="active"] .eco-air-stream-right i {
+    animation-direction: reverse;
+}
+
+#care .eco-air-stream i:nth-child(2) {
+    animation-delay: 100ms;
+}
+
+#care .eco-air-stream i:nth-child(3) {
+    animation-delay: 180ms;
+}
+
+@keyframes eco-airflow-sweep {
+    from {
+        background-position: 100% 0;
+        opacity: .65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    to {
+        background-position: 0 0;
+        opacity: .65;
+    }
+}
+
+#care .eco-dust-particles i:nth-child(1) {
+    --eco-dx: -45px;
+    --eco-dy: -32px;
+    --eco-delay: .2s;
+}
+
+#care .eco-dust-particles i:nth-child(2) {
+    --eco-dx: -31px;
+    --eco-dy: -49px;
+    --eco-delay: .4s;
+}
+
+#care .eco-dust-particles i:nth-child(3) {
+    --eco-dx: -46px;
+    --eco-dy: 39px;
+    --eco-delay: .75s;
+}
+
+#care .eco-dust-particles i:nth-child(4) {
+    --eco-dx: 45px;
+    --eco-dy: -36px;
+    --eco-delay: .35s;
+}
+
+#care .eco-dust-particles i:nth-child(5) {
+    --eco-dx: 35px;
+    --eco-dy: -43px;
+    --eco-delay: .65s;
+}
+
+#care .eco-dust-particles i:nth-child(6) {
+    --eco-dx: 44px;
+    --eco-dy: 30px;
+    --eco-delay: .9s;
+}
+
+#care [data-stage="dust"][data-motion="active"] .eco-dust-particles i {
+    animation: eco-particle-removal 3s ease-in-out var(--eco-delay, 0s) both;
+}
+
+@keyframes eco-particle-removal {
+
+    0%,
+    12% {
+        transform: translate(0, 0);
+        opacity: 1;
+    }
+
+    42% {
+        transform: translate(calc(var(--eco-dx) * .25), calc(var(--eco-dy) * .45));
+        opacity: 1;
+    }
+
+    80% {
+        opacity: .65;
+    }
+
+    100% {
+        transform: translate(var(--eco-dx), var(--eco-dy));
+        opacity: 0;
+    }
+}
+
+#care [data-stage="clean"][data-motion="active"] .eco-lens-reveal .eco-clean-photo {
+    animation: eco-lens-clear 4.1s ease-in-out both;
+}
+
+@keyframes eco-lens-clear {
+
+    0%,
+    16% {
+        opacity: 0;
+    }
+
+    85%,
+    100% {
+        opacity: 1;
+    }
+}
+
+/* The optional UV-C visual is a technical cutaway, not exposed light. */
+#care .eco-uv-scene {
+    display: none;
+    position: static;
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+}
+
+#care [data-stage="uv"] .eco-uv-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-content: stretch;
+}
+
+#care .eco-uv-chamber {
+    position: relative;
+    width: 100%;
+    height: clamp(205px, 26vw, 260px);
+    overflow: hidden;
+    border: 2px solid #84725e;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 5px rgba(19, 36, 49, .035);
+    background: rgba(248, 246, 240, .3);
+}
+
+#care .eco-uv-chamber-title {
+    position: absolute;
+    top: 12px;
+    left: 7px;
+    right: 7px;
+    color: #544a3e;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#care .eco-uv-chamber .eco-lens {
+    top: 25%;
+    height: 46%;
+    width: 16%;
+}
+
+#care .eco-uv-unit {
+    position: absolute;
+    top: 37%;
+    height: 19%;
+    width: 17%;
+    border: 1px solid #132431;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #304f63, #132431);
+    box-shadow: 0 5px 10px rgba(19, 36, 49, .12);
+}
+
+#care .eco-uv-left {
+    left: 5%;
+}
+
+#care .eco-uv-right {
+    right: 5%;
+}
+
+#care .eco-uv-unit i {
+    position: absolute;
+    width: 25%;
+    height: 52%;
+    top: 24%;
+    background: #a59aba;
+    border: 1px solid #bcb3ca;
+    border-radius: 2px;
+}
+
+#care .eco-uv-left i {
+    right: -18%;
+}
+
+#care .eco-uv-right i {
+    left: -18%;
+}
+
+#care .eco-uv-rays {
+    display: grid;
+    position: absolute;
+    top: 38%;
+    width: 20%;
+    height: 22%;
+    gap: 10px;
+    align-content: center;
+}
+
+#care .eco-uv-rays-left {
+    left: 25%;
+    transform: rotate(-9deg);
+}
+
+#care .eco-uv-rays-right {
+    right: 25%;
+    transform: rotate(9deg);
+}
+
+#care .eco-uv-rays i {
+    display: block;
+    height: 1px;
+    background: linear-gradient(90deg, #9b8bb6, #716185);
+}
+
+#care .eco-uv-rays-right i {
+    background: linear-gradient(90deg, #716185, #9b8bb6);
+}
+
+#care [data-stage="uv"][data-motion="active"] .eco-uv-rays i {
+    animation: eco-uv-ray 2.6s ease-in-out both;
+}
+
+@keyframes eco-uv-ray {
+
+    0%,
+    100% {
+        opacity: .7;
+    }
+
+    45% {
+        opacity: 1;
+    }
+}
+
+#care .eco-uv-particles {
+    position: absolute;
+    inset: 0;
+}
+
+#care .eco-uv-particles i,
+#care .eco-uv-legend i {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid #867158;
+    border-radius: 50%;
+    background: #867158;
+}
+
+#care .eco-uv-particles i {
+    position: absolute;
+}
+
+#care .eco-uv-particles i:nth-child(1) {
+    left: 38%;
+    top: 27%;
+}
+
+#care .eco-uv-particles i:nth-child(2) {
+    left: 35%;
+    top: 57%;
+}
+
+#care .eco-uv-particles i:nth-child(3) {
+    left: 40%;
+    top: 65%;
+}
+
+#care .eco-uv-particles i:nth-child(4) {
+    right: 37%;
+    top: 26%;
+}
+
+#care .eco-uv-particles i:nth-child(5) {
+    right: 34%;
+    top: 58%;
+}
+
+#care .eco-uv-particles i:nth-child(6) {
+    right: 39%;
+    top: 65%;
+}
+
+#care .eco-uv-particles .eco-uv-affected,
+#care .eco-uv-legend .eco-uv-inactive {
+    background: transparent;
+    border-color: #746087;
+}
+
+#care [data-stage="uv"][data-motion="active"] .eco-uv-particles .eco-uv-affected {
+    animation: eco-uv-inactivation 3.5s ease-in-out both;
+}
+
+@keyframes eco-uv-inactivation {
+
+    0%,
+    20% {
+        background: #867158;
+        border-color: #867158;
+    }
+
+    85%,
+    100% {
+        background: transparent;
+        border-color: #746087;
+    }
+}
+
+#care .eco-uv-label {
+    position: absolute;
+    top: 79%;
+    text-align: center;
+    color: #544a3e;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#care .eco-uv-label-left {
+    left: 2%;
+    width: 30%;
+}
+
+#care .eco-uv-label-right {
+    right: 2%;
+    width: 30%;
+}
+
+#care .eco-uv-label-lens {
+    left: 40%;
+    width: 20%;
+}
+
+#care .eco-uv-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-size: 11px;
+    color: #544a3e;
+}
+
+#care .eco-uv-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#care .eco-uv-scene .eco-comparison-caption {
+    font-size: 11px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Simple empty/full battery indicators, independent of the simulated app battery. */
+#care .eco-battery-scene {
+    position: static;
+    width: 100%;
+}
+
+#care [data-stage="charge"] .eco-battery-scene {
+    display: block;
+}
+
+#care .eco-battery-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 42px);
+    align-items: center;
+}
+
+#care .eco-battery-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    text-align: center;
+}
+
+#care .eco-battery-icon {
+    position: relative;
+    width: 78%;
+    max-width: 148px;
+    height: clamp(40px, 5.1vw, 67px);
+    border: 2px solid #132431;
+    border-radius: 7px;
+    padding: 4px;
+    background: #f1eee6;
+    margin: 0 6px 13px 0;
+}
+
+#care .eco-battery-icon::after {
+    content: '';
+    position: absolute;
+    left: 100%;
+    top: 31%;
+    width: 7px;
+    height: 38%;
+    background: #132431;
+    border-radius: 0 3px 3px 0;
+}
+
+#care .eco-battery-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: #667e66;
+    transform-origin: left center;
+}
+
+#care .eco-battery-empty .eco-battery-fill {
+    width: 0;
+}
+
+#care .eco-battery-full .eco-battery-fill {
+    width: 100%;
+}
+
+#care [data-stage="charge"][data-motion="active"] .eco-battery-full .eco-battery-fill {
+    animation: eco-battery-refill 2.8s ease-out both;
+}
+
+@keyframes eco-battery-refill {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+#care .eco-battery-state strong {
+    font-size: clamp(21px, 2.8vw, 32px);
+    line-height: 1.1;
+    color: #132431;
+}
+
+#care .eco-battery-state span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #544a3e;
+}
+
+@media(max-width:480px) {
+    #care .eco-lens-comparison {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    #care .eco-uv-chamber-title {
+        font-size: 10px;
+    }
+
+    #care .eco-uv-label {
+        font-size: 10px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    #care .eco-mechanism-visual *,
+    #care .eco-mechanism-visual *::before,
+    #care .eco-mechanism-visual *::after {
+        animation: none !important;
+    }
+}
+
+/* Restore the previous opposing-pad illustration. Only the motion is new. */
+#care [data-stage="clean"] .eco-lens-scene {
+    display: block;
+}
+
+#care [data-stage="clean"] .eco-mechanism {
+    justify-content: space-between;
+    gap: 0;
+}
+
+#care [data-stage="clean"] .eco-mechanism-visual {
+    display: block;
+    flex: none;
+    min-height: 295px;
+}
+
+#care [data-stage="clean"][data-motion="active"] .eco-pad {
+    animation: eco-pad-sweep 4s cubic-bezier(.45, .05, .55, .95) both;
+}
+
+@keyframes eco-pad-sweep {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    16% {
+        transform: translateY(-26%);
+    }
+
+    43% {
+        transform: translateY(25%);
+    }
+
+    70% {
+        transform: translateY(-26%);
+    }
+
+    86% {
+        transform: translateY(24%);
+    }
+}
+
+#care [data-stage="clean"][data-motion="active"] .eco-pad-motion {
+    animation: eco-pad-cue 4s ease-in-out both;
+}
+
+@keyframes eco-pad-cue {
+
+    0%,
+    100% {
+        opacity: .75;
+    }
+
+    35%,
+    70% {
+        opacity: 1;
+    }
+}
+
+/* UV-C: the same lens/source diagram language, with a schematic
+   microbial-DNA magnification. The adjacent T bases are cross-linked
+   on the same strand; the dashed rungs are ordinary base pairing. */
+#care .eco-uv-molecular-scene {
+    gap: 9px;
+}
+
+#care .eco-uv-molecular-scene .eco-uv-chamber {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    height: clamp(165px, 18vw, 220px);
+    overflow: visible;
+}
+
+#care .eco-uv-molecular-scene .eco-lens {
+    top: 17%;
+    height: 53%;
+}
+
+#care .eco-uv-molecular-scene .eco-uv-unit {
+    top: 32%;
+    height: 22%;
+    width: 16%;
+}
+
+#care .eco-uv-molecular-scene .eco-uv-rays {
+    top: 33%;
+    height: 25%;
+}
+
+#care .eco-uv-molecular-scene .eco-uv-particles i {
+    width: 7px;
+    height: 7px;
+}
+
+#care .eco-uv-molecular-scene .eco-uv-particles i:nth-child(5) {
+    right: 40%;
+    top: 58%;
+}
+
+#care .eco-uv-magnify {
+    position: absolute;
+    right: 38.7%;
+    top: 55%;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #746087;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+#care .eco-molecule-detail {
+    border: 1px solid #cfc3b4;
+    background: rgba(249, 246, 239, .55);
+    padding: clamp(12px, 1.7vw, 20px);
+    color: #132431;
+}
+
+#care .eco-uv-scene .eco-molecule-title {
+    margin: 0 0 15px;
+    color: #544a3e;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+#care .eco-dna-compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(4px, 1vw, 13px);
+}
+
+#care .eco-dna-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+#care .eco-dna-state>span {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.35;
+    font-weight: 600;
+    color: #544a3e;
+}
+
+#care .eco-dna-arrow {
+    font-size: 22px;
+    text-align: center;
+    color: #75614c;
+}
+
+#care .eco-dna-ladder {
+    margin: 9px auto 0;
+    width: 100%;
+    max-width: 210px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+}
+
+#care .eco-dna-ladder::before,
+#care .eco-dna-ladder::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    height: 1px;
+    background: #a99c89;
+    z-index: 0;
+}
+
+#care .eco-dna-ladder::before {
+    top: 12px;
+}
+
+#care .eco-dna-ladder::after {
+    bottom: 12px;
+}
+
+#care .eco-dna-pair {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    position: relative;
+}
+
+#care .eco-dna-pair span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 24px;
+    border: 1px solid #b5a997;
+    border-radius: 3px;
+    background: #e8ded0;
+    color: #132431;
+    font: 600 11px/1 system-ui, sans-serif;
+    z-index: 1;
+}
+
+#care .eco-dna-pair:nth-child(1) span,
+#care .eco-dna-pair:nth-child(4) span {
+    background: #dae0df;
+    border-color: #9ca9ac;
+}
+
+#care .eco-dna-pair i {
+    height: 17px;
+    border-left: 1px dashed #9a9287;
+}
+
+#care .eco-dna-damaged .eco-dna-target span:first-child {
+    border-color: #746087;
+    background: #e2d9ec;
+    color: #49375e;
+}
+
+#care .eco-dna-lesion {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    top: -8px;
+    height: 12px;
+    left: 37%;
+    right: 37%;
+    border: 2px solid #746087;
+    border-bottom: 0;
+    border-radius: 5px 5px 0 0;
+    pointer-events: none;
+}
+
+#care [data-stage="uv"][data-motion="active"] .eco-dna-lesion {
+    animation: eco-dna-link 3.2s ease-in-out both;
+}
+
+#care [data-stage="uv"][data-motion="active"] .eco-dna-damaged .eco-dna-target span:first-child {
+    animation: eco-base-damage 3.2s ease-in-out both;
+}
+
+@keyframes eco-dna-link {
+
+    0%,
+    28% {
+        opacity: 0;
+        transform: scaleX(.2);
+    }
+
+    70%,
+    100% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes eco-base-damage {
+
+    0%,
+    28% {
+        background: #e8ded0;
+        border-color: #b5a997;
+        color: #132431;
+    }
+
+    70%,
+    100% {
+        background: #e2d9ec;
+        border-color: #746087;
+        color: #49375e;
+    }
+}
+
+#care .eco-uv-scene .eco-molecular-note {
+    color: #544a3e;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 12px 0 0;
+    text-align: center;
+}
+
+/* A single demo control, visible only on the dust stage. */
+#care #ecoStageComponent {
+    font-size: 14px;
+}
+
+#care #ecoUvScience {
+    margin: 9px 0 0;
+    font-size: 11px;
+    color: var(--eco-muted);
+}
+
+#care #ecoUvScience a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#care #ecoUvScience[hidden],
+#care #ecoPlayCleaning[hidden],
+#care [data-stage="clean"] #ecoPlayCleaning,
+#care [data-stage="uv"] #ecoPlayCleaning,
+#care [data-stage="charge"] #ecoPlayCleaning {
+    display: none !important;
+}
+
+#care [data-stage]:not([data-stage="dust"]) .eco-process-actions:has(#ecoProcessStatus:empty) {
+    display: none;
+}
+
+@media(max-width:400px) {
+    #care [data-stage="clean"] .eco-mechanism-visual {
+        min-height: 250px;
+    }
+
+    #care .eco-dna-compare {
+        grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr);
+        gap: 4px;
+    }
+
+    #care .eco-dna-ladder {
+        gap: 2px;
+    }
+
+    #care .eco-dna-pair span {
+        font-size: 10px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    #care .eco-mechanism-visual *,
+    #care .eco-mechanism-visual *::before,
+    #care .eco-mechanism-visual *::after {
+        animation: none !important;
+    }
+}
+
+/* Approved Care Dock artwork, UV-C stage only. */
+#care [data-stage="uv"] .eco-mechanism {
+    padding: 0;
+    gap: 0;
+}
+
+#care [data-stage="uv"] .eco-mechanism-caption {
+    display: none;
+}
+
+#care [data-stage="uv"] .eco-mechanism-visual {
+    min-height: 0;
+    align-items: center;
+}
+
+#care [data-stage="uv"] .eco-uv-approved {
+    gap: 0;
+}
+
+#care [data-stage="uv"] .eco-uv-approved img {
+    width: 100%;
+    max-height: none;
+    height: auto;
+    border: 0;
+}
+
+#care [data-stage="uv"] .eco-uv-approved p {
+    padding: 10px 14px;
+}
+
+
+/* Final Care: charging and protective storage, no cleaning walkthrough. */
+#care #charge {
+    background: var(--eco-ink);
+    color: var(--eco-bg);
+    border-color: var(--eco-ink);
+}
+
+#care #charge:disabled {
+    opacity: .62;
+    cursor: default;
+}
+
+#care .eco-battery-status {
+    margin: 18px 0 4px;
+}
+
+#care .eco-battery-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--eco-ink);
+}
+
+#care #ecoBatteryValue {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+
+#care #ecoBattery {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    margin-top: 10px;
+    border: none;
+    background: var(--eco-line);
+    border-radius: 0;
+    color: var(--eco-accent);
+}
+
+#care #ecoBattery::-webkit-progress-bar {
+    background: var(--eco-line);
+}
+
+#care #ecoBattery::-webkit-progress-value {
+    background: var(--eco-accent);
+    transition: width .15s linear;
+}
+
+#care #ecoBattery::-moz-progress-bar {
+    background: var(--eco-accent);
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #care #ecoBattery::-webkit-progress-value {
+        transition: none;
+    }
+}

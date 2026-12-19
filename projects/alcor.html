@@ -7,155 +7,1143 @@
     <title>Alcor — Optical Precision</title>
     <link rel="icon" href="../assets/images/alcor/alcor-favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="alcor.css">
-    <script defer src="alcor.js"></script>
+    <link rel="stylesheet" href="alcor-compare.css">
+    <link rel="stylesheet" href="alcor-technology.css">
+    <link rel="stylesheet" href="alcor-ecosystem.css?v=5">
+    <link rel="stylesheet" href="alcor-collections-fit.css">
+    <link rel="stylesheet" href="alcor-case-study.css">
+    <script defer src="alcor.js?v=5"></script>
+    <script defer src="alcor-studio.js?v=5"></script>
+    <script defer src="alcor-compare.js?v=3"></script>
+    <script defer src="alcor-technology.js"></script>
+    <script defer src="alcor-ecosystem.js?v=5"></script>
 </head>
 
 <body><a class="skip" href="#main">Skip to content</a>
     <header><a class="brand" href="#home">✧ ALCOR <small>OPTICAL PRECISION</small></a>
         <nav aria-label="Workspaces"><a href="#collections">Collections</a><a href="#discover">Discover</a><a
-                href="#studio">Studio</a><a href="#compare">Compare</a><a href="#technology">Technology</a><a
-                href="#companion">Companion</a><a href="#process">Case study</a></nav><button id="theme"
-            aria-pressed="false">Dark mode</button>
+                href="#studio">Studio</a><a href="#compare">Compare</a><a href="#technology">Vision Lab</a><a
+                href="#care">Ecosystem</a><a href="#process">Case study</a></nav>
+        <button id="theme" aria-pressed="false">Dark mode</button>
     </header>
-    <main id="main">
+    <main id="main" tabindex="-1">
         <section class="hero" id="home">
             <div>
                 <p class="eyebrow">ALCOR / OPTICAL PRECISION</p>
                 <h1>See beyond<br>the ordinary.</h1>
-                <p>Precision in every detail. Intelligence in every moment. Eyewear designed around you.</p><a
-                    class="cta" href="#discover">Discover your Alcor ↗</a> <a class="outline"
-                    href="#collections">Explore collections</a>
+                <p>Your vision. Intelligently adapted. Every frame, every environment, every moment.</p><a class="cta"
+                    href="#discover">Discover your Alcor ↗</a> <a class="outline" href="#collections">Explore
+                    collections</a>
             </div>
             <div class="hero-art" id="heroArt"></div>
         </section>
+        <section id="begin">
+            <p class="eyebrow">YOUR ALCOR EXPERIENCE</p>
+            <h2>Discover what suits you.</h2>
+            <div class="split entry-grid">
+                <article class="panel">
+                    <img src="alcor-products/explore-collections.webp" alt="Luxurious Alcor eyewear showroom">
+                    <h3>Explore the collections.</h3>
+                    <p>Discover distinctive frames that reflect your personal style.</p>
+                    <a class="cta" href="#collections">Browse collections</a>
+                </article>
+
+                <article class="panel">
+                    <img src="alcor-products/find-your-alcor.webp"
+                        alt="Artisan eyewear craftsmanship, materials and design tools">
+                    <h3>Find your Alcor.</h3>
+                    <p>Discover eyewear that complements your features, coloring and individuality.</p>
+                    <a class="cta" href="#discover">Find my frames</a>
+                </article>
+            </div>
+        </section>
         <section id="collections">
-            <p class="eyebrow">01 / THE ECOSYSTEM</p>
+            <p class="eyebrow">01 / THE COLLECTIONS</p>
             <h2>Designed for the way you see.</h2>
+            <p class="intro">
+                Distinctive design. Personalized vision. Seamless intelligence. Every pair of Alcor eyewear is
+                envisioned
+                to adapt to your eyes, your environment, and the way you move through the world.</p>
             <div class="cards" id="products"></div>
+            <div class="frame-heading" id="frameEdit">
+                <p class="eyebrow">THE FRAME EDIT</p>
+                <h3>Explore your frame style.</h3>
+                <p>Original AI-generated product concepts. Explore a silhouette, then personalize it in the studio.</p>
+            </div>
+            <div class="actions" id="frameFilters" aria-label="Filter frame collection"></div>
+            <div class="frame-grid">
+                <article class="frame-card"><img src="alcor-products/frame-1.webp" alt="Slim Oval eyewear in Espresso"
+                        loading="lazy">
+                    <div>
+                        <p class="eyebrow">001 / Espresso</p>
+                        <h3>Slim Oval</h3>
+                        <p>Acetate · Clear lens concept</p><button class="frame-select" data-frame="Slim Oval"
+                            data-finish="#49332b" data-material="Acetate">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/frame-2.webp"
+                        alt="Soft Square eyewear in Champagne" loading="lazy">
+                    <div>
+                        <p class="eyebrow">002 / Champagne</p>
+                        <h3>Soft Square</h3>
+                        <p>Acetate · Clear lens concept</p><button class="frame-select" data-frame="Soft Square"
+                            data-finish="#dfccb3" data-material="Acetate">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/frame-3.webp" alt="Slim Rectangle eyewear in Noir"
+                        loading="lazy">
+                    <div>
+                        <p class="eyebrow">003 / Noir</p>
+                        <h3>Slim Rectangle</h3>
+                        <p>Acetate · Clear lens concept</p><button class="frame-select" data-frame="Slim Rectangle"
+                            data-finish="#242424" data-material="Acetate">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/frame-4.webp"
+                        alt="Sculpted Cat Eye eyewear in Tortoiseshell" loading="lazy">
+                    <div>
+                        <p class="eyebrow">004 / Tortoiseshell</p>
+                        <h3>Sculpted Cat Eye</h3>
+                        <p>Acetate · Clear lens concept</p><button class="frame-select" data-frame="Sculpted Cat Eye"
+                            data-finish="#80502e" data-material="Acetate">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/frame-5.webp"
+                        alt="Geometric Titanium eyewear in Brushed Gold" loading="lazy">
+                    <div>
+                        <p class="eyebrow">005 / Brushed Gold</p>
+                        <h3>Geometric Titanium</h3>
+                        <p>Titanium · Clear lens concept</p><button class="frame-select" data-frame="Geometric Titanium"
+                            data-finish="#bca27a" data-material="Titanium">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/frame-6.webp"
+                        alt="Oversized Soft Square eyewear in Smoked Taupe" loading="lazy">
+                    <div>
+                        <p class="eyebrow">006 / Smoked Taupe</p>
+                        <h3>Oversized Soft Square</h3>
+                        <p>Acetate · Clear lens concept</p><button class="frame-select"
+                            data-frame="Oversized Soft Square" data-finish="#77716c" data-material="Acetate">Customize
+                            frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/frame-7.webp"
+                        alt="Architectural Rimless eyewear in Titanium" loading="lazy">
+                    <div>
+                        <p class="eyebrow">007 / Titanium</p>
+                        <h3>Architectural Rimless</h3>
+                        <p>Titanium · Clear lens concept</p><button class="frame-select"
+                            data-frame="Architectural Rimless" data-finish="#a8bac9" data-material="Titanium">Customize
+                            frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/frame-8.webp"
+                        alt="Modern Aviator eyewear in Brushed Gold" loading="lazy">
+                    <div>
+                        <p class="eyebrow">008 / Brushed Gold</p>
+                        <h3>Modern Aviator</h3>
+                        <p>Titanium · Clear lens concept</p><button class="frame-select" data-frame="Modern Aviator"
+                            data-finish="#bca27a" data-material="Titanium">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/frame-9.webp"
+                        alt="Contemporary Panto eyewear in Golden Honey" loading="lazy">
+                    <div>
+                        <p class="eyebrow">009 / Golden Honey</p>
+                        <h3>Contemporary Panto</h3>
+                        <p>Acetate · Clear lens concept</p><button class="frame-select" data-frame="Contemporary Panto"
+                            data-finish="#b7854d" data-material="Acetate">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/frame-10.webp" alt="Crown Panto eyewear in Olive"
+                        loading="lazy">
+                    <div>
+                        <p class="eyebrow">010 / Olive</p>
+                        <h3>Crown Panto</h3>
+                        <p>Acetate · Clear lens concept</p><button class="frame-select" data-frame="Crown Panto"
+                            data-finish="#747b50" data-material="Acetate">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/performance-terrain.webp"
+                        alt="Terrain performance eyewear" loading="lazy">
+                    <div>
+                        <p class="eyebrow">011 / Golden Honey / Forest Green</p>
+                        <h3>Terrain</h3>
+                        <p>Everyday outdoor · Tinted lens concept</p><button class="frame-select" data-frame="Terrain"
+                            data-finish="#80502e" data-material="Acetate" data-lens="Tinted">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/performance-aero.webp"
+                        alt="Aero performance eyewear" loading="lazy">
+                    <div>
+                        <p class="eyebrow">012 / Cobalt / Electric Blue</p>
+                        <h3>Aero</h3>
+                        <p>Running & cycling · Tinted lens concept</p><button class="frame-select" data-frame="Aero"
+                            data-finish="#24558a" data-material="Mixed material" data-lens="Tinted">Customize frame
+                            ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/performance-velocity.webp"
+                        alt="Velocity performance eyewear" loading="lazy">
+                    <div>
+                        <p class="eyebrow">013 / Noir / Sunset Gold</p>
+                        <h3>Velocity</h3>
+                        <p>High-intensity sports · Tinted lens concept</p><button class="frame-select"
+                            data-frame="Velocity" data-finish="#242424" data-material="Mixed material"
+                            data-lens="Tinted">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/performance-alpine.webp"
+                        alt="Alpine performance eyewear" loading="lazy">
+                    <div>
+                        <p class="eyebrow">014 / Noir / Alpine Mirror</p>
+                        <h3>Alpine</h3>
+                        <p>Snowboarding & skiing · Tinted lens concept</p><button class="frame-select"
+                            data-frame="Alpine" data-finish="#242424" data-material="Mixed material"
+                            data-lens="Tinted">Customize frame ↗</button>
+                    </div>
+                </article>
+                <article class="frame-card"><img src="alcor-products/performance-aqua.webp"
+                        alt="Aqua performance eyewear" loading="lazy">
+                    <div>
+                        <p class="eyebrow">015 / Noir / Ocean Teal</p>
+                        <h3>Aqua</h3>
+                        <p>Swimming · Tinted lens concept</p><button class="frame-select" data-frame="Aqua"
+                            data-finish="#242424" data-material="Mixed material" data-lens="Tinted">Customize frame
+                            ↗</button>
+                    </div>
+                </article>
+            </div>
         </section>
         <section id="discover">
-            <p class="eyebrow">02 / PERSONAL DISCOVERY</p>
-            <h2>Find your perspective.</h2>
-            <div class="split">
-                <form id="discovery" class="panel">
-                    <div id="questions"></div><button class="cta" type="submit">Find my eyewear</button>
-                </form>
-                <div class="panel" id="recommendation" aria-live="polite">Choose your preferences to discover a
-                    personalized collection.</div>
+            <p class="eyebrow">02 / THE PRIVATE CONSULTATION</p>
+            <div class="consult-intro">
+                <div>
+                    <p class="eyebrow">AN EXPERIENCE UNIQUELY YOURS</p>
+                    <h2>The art of finding your Alcor.</h2>
+                    <p>Every detail expresses something about you. Explore the proportions, colors and design
+                        sensibilities that make your eyewear feel truly personal.</p><button class="cta"
+                        id="beginConsult" type="button">Begin your consultation →</button>
+                    <p class="consult-note">Four thoughtful chapters · At your own pace</p>
+                </div>
+                <img src="alcor-products/find-your-alcor.webp" alt="Artisan materials and tools for crafting eyewear"
+                    loading="lazy">
             </div>
+            <form id="discovery" class="panel consultation" hidden>
+                <div id="discoveryProgress"></div>
+                <div id="questions"></div>
+                <div class="actions consult-actions"><button type="button" id="prevQuestion">Previous
+                        chapter</button><button type="button" id="nextQuestion">Continue your discovery
+                        →</button><button class="cta" type="submit">Reveal my personal edit →</button></div>
+            </form>
+            <div id="recommendation" class="consult-results" aria-live="polite" hidden></div>
         </section>
-        <section id="studio">
-            <p class="eyebrow">03 / DESIGN STUDIO</p>
-            <h2>Make it yours.</h2>
-            <div class="split">
-                <div class="panel">
-                    <div id="studioControls"></div><label>Frame width (mm)<input id="width" type="range" min="120"
-                            max="155" value="138"><output id="widthOut">138 mm</output></label><label>Frame finish
-                        <input id="color" type="color" value="#b9a48c"></label>
-                    <div class="actions"><button id="save">Save configuration</button><button id="export">Download
-                            configuration</button><button id="reset">Reset</button></div>
+        <section id="studio" class="bespoke">
+            <div class="atelier-layout">
+                <div class="atelier-gallery">
+                    <div class="atelier-photo-row">
+                        <div id="atelierThumbs" class="atelier-thumbs" role="group" aria-label="Product viewing angles">
+                        </div>
+                        <div id="framePreview" class="atelier-photo"></div>
+                    </div>
+                    <div class="actions atelier-views" role="group" aria-label="Studio views"><button
+                            id="productView">Product view</button><button id="frontView">Front concept</button><button
+                            id="sideView">Side concept</button><button id="rotate">Detail view</button><button
+                            id="tryon" aria-pressed="false">Fitting mirror</button><button id="atelierCompare">Compare
+                            creations</button></div>
+                    <p id="atelierNotice" role="status"></p>
+                    <div id="atelierExtra" hidden></div>
+                    <div class="atelier-tabs actions" role="group" aria-label="Preview libraries"><button
+                            data-library="personal">Your Personal Palette</button><button data-library="finishes">All
+                            Finishes</button><button data-library="all">All Colors</button><button
+                            data-library="materials">Material Library</button><button
+                            data-library="hardware">Hardware</button><button data-library="lenses">Lens
+                            Appearance</button><button data-library="lensmaterials">Lens Materials</button></div>
+                    <p id="paletteNote">Explore signature finishes or discover your seasonal palette.</p>
+                    <div id="atelierLibrary" class="atelier-library"></div>
+                    <div id="finishes" hidden></div>
+                </div>
+                <div class="atelier-controls">
+                    <p class="eyebrow">THE BESPOKE ATELIER / 03</p>
+                    <h2>Make it yours.</h2>
+                    <p>Personalize an Alcor design. Refine the details, explore new expressions and create a frame that
+                        is distinctly yours.</p>
+                    <hr>
+                    <h3 id="atelierName">Crown Panto</h3>
+                    <p id="atelierCollection" class="eyebrow"></p>
+                    <p id="specs"></p>
+                    <div id="studioControls" role="group" aria-label="Choose a frame"></div>
+                    <details open>
+                        <summary>Frame color</summary>
+                        <div id="atelierColors" class="actions"></div><label>Custom color<input id="color" type="color"
+                                value="#747b50"></label>
+                    </details>
+                    <details id="frameMaterialPanel">
+                        <summary>Material</summary>
+                        <div id="frameMaterialSlot"></div>
+                    </details>
+                    <details>
+                        <summary>Finish</summary><label>Surface<select id="atelierFinish">
+                                <option>Original finish</option>
+                                <option>Polished</option>
+                                <option>Matte</option>
+                                <option>Satin</option>
+                                <option>Brushed</option>
+                            </select></label>
+                    </details>
+                    <details>
+                        <summary>Hardware</summary><label>Hardware<select id="atelierHardware">
+                                <option>Original hardware</option>
+                                <option>Soft Bronze</option>
+                                <option>Silver</option>
+                                <option>Champagne Gold</option>
+                                <option>Rose Gold</option>
+                                <option>Midnight</option>
+                            </select></label>
+                    </details>
+                    <details>
+                        <summary>Lens material &amp; appearance</summary><label>Lens material<select id="lensMaterial">
+                                <option>Standard optical resin</option>
+                                <option>Polycarbonate</option>
+                                <option>Trivex</option>
+                                <option>High-index</option>
+                            </select></label>
+                        <div class="lens-profile" id="lensProfile"><strong>Explore lens
+                                profiles</strong><label>Illustrative prescription type<select id="lensProfileType">
+                                    <option value="minus">Near-sighted correction (minus)</option>
+                                    <option value="plus">Far-sighted correction (plus)</option>
+                                </select></label><svg id="lensProfileDiagram" viewBox="0 0 260 120" role="img"
+                                aria-label="Illustrative lens cross section">
+                                <path id="lensProfileShape" fill="#b8cbd3" fill-opacity=".55" stroke="#526c79"
+                                    stroke-width="2" />
+                                <path d="M130 10V110" stroke="currentColor" stroke-dasharray="3 5" opacity=".35" />
+                            </svg>
+                            <p id="lensProfileDescription" aria-live="polite"></p><small>Conceptual cross-section only.
+                                Not to scale; no prescription calculation or fitting recommendation.</small>
+                        </div><label>Lens appearance<select id="lensLook">
+                                <option>Original</option>
+                                <option>Clear</option>
+                                <option>Smoke</option>
+                                <option>Warm Honey</option>
+                                <option>Forest</option>
+                                <option>Gradient</option>
+                                <option>Mirrored</option>
+                                <option>Photochromic (outdoor)</option>
+                            </select></label><label>Tint intensity<input id="tint" type="range" min="0" max="100"
+                                value="40"></label><small>Clear retains the original image; existing mirrored
+                            reflections cannot be removed. Photochromic is an outdoor simulation. Lens material is a
+                            specification, not a reliable visible difference. Thickness depends on prescription and lens
+                            design. Appearance and photochromic effects are illustrative; Original restores the source
+                            lens appearance. Clear cannot remove reflections baked into a mirrored source image.</small>
+                    </details>
+                    <details>
+                        <summary>Proportions</summary><label>Concept frame width (mm)<input id="width" type="range"
+                                min="120" max="155" value="138"><output id="widthOut">138 mm</output></label><label>Lens
+                            width (mm)<input id="lensWidth" type="range" min="45" max="60" value="50"><output
+                                id="lensWidthOut">50 mm</output></label><label>Bridge width (mm)<input id="bridgeWidth"
+                                type="range" min="16" max="25" value="20"><output id="bridgeWidthOut">20
+                                mm</output></label><label>Temple length (mm)<input id="templeLength" type="range"
+                                min="125" max="155" value="145"><output id="templeLengthOut">145
+                                mm</output></label><label>Name your creation<input id="atelierTitle" maxlength="60"
+                                placeholder="My bespoke edition"></label>
+                    </details>
+                    <details id="inscriptionPanel">
+                        <summary>Personal Signature</summary>
+                        <h3>Carry what matters.</h3>
+                        <p>Words that inspire you. People you hold dear. Moments you never want to forget.</p>
+                        <label>Inspiration<select id="inscriptionPreset">
+                                <option value="">Write your own</option>
+                                <option value="Abound in hope|Romans 15:13">Hope · Romans 15:13</option>
+                                <option value="Fear not, for I am with you|Isaiah 41:10">Reassurance · Isaiah 41:10
+                                </option>
+                                <option value="Be strong and courageous|Joshua 1:9">Courage · Joshua 1:9</option>
+                                <option value="A future and a hope|Jeremiah 29:11">Purpose · Jeremiah 29:11</option>
+                                <option value="The Lord is my shepherd|Psalm 23">Peace · Psalm 23</option>
+                                <option value="J ♡ M|06.14.2024">Love &amp; a meaningful date</option>
+                            </select></label><label>Left temple<input id="inscriptionLeft" maxlength="40"
+                                placeholder="Abound in hope" aria-describedby="countLeft"><small id="countLeft">0 /
+                                40</small></label><label>Right temple<input id="inscriptionRight" maxlength="40"
+                                placeholder="Romans 15:13" aria-describedby="countRight"><small id="countRight">0 /
+                                40</small></label><button type="button" id="clearSignature">Clear both
+                            inscriptions</button>
+                        <p><small>Optional. Your words stay in this browser when saved locally. Certificate inclusion is
+                                off by default.</small></p>
+                        <div id="signatureSymbols" class="actions" aria-label="Inscription symbols"></div>
+                        <label>Lettering<select id="inscriptionFont">
+                                <option>Classic serif</option>
+                                <option>Contemporary</option>
+                                <option>Handwritten</option>
+                            </select></label><label>Engraving finish<select id="inscriptionInk">
+                                <option>Soft Bronze</option>
+                                <option>Gold</option>
+                                <option>Silver</option>
+                                <option>Tone-on-tone</option>
+                            </select></label><label><input type="checkbox" id="includeInscription"> Include private
+                            inscription in certificate</label>
+                        <div class="engrave-demo"><small>Left temple · lettering sample</small>
+                            <div id="engraveLeft"></div><small>Right temple · lettering sample</small>
+                            <div id="engraveRight"></div>
+                        </div><small>Inscription previews are conceptual renderings, not verified inner-temple
+                            photographs.</small>
+                    </details>
+                    <div class="actions studio-primary-actions"><button class="cta" id="save">Save My
+                            Creation</button><button id="export">Design Certificate</button></div>
+                    <div class="actions studio-secondary-actions"><button id="restoreSaved">Restore saved
+                            creation</button><button id="reset">Restore original</button></div>
                     <p id="studioStatus" role="status"></p>
                 </div>
-                <div class="panel preview">
-                    <div class="actions"><button id="tryon" aria-pressed="false">Illustrative try-on</button><button
-                            id="rotate">Change view</button></div>
-                    <div id="framePreview"></div>
-                    <p id="specs"></p><small>Illustrative rendering; not a measurement or optical fitting.</small>
+            </div>
+        </section>
+        <!-- Alcor Compare: independent, scoped consultation workspace. -->
+        <section id="compare" aria-labelledby="ac-title">
+            <div class="ac-intro">
+                <div>
+                    <p class="ac-eyebrow">04 / Your comparative consultation</p>
+                    <h2 id="ac-title">The art of choosing.</h2>
+                </div>
+                <p>Discover how each frame complements your features, expresses your style, and makes the everyday feel
+                    distinctly yours.</p>
+            </div>
+            <p id="ac-init-status" class="ac-init-status" role="status">Loading Compare. If the controls do not appear,
+                confirm that alcor-compare.js is in your projects folder and refresh.</p>
+            <div class="ac-pref">
+                <div>
+                    <h3>What would you like to highlight?</h3>
+                    <p>Personalize your insight. Explore the features you love.</p>
+                </div>
+                <div class="ac-chips" id="ac-features" role="group" aria-label="Features to highlight"></div>
+            </div>
+            <div id="ac-profile" class="ac-profile" hidden></div>
+            <div class="ac-saved-panel" aria-labelledby="ac-favorite-summary">
+                <div class="ac-saved-heading">
+                    <div>
+                        <h3 id="ac-favorite-summary" tabindex="-1">Your saved selections</h3>
+                        <p class="ac-muted">Your Bespoke creations and favorite frames, ready to compare. Saved on this
+                            browser.</p>
+                    </div><button type="button" id="ac-compare-saved" disabled>Compare selected</button>
+                </div>
+                <div id="ac-favorites" class="ac-saved-grid"></div>
+                <button type="button" id="ac-more-saved" hidden>Show more saved selections</button>
+            </div>
+            <div class="ac-gallery-heading">
+                <h3>Your selected frames</h3>
+                <div id="ac-views" class="ac-views" role="group" aria-label="Synchronized photography views"></div>
+            </div>
+            <div class="ac-gallery-actions">
+                <p class="ac-muted">Compare two or three original frames or your own Studio creations.</p>
+                <div class="ac-actions">
+                    <button type="button" id="ac-add" disabled>+ Add a third frame</button>
+                    <button type="button" id="ac-creations" disabled>Compare Studio creations</button>
+                    <button type="button" id="ac-reset" disabled>Reset comparison</button>
+                </div>
+            </div>
+            <p id="ac-status" class="ac-status" role="status" aria-live="polite"></p>
+            <div class="ac-gallery ac-grid" id="ac-gallery">
+                <article class="ac-card">
+                    <div class="ac-image"><img src="alcor-products/frame-10.webp" alt="Crown Panto in Olive"></div>
+                    <div class="ac-card-body">
+                        <h4>Crown Panto</h4>
+                        <p class="ac-muted">Olive · Acetate</p>
+                    </div>
+                </article>
+                <article class="ac-card">
+                    <div class="ac-image"><img src="alcor-products/frame-5.webp"
+                            alt="Geometric Titanium in Brushed Gold"></div>
+                    <div class="ac-card-body">
+                        <h4>Geometric Titanium</h4>
+                        <p class="ac-muted">Brushed Gold · Titanium</p>
+                    </div>
+                </article>
+            </div>
+            <p id="ac-view-note" class="ac-note"></p>
+            <div class="ac-section">
+                <div class="ac-section-heading">
+                    <h3>Facial harmony &amp; feature emphasis</h3>
+                    <p>Understand how each silhouette can direct attention. Your preferences, your interpretation.</p>
+                </div>
+                <div id="ac-harmony" class="ac-grid"></div>
+                <p class="ac-note">Styling guidance is interpretive, not a measurement of beauty or a guarantee of fit.
+                    Actual effects depend on the wearer and frame placement.</p>
+            </div>
+            <div class="ac-section">
+                <div class="ac-section-heading">
+                    <h3>Consider the details.</h3>
+                    <p>Explore differences in visual character, color, material and intended use.</p>
+                </div>
+                <div class="ac-table-tools"><label><input type="checkbox" id="ac-differences" disabled> Show only
+                        differences</label></div>
+                <div id="ac-details" class="ac-table-wrap" tabindex="0" role="region"
+                    aria-label="Frame design comparison"></div>
+            </div>
+            <div class="ac-conclusion">
+                <div>
+                    <p class="ac-eyebrow">Your Alcor design insight</p>
+                    <h3 id="ac-insight-title">Two expressions of you.</h3>
+                </div>
+                <div>
+                    <div id="ac-personal-insight"></div>
+                    <p class="ac-philosophy">We provide the insight. You define your style.</p>
                 </div>
             </div>
         </section>
-        <section id="compare">
-            <p class="eyebrow">04 / COMPARE</p>
-            <h2>Clarity in every choice.</h2>
-            <div class="panel">
-                <div class="split" id="compareControls"></div>
-                <div id="comparison" class="scroll"></div>
+        <section id="technology" aria-labelledby="technology-title">
+            <div class="tech-intro">
+                <p class="eyebrow tech-eyebrow">05 / INTELLIGENT TECHNOLOGY</p>
+                <h2 id="technology-title">See the world differently.</h2>
             </div>
-        </section>
-        <section id="technology">
-            <p class="eyebrow">05 / INTELLIGENT TECHNOLOGY</p>
-            <h2>Technology that feels natural.</h2>
-            <div class="split">
-                <article class="panel">
-                    <h3>Intelligence / display simulator</h3><label>Experience mode<select
-                            id="mode"></select></label><label>Display brightness<input id="brightness" type="range"
-                            min="20" max="100" value="85"></label>
-                    <div class="hud" id="hud" aria-live="polite"></div><small>Simulated display. Driving mode suppresses
-                        visual overlays.</small>
-                </article>
-                <article class="panel">
-                    <h3>Adaptive / optical concept</h3><label>Environment<select id="environment">
-                            <option>Indoor</option>
-                            <option>Outdoor</option>
-                            <option>Low light</option>
-                            <option>Screen work</option>
-                        </select></label><label>Vision task<select id="vision">
-                            <option>Distance</option>
-                            <option>Near</option>
-                            <option>Intermediate</option>
-                        </select></label>
-                    <div id="adaptive" class="optical"></div>
-                    <p id="adaptiveText"></p><small>Research concept only; no prescription is calculated or
-                        changed.</small>
-                </article>
-                <article class="panel">
-                    <h3>Care / cleaning dock</h3>
-                    <div id="dock" class="dock">✧<span>Ready</span></div>
-                    <div class="actions"><button id="clean">Simulate cleaning</button><button id="charge">Simulate
-                            charging</button></div>
-                    <p id="careStatus" role="status">No cycle running.</p><small>Spray-free mechanism requires lens
-                        coating and abrasion testing.</small>
-                </article>
-                <article class="panel">
-                    <h3>Connect / belongings</h3><label>Alert distance (simulated meters)<input id="threshold"
-                            type="range" min="5" max="50" value="15"><output id="thresholdOut">15 m</output></label>
-                    <div id="trackers"></div>
-                    <p id="alerts" role="status"></p>
-                </article>
-            </div>
-        </section>
-        <section id="companion">
-            <p class="eyebrow">06 / COMPANION</p>
-            <h2>Your world, connected.</h2>
-            <div class="split">
-                <div class="phone">
-                    <p class="eyebrow">✧ ALCOR</p>
-                    <h3 id="appTitle">Overview</h3>
-                    <div id="appContent"></div>
-                    <div class="appnav" id="appNav"></div>
-                </div>
-                <div class="panel">
-                    <h3>Control your experience</h3>
-                    <div id="settings"></div><button id="clear">Clear saved local preferences</button>
-                    <p>All data stays in this browser. No camera, location, account or device connection is requested.
-                    </p>
+
+            <div class="tech-platform">
+                <p class="tech-kicker">Standard across every eyewear collection</p>
+                <h3>One intelligent vision platform.</h3>
+                <div class="tech-feature-grid">
+                    <article class="tech-feature">
+                        <h4>Adaptive focus</h4>
+                        <p>Explore how a future optical system might respond to the different viewing distances in your
+                            day.</p>
+                    </article>
+                    <article class="tech-feature">
+                        <h4>Intelligent shade</h4>
+                        <p>Explore tint that could adapt as you move between interior spaces and brighter environments.
+                        </p>
+                    </article>
+                    <article class="tech-feature">
+                        <h4>Night clarity</h4>
+                        <p>Low-light contrast and glare management research, with clarity rather than distraction as the
+                            goal.</p>
+                    </article>
+                    <article class="tech-feature">
+                        <h4>Spatial navigation</h4>
+                        <p>Explore how simple, path-aligned directions and distance information might support a journey.
+                        </p>
+                    </article>
+                    <article class="tech-feature">
+                        <h4>Smart display</h4>
+                        <p>Consider the information you might want at a glance, from the time to contextual reminders.
+                        </p>
+                    </article>
+                    <article class="tech-feature">
+                        <h4>Digital comfort</h4>
+                        <p>Explore light-filtering and screen-viewing preferences as part of a considered daily routine.
+                        </p>
+                    </article>
                 </div>
             </div>
+
+            <div class="tech-lab">
+                <div class="tech-section-heading">
+                    <h3>The Vision Lab.</h3>
+                    <p>Experience the concepts yourself. Adjust the conditions and observe how the simulated system
+                        responds.</p>
+                </div>
+                <article class="tech-experience tech-optical-experience" aria-labelledby="tech-optical-title">
+                    <div class="tech-experience-heading">
+                        <div>
+                            <p class="tech-kicker">Optical experience</p>
+                            <h4 id="tech-optical-title">Light, intelligently considered.</h4>
+                        </div>
+                        <p>Explore a conceptual response to changing light and different viewing distances.</p>
+                    </div>
+                    <div class="tech-workspace tech-optical-workspace">
+                        <div class="tech-preview">
+                            <div class="tech-optical-stage">
+                                <div class="tech-lenses">
+                                    <figure class="tech-lens-study">
+                                        <figcaption>Clear reference</figcaption>
+                                        <div class="tech-lens-photo">
+                                            <img class="tech-scene-image"
+                                                src="alcor-technology-assets/optical-outdoor.webp"
+                                                alt="Outdoor courtyard with flowers, stone seating and a distant hillside"
+                                                width="627" height="627" loading="lazy">
+                                            <img class="tech-frame-layer"
+                                                src="alcor-technology-assets/optical-courtyard.png" alt=""
+                                                aria-hidden="true" width="495" height="493" loading="lazy">
+                                            <span class="tech-focus-target" aria-hidden="true"></span>
+                                        </div>
+                                    </figure>
+                                    <figure class="tech-lens-study">
+                                        <figcaption>Simulated adaptive tint</figcaption>
+                                        <div class="tech-lens-photo">
+                                            <img class="tech-scene-image"
+                                                src="alcor-technology-assets/optical-outdoor.webp"
+                                                alt="The same outdoor courtyard with adjustable simulated lens tint"
+                                                width="627" height="627" loading="lazy">
+                                            <div id="adaptive" class="optical" aria-hidden="true"></div>
+                                            <img class="tech-frame-layer"
+                                                src="alcor-technology-assets/optical-courtyard.png" alt=""
+                                                aria-hidden="true" width="495" height="493" loading="lazy">
+                                            <span class="tech-focus-target" aria-hidden="true"></span>
+                                        </div>
+                                    </figure>
+                                </div>
+                                <div class="tech-optical-live">
+                                    <p id="adaptiveText" aria-live="polite">60% simulated tint · Outdoor · Distance
+                                        focus concept</p>
+                                    <div class="tech-focus-readout">
+                                        <span class="tech-focus-key" aria-hidden="true"></span>
+                                        <p id="techFocusReadout" aria-live="polite">Distance viewing target · Distant
+                                            hillside</p>
+                                    </div>
+                                    <p class="tech-preview-note">Both previews share the same scene and frame. The focus
+                                        marker identifies a viewing distance; the tint slider changes only the adaptive
+                                        lens.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tech-controls">
+                            <h5>Personalize the environment</h5>
+                            <label for="environment">Environment</label>
+                            <select id="environment">
+                                <option>Indoor</option>
+                                <option selected>Outdoor</option>
+                                <option>Low light</option>
+                                <option>Screen work</option>
+                            </select>
+                            <p class="tech-environment-hint">Each scene starts with a sample brightness you can adjust.
+                            </p>
+                            <label for="vision">Vision task</label>
+                            <select id="vision">
+                                <option>Distance</option>
+                                <option>Near</option>
+                                <option>Intermediate</option>
+                            </select>
+                            <div class="tech-range-label">
+                                <label for="ambient">Ambient brightness</label>
+                                <output id="techAmbientValue" for="ambient">80%</output>
+                            </div>
+                            <input id="ambient" type="range" min="0" max="100" value="80">
+                            <div class="tech-range-scale" aria-hidden="true"><span>Dim</span><span>Bright</span></div>
+                            <button id="calibrate" class="tech-primary" type="button">Simulate vision
+                                calibration</button>
+                            <p id="calibrationStatus" class="tech-status" role="status">Calibration not started.</p>
+                        </div>
+                    </div>
+                    <p class="tech-disclaimer">Illustrative tint and viewing-distance markers only. No prescription,
+                        visual acuity, or actual light transmission is measured or simulated.</p>
+                </article>
+
+                <article class="tech-experience tech-contextual-experience" aria-labelledby="tech-navigation-title">
+                    <div class="tech-experience-heading">
+                        <div>
+                            <p class="tech-kicker">Contextual experience</p>
+                            <h4 id="tech-navigation-title">Clarity along the way.</h4>
+                        </div>
+                        <p>Explore how a considered display might bring the right information into view, without taking
+                            over your surroundings.</p>
+                    </div>
+                    <div class="tech-workspace tech-context-workspace">
+                        <div class="tech-preview">
+                            <div class="tech-navigation-stage">
+                                <div class="tech-preview-top">
+                                    <span>Spatial display</span>
+                                    <span>Stationary simulation</span>
+                                </div>
+                                <div id="techContextPreview" class="tech-context-preview" hidden>
+                                    <div class="tech-context-photo">
+                                        <img id="techContextImage" src="alcor-technology-assets/context-city-night.webp"
+                                            alt="Nighttime pedestrian courtyard with stone buildings and trees"
+                                            width="768" height="512" loading="lazy">
+                                        <div id="techContextOverlay" class="tech-context-overlay" aria-hidden="true"
+                                            hidden>
+                                            <div id="techContextCard" class="tech-context-card">
+                                                <div id="techContextArrow" class="tech-context-arrow"
+                                                    data-direction="Right">↱</div>
+                                                <div class="tech-context-card-content">
+                                                    <span id="techContextMode"
+                                                        class="tech-context-mode">Navigation</span>
+                                                    <strong id="techContextPrimary" class="tech-context-primary">Turn
+                                                        right · 150 ft</strong>
+                                                    <span id="techContextSecondary" class="tech-context-secondary">0.63
+                                                        mi remaining · 13 min</span>
+                                                </div>
+                                            </div>
+                                            <span id="techContextClock" class="tech-context-clock">8:42 PM</span>
+                                            <svg id="techContextGuide" class="tech-context-guide" viewBox="0 0 768 512"
+                                                preserveAspectRatio="none" aria-hidden="true" hidden>
+                                                <path id="techContextPathHalo" class="tech-context-route-halo"
+                                                    d="M384 494 C384 438 378 397 378 361 Q378 340 411 332 L476 323" />
+                                                <path id="techContextPathLine" class="tech-context-route-line"
+                                                    d="M384 494 C384 438 378 397 378 361 Q378 340 411 332 L476 323" />
+                                                <path id="techContextArrowOutline"
+                                                    class="tech-context-route-arrow-outline"
+                                                    d="M451 310 L476 323 L455 343" />
+                                                <path id="techContextArrowHead" class="tech-context-route-arrow-head"
+                                                    d="M451 310 L476 323 L455 343" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="tech-context-readout">
+                                        <p id="techContextReadout" aria-live="polite">Turn right · 150 ft</p>
+                                        <p id="techContextDetail">City walking · Nighttime · 0.63 mi remaining · 13 min
+                                            (sample)</p>
+                                    </div>
+                                </div>
+                                <div class="hud" id="hud" aria-live="polite"></div>
+                            </div>
+                            <p class="tech-preview-note">The continuous guide is an illustrative display cue, not a
+                                mapped route or instruction for real-world travel.</p>
+                        </div>
+                        <div class="tech-controls">
+                            <h5>Personalize the experience</h5>
+                            <div class="tech-context-field">
+                                <label for="travel">Activity</label>
+                                <p class="tech-context-help">What are you doing?</p>
+                                <select id="travel">
+                                    <option value="Walking">City walking</option>
+                                    <option value="Outdoor">Outdoor trail</option>
+                                    <option value="Running">Running</option>
+                                    <option value="Cycling research">Cycling</option>
+                                    <option value="Driving research">Driving</option>
+                                </select>
+                            </div>
+
+                            <div id="techContextLightingFallback">
+                                <label for="scene">Lighting</label>
+                                <select id="scene">
+                                    <option>Daylight</option>
+                                    <option selected>Nighttime</option>
+                                </select>
+                            </div>
+                            <fieldset id="techContextLightingChoices" class="tech-context-choices" hidden>
+                                <legend>Lighting</legend>
+                                <p class="tech-context-help">What are the conditions?</p>
+                                <div class="tech-context-choice-grid">
+                                    <label class="tech-context-choice"><input type="radio" name="techContextLighting"
+                                            value="Daylight"><span>Daylight</span></label>
+                                    <label class="tech-context-choice"><input type="radio" name="techContextLighting"
+                                            value="Nighttime" checked><span>Nighttime</span></label>
+                                </div>
+                            </fieldset>
+
+                            <div id="techContextModeFallback">
+                                <label for="mode">Display preference</label>
+                                <select id="mode"></select>
+                            </div>
+                            <fieldset id="techContextDisplayChoices"
+                                class="tech-context-choices tech-context-display-choices" hidden>
+                                <legend>Display preference</legend>
+                                <p class="tech-context-help">What would you like to see?</p>
+                                <div class="tech-context-choice-grid">
+                                    <label class="tech-context-choice"><input type="radio" name="techContextDisplay"
+                                            value="Navigation"
+                                            checked><span>Navigation</span><small>Directions</small></label>
+                                    <label class="tech-context-choice"><input type="radio" name="techContextDisplay"
+                                            value="Focus"><span>Focus</span><small>Time only</small></label>
+                                    <label class="tech-context-choice"><input type="radio" name="techContextDisplay"
+                                            value="Quiet"><span>Quiet</span><small>Display off</small></label>
+                                </div>
+                                <p id="techContextDrivingMessage" class="tech-context-help tech-context-driving-message"
+                                    hidden>Driving navigation is an illustrative, stationary preview only.</p>
+                            </fieldset>
+
+                            <div id="techContextBrightnessBlock">
+                                <div class="tech-range-label">
+                                    <label for="brightness">Display brightness</label>
+                                    <output id="techBrightnessValue" for="brightness">85%</output>
+                                </div>
+                                <input id="brightness" type="range" min="20" max="100" value="85">
+                                <div class="tech-range-scale" aria-hidden="true"><span>Subtle</span><span>Bright</span>
+                                </div>
+                            </div>
+                            <div id="navigationControls" class="tech-context-route-controls">
+                                <h6>Route demonstration</h6>
+                                <p id="techContextControlHint">Navigation mode · stationary route simulation.</p>
+                                <label for="turn">Next maneuver</label>
+                                <select id="turn">
+                                    <option>Right</option>
+                                    <option>Left</option>
+                                    <option>Straight</option>
+                                </select>
+                                <div class="tech-range-label">
+                                    <label for="distance">Distance to turn</label>
+                                    <output id="techDistanceValue" for="distance">150 ft</output>
+                                </div>
+                                <input id="distance" type="range" min="25" max="500" step="25" value="150">
+                                <div class="tech-range-scale" aria-hidden="true"><span>25 ft</span><span>500 ft</span>
+                                </div>
+                                <div class="tech-actions">
+                                    <button id="advance" class="tech-primary" type="button">Advance demo</button>
+                                    <button id="wrongTurn" type="button">Simulate wrong turn</button>
+                                </div>
+                                <p id="routeStatus" class="tech-status" role="status"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="tech-disclaimer">Stationary simulation, not live navigation. The driving overlay is a
+                        concept visualization only. No camera, location or route data is collected.</p>
+                </article>
+            </div>
         </section>
-        <section id="process">
+        <section id="care" aria-labelledby="eco-title">
+            <p class="eyebrow eco-eyebrow">06 / THE CONNECTED ECOSYSTEM</p>
+            <div class="eco-intro">
+                <h2 id="eco-title">Beyond the frame.</h2>
+                <p>Thoughtfully connected experiences that extend the possibilities of your eyewear.</p>
+            </div>
+            <div class="cards eco-gateway" id="ecosystemProducts"></div>
+            <div class="eco-workspaces">
+                <article class="eco-workspace" id="eco-care" aria-labelledby="eco-care-title">
+                    <div class="eco-workspace-head">
+                        <p class="eco-kicker">Storage &amp; charging</p>
+                        <h3 id="eco-care-title">Care.</h3>
+                        <p>A refined home for your eyewear. Store, protect and recharge your frames for whatever comes
+                            next.</p>
+                    </div>
+                    <img id="ecoDockImage" class="eco-product-image" src="alcor-ecosystem-assets/care-dock.webp"
+                        alt="Slim midnight-blue Alcor Care Dock with fine bronze trim, open to reveal eyewear resting inside"
+                        loading="lazy" width="971" height="647">
+                    <div class="eco-module-body">
+                        <div id="ecoDockViews" class="eco-dock-views" role="group" aria-label="Care Dock product views">
+                            <button type="button" data-dock-view="open" aria-pressed="true">Open</button>
+                            <button type="button" data-dock-view="closed" aria-pressed="false">Closed</button>
+                        </div>
+                        <div id="dock" class="eco-dock"><strong>Dock status</strong><span>Ready</span></div>
+                        <div class="eco-battery-status">
+                            <div class="eco-battery-summary"><span>Eyewear battery</span><output
+                                    id="ecoBatteryValue">86%</output></div>
+                            <progress id="ecoBattery" max="100" value="86"
+                                aria-label="Simulated eyewear battery"></progress>
+                        </div>
+                        <div class="eco-actions">
+                            <button id="charge" type="button">Simulate charging</button>
+                        </div>
+                        <p id="careStatus" class="eco-status" role="status">Ready to recharge.</p>
+                        <p class="eco-note">Charging and battery status are simulated. The dock is a product concept,
+                            not a validated physical device.</p>
+                    </div>
+                </article>
+                <article class="eco-workspace" id="eco-connect" aria-labelledby="eco-connect-title">
+                    <div class="eco-workspace-head">
+                        <p class="eco-kicker">Belongings &amp; proximity</p>
+                        <h3 id="eco-connect-title">Connect.</h3>
+                        <p>Explore how discreet trackers could help you stay aware of the essentials you carry.</p>
+                    </div>
+                    <img class="eco-product-image" src="alcor-ecosystem-assets/connect-trackers.webp"
+                        alt="Concept render of matching midnight-blue and bronze proximity trackers for keys, wallets and bags"
+                        loading="lazy" width="1536" height="1024">
+                    <div class="eco-module-body">
+                        <div class="eco-threshold">
+                            <label for="threshold">Alert distance</label><output id="thresholdOut" for="threshold">15
+                                m</output>
+                        </div>
+                        <input id="threshold" type="range" min="5" max="50" value="15"
+                            aria-describedby="eco-tracker-help">
+                        <p id="eco-tracker-help" class="eco-note">Adjust each simulated distance to explore when a
+                            left-behind alert appears.</p>
+                        <div id="trackers"></div>
+                        <p id="alerts" class="eco-status" role="status"></p>
+                    </div>
+                </article>
+                <article class="eco-workspace" id="companion" aria-labelledby="eco-companion-title">
+                    <div class="eco-workspace-head">
+                        <p class="eco-kicker">Personalize your experience</p>
+                        <h3 id="eco-companion-title">Console.</h3>
+                        <p>A quieter way to view your eyewear, belongings and preferences together.</p>
+                    </div>
+                    <div class="eco-phone-stage">
+                        <div class="phone" aria-label="Interactive Console app simulation">
+                            <p class="eco-phone-brand">✧ ALCOR</p>
+                            <h4 id="appTitle">Overview</h4>
+                            <div id="appContent" tabindex="0" aria-label="Console preview details"></div>
+                            <div class="appnav" id="appNav" role="group" aria-label="Console app sections"></div>
+                        </div>
+                    </div>
+                    <div class="eco-module-body">
+                        <h4 class="eco-control-title">Control your experience.</h4>
+                        <p class="eco-note">Explore sample preferences and see how your choices appear in the Console
+                            preview.</p>
+                        <div id="settings"></div>
+                        <p class="eco-note">All data stays in this browser. No camera, location, account or device
+                            connection is requested.</p>
+                        <button id="clear" type="button">Clear saved frame &amp; theme preferences</button>
+                        <p id="ecoClearStatus" class="eco-note" role="status"></p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="process" aria-labelledby="case-title">
             <p class="eyebrow">07 / DESIGN CASE STUDY</p>
-            <h2>From vision to experience.</h2>
-            <div class="cards">
-                <article class="panel">
-                    <h3>Problem</h3>
-                    <p>Eyewear discovery can overwhelm people with choices while connected devices add complexity.</p>
-                </article>
-                <article class="panel">
-                    <h3>Approach</h3>
-                    <p>Explainable recommendations, inclusive customization, transparent comparisons and context-aware
-                        controls.</p>
-                </article>
-                <article class="panel">
-                    <h3>Validation plan</h3>
-                    <p>Test discovery completion, recommendation comprehension, keyboard access, fit guidance and
-                        notification preferences. No user research outcomes are claimed.</p>
-                </article>
-                <article class="panel">
-                    <h3>Engineering boundaries</h3>
-                    <p>Adaptive prescriptions, low-light enhancement, protective goggles, cleaning hardware and vehicle
-                        integration require specialist engineering and safety validation. Vehicle camera integration is
-                        future research, not a driving aid.</p>
-                </article>
+            <div class="cs-title-row">
+                <h2 id="case-title">From vision to experience.</h2>
+                <p>A speculative eyewear ecosystem exploring how personal expression, optical precision and intelligent
+                    technology can coexist in one considered experience.</p>
+            </div>
+
+            <div class="cs-overview">
+                <div class="cs-overview-copy">
+                    <h3>Designing for informed choice.</h3>
+                </div>
+                <dl class="cs-project-facts">
+                    <div>
+                        <dt>Role</dt>
+                        <dd>Independent product &amp; UX/UI designer</dd>
+                    </div>
+                    <div>
+                        <dt>Scope</dt>
+                        <dd>Strategy, identity, interaction &amp; front-end development</dd>
+                    </div>
+                    <div>
+                        <dt>Deliverable</dt>
+                        <dd>Responsive interactive web prototype</dd>
+                    </div>
+                    <div>
+                        <dt>Status</dt>
+                        <dd>Speculative concept · not manufactured</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="cs-chapter" id="case-challenge">
+                <div class="cs-chapter-heading">
+                    <h3>The challenge.</h3>
+                    <p>Eyewear is both a functional object and an expression of identity. Shopping experiences often
+                        ask people to consider fit, aesthetics, optical needs and technology at the same time.</p>
+                </div>
+                <div class="cs-question">
+                    <p class="cs-label">Design question</p>
+                    <h4>How might we help people understand what works for them, explore their options with confidence,
+                        and choose eyewear that feels distinctly their own?</h4>
+                    <p>The challenge and audiences are design hypotheses to investigate, rather than findings from user
+                        interviews.</p>
+                </div>
+                <h4 class="cs-subhead">Different wearers. Different priorities.</h4>
+                <div class="cs-audience-grid">
+                    <article>
+                        <h5>Everyday wearers</h5>
+                        <p>Versatility, personal style and a straightforward way to explore frames.</p>
+                    </article>
+                    <article>
+                        <h5>Professionals</h5>
+                        <p>Considered proportions, understated expression and daily comfort.</p>
+                    </article>
+                    <article>
+                        <h5>Active explorers</h5>
+                        <p>Activity-specific eyewear and contextual information that supports a journey.</p>
+                    </article>
+                    <article>
+                        <h5>Technology-curious wearers</h5>
+                        <p>Understandable features and the ability to choose which information appears.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cs-chapter" id="case-decisions">
+                <div class="cs-chapter-heading">
+                    <h3>Three guiding design decisions.</h3>
+                    <p>Rather than prescribing a single correct choice, the experience explains possibilities and makes
+                        it easy to explore alternatives.</p>
+                </div>
+                <div class="cs-decisions">
+                    <article>
+                        <div class="cs-decision-title">
+                            <h4>Recommend, never dictate.</h4><a href="#discover">Explore Discover <span
+                                    aria-hidden="true">↗</span></a>
+                        </div>
+                        <div>
+                            <p>Face shape, seasonal color, aesthetic preferences and lifestyle help generate a personal
+                                edit.
+                                Recommendations explain their rationale; every suggestion remains optional.</p>
+                            <p class="cs-why"><strong>Why it matters:</strong> A starting point can reduce decision
+                                fatigue without treating
+                                style as a fixed set of rules.</p>
+                        </div>
+                    </article>
+                    <article>
+                        <div class="cs-decision-title">
+                            <h4>Make trade-offs visible.</h4><a href="#compare">Explore Compare <span
+                                    aria-hidden="true">↗</span></a>
+                        </div>
+                        <div>
+                            <p>Side-by-side comparison explains how different silhouettes may emphasize features and
+                                expression.
+                                Frame materials, color and intended use provide context, not a beauty score.</p>
+                            <p class="cs-why"><strong>Why it matters:</strong> The wearer can weigh qualities they value
+                                instead of being
+                                assigned a winner.</p>
+                        </div>
+                    </article>
+                    <article>
+                        <div class="cs-decision-title">
+                            <h4>Keep technology at the wearer's discretion.</h4><a href="#technology">Explore Vision Lab
+                                <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <div>
+                            <p>Each collection shares the proposed intelligent vision platform. The contextual
+                                experience
+                                separates Navigation, Focus and Quiet rather than requiring every feature to be visible
+                                at once.</p>
+                            <p class="cs-why"><strong>Why it matters:</strong> Personal style and connected preferences
+                                can be selected
+                                independently, keeping the experience more considered.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="cs-chapter" id="case-journey">
+                <div class="cs-chapter-heading">
+                    <h3>One connected experience.</h3>
+                    <p>The information architecture supports independent entry. A wearer can explore collections before
+                        starting a consultation, return to a saved creation, or skip directly to technology.</p>
+                </div>
+                <ol class="cs-journey" aria-label="Example journey through the Alcor prototype">
+                    <li><a href="#collections"><span class="cs-phase">Collections</span><span>Explore the silhouettes
+                                and their intended uses.</span><span class="cs-arrow" aria-hidden="true">↗</span></a>
+                    </li>
+                    <li><a href="#discover"><span class="cs-phase">Discover</span><span>Identify styling preferences and
+                                understand the suggestions.</span><span class="cs-arrow" aria-hidden="true">↗</span></a>
+                    </li>
+                    <li><a href="#studio"><span class="cs-phase">Bespoke</span><span>Experiment with colors, materials,
+                                lenses and details.</span><span class="cs-arrow" aria-hidden="true">↗</span></a></li>
+                    <li><a href="#compare"><span class="cs-phase">Compare</span><span>See the differences and choose
+                                what feels right.</span><span class="cs-arrow" aria-hidden="true">↗</span></a></li>
+                    <li><a href="#technology"><span class="cs-phase">Vision Lab</span><span>Explore contextual display
+                                and optical concepts.</span><span class="cs-arrow" aria-hidden="true">↗</span></a></li>
+                    <li><a href="#care"><span class="cs-phase">Ecosystem</span><span>Explore charging, proximity alerts
+                                and preferences.</span><span class="cs-arrow" aria-hidden="true">↗</span></a></li>
+                </ol>
+                <p class="cs-caption">An example path, not a required sequence. Saved Studio configurations create a
+                    return path to customization and comparison.</p>
+            </div>
+
+            <div class="cs-chapter" id="case-identity">
+                <div class="cs-chapter-heading">
+                    <h3>Crafting the visual language.</h3>
+                    <p>Alcor pairs a precise optical identity with the warmth of an atelier. The interface combines
+                        editorial typography, generous spacing, fine borders and realistic concept photography.</p>
+                </div>
+                <div class="cs-identity">
+                    <div class="cs-identity-copy">
+                        <div class="cs-brand-mark" aria-label="Alcor four-point star brand emblem"><span
+                                aria-hidden="true">✧</span><span>ALCOR<small>OPTICAL PRECISION</small></span></div>
+                        <p>The four-point star suggests direction and clarity. Midnight creates a sense of precision;
+                            porcelain gives the interface room to breathe; soft bronze brings quiet warmth and
+                            refinement.</p>
+                        <ul class="cs-palette" aria-label="Core Alcor brand palette">
+                            <li><span class="cs-swatch cs-midnight"
+                                    aria-hidden="true"></span><strong>Midnight</strong><span>#132431</span></li>
+                            <li><span class="cs-swatch cs-porcelain"
+                                    aria-hidden="true"></span><strong>Porcelain</strong><span>#F4F1EA</span></li>
+                            <li><span class="cs-swatch cs-bronze" aria-hidden="true"></span><strong>Soft
+                                    Bronze</strong><span>#B9A48C</span></li>
+                        </ul>
+                    </div>
+                    <figure class="cs-photo">
+                        <img src="alcor-products/frame-5.webp"
+                            alt="Gold geometric titanium eyewear with the Alcor star emblem on the temple"
+                            loading="lazy">
+                        <figcaption>Warm, repeated product photography places the emphasis on silhouette, material and
+                            signature detailing.</figcaption>
+                    </figure>
+                </div>
+                <div class="cs-evolution">
+                    <h4>From simple vectors to realistic product concepts.</h4>
+                    <div class="cs-evolution-grid">
+                        <div>
+                            <h5>Initial exploration</h5>
+                            <p>Vector silhouettes established the range, proportions and editability of
+                                the product configurator.</p>
+                        </div>
+                        <div>
+                            <h5>Refining the experience</h5>
+                            <p>Guided discovery and visual comparisons shifted the experience from browsing
+                                a catalog to understanding choices.</p>
+                        </div>
+                        <div>
+                            <h5>Current prototype</h5>
+                            <p>AI-generated product photography and color studies create a more realistic
+                                presentation, while interactive previews retain customizable concept controls.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cs-chapter" id="case-product">
+                <div class="cs-chapter-heading">
+                    <h3>Beyond the shopping experience.</h3>
+                    <p>Four eyewear collections — Signature, Atelier, Forma and Performance — express different
+                        aesthetic and activity needs. A shared proposed technology platform extends the experience.</p>
+                </div>
+                <div class="cs-product-grid">
+                    <article>
+                        <img src="alcor-technology-assets/context-city-night.webp"
+                            alt="Evening urban street used in the stationary navigation simulation" loading="lazy">
+                        <div>
+                            <h4>Intelligent technology</h4>
+                            <p>Vision Lab explores optical adaptation, changing environments and tasks, and a contextual
+                                display.
+                                The stationary navigation scenes use path-aligned direction cues, distance and time.</p>
+                            <a href="#technology">Explore Vision Lab <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="alcor-ecosystem-assets/care-dock.webp"
+                            alt="Midnight-blue conceptual charging case with eyewear resting inside" loading="lazy">
+                        <div>
+                            <h4>A connected ecosystem</h4>
+                            <p>Care represents storage and simulated charging; Connect explores proximity alerts;
+                                Console brings device status and preferences into one interface.</p>
+                            <a href="#care">Explore Care, Connect &amp; Console <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </article>
+                </div>
+                <p class="cs-caption">These interactive experiences communicate proposed workflows. They do not validate
+                    live GPS, optical adaptation, charging
+                    hardware, proximity tracking or real-world display alignment.</p>
+            </div>
+
+            <div class="cs-chapter" id="case-validation">
+                <div class="cs-chapter-heading">
+                    <h3>What the prototype demonstrates.</h3>
+                    <p>The result is a cohesive, interactive front-end concept. The next step is determining how
+                        effectively it serves people in real use.</p>
+                </div>
+                <div class="cs-validation-grid">
+                    <article>
+                        <h4>What is implemented</h4>
+                        <ul>
+                            <li>Guided discovery, editable Studio configurations and side-by-side comparison.</li>
+                            <li>Stationary optical and contextual simulations, charging states and sample proximity
+                                alerts.</li>
+                            <li>Responsive HTML, CSS and JavaScript with locally stored preferences, descriptive image
+                                alternatives,
+                                keyboard focus and reduced-motion support.</li>
+                        </ul>
+                    </article>
+                    <article>
+                        <h4>What needs validation</h4>
+                        <ul>
+                            <li>Usability tasks: find a frame, customize and compare, interpret a direction cue, and
+                                adjust an alert.</li>
+                            <li>Measure task completion, errors, comprehension and confidence. Test mobile, keyboard,
+                                screen readers,
+                                contrast, zoom, touch targets and cognitive load.</li>
+                            <li>Review optical, charging, activity-specific protection and AR feasibility with qualified
+                                specialists.</li>
+                        </ul>
+                    </article>
+                </div>
+                <p class="cs-caption">No participant findings or measured outcomes are claimed. The prototype does not
+                    request camera, location
+                    or connected-device access. Prescription and protective eyewear decisions require qualified
+                    professional advice.</p>
+            </div>
+
+            <div class="cs-reflection">
+                <div>
+                    <p class="cs-label">Reflection &amp; next steps</p>
+                    <h3>Clarity over complexity.</h3>
+                </div>
+                <div>
+                    <p>The central trade-off is realism versus flexible interaction. Photographic concepts help
+                        communicate
+                        the product's appeal, while simulations make the experience exploratory rather than static.</p>
+                    <p>My next priorities are usability research, accessibility testing and specialist engineering
+                        review.
+                        The goal remains the same: give the wearer meaningful information, and leave the choice with
+                        them.</p>
+                    <a href="#collections" class="cs-return">Return to the collections <span
+                            aria-hidden="true">↗</span></a>
+                </div>
             </div>
         </section>
     </main>

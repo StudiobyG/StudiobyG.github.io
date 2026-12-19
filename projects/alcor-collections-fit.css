@@ -1,0 +1,13 @@
+/* Collections only. Use the extended-background composition while retaining
+   the original image src for Studio, Compare, and their existing masks.
+   The new photo is composed at the original contain-scale (approximately 86%
+   of card width), rather than enlarging/cropping the original photograph. */
+#collections img[src$="/performance-alpine.webp"] {
+    content: url("alcor-products/performance-alpine-background.webp");
+    content: url("alcor-products/performance-alpine-background.webp") / "Alpine ski goggles with a mirrored mountain-reflective lens and gold strap emblem";
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.6;
+    object-fit: cover;
+    object-position: center center;
+}

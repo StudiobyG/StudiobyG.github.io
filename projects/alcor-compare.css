@@ -1,0 +1,872 @@
+@font-face {
+    font-family: "Alcor Compare Display";
+    src: url("alcor-compare-fonts/playfair-regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap
+}
+
+@font-face {
+    font-family: "Alcor Compare Display";
+    src: url("alcor-compare-fonts/playfair-italic.ttf") format("truetype");
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap
+}
+
+@font-face {
+    font-family: "Alcor Compare Sans";
+    src: url("alcor-compare-fonts/dm-sans-regular.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap
+}
+
+@font-face {
+    font-family: "Alcor Compare Sans";
+    src: url("alcor-compare-fonts/dm-sans-bold.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap
+}
+
+/* Alcor Compare — scoped to the Compare section; no existing Studio overrides. */
+#compare {
+    --ac-bg: #f4f1ea;
+    --ac-paper: #fbf8f2;
+    --ac-ink: #132431;
+    --ac-muted: #625e57;
+    --ac-line: #d7cfc2;
+    --ac-accent: #75614c;
+    --ac-warm: #eae3d8;
+    --ac-serif: "Alcor Compare Display", Georgia, serif;
+    --ac-sans: "Alcor Compare Sans", Arial, sans-serif;
+    color: var(--ac-ink);
+    background: var(--ac-bg);
+    font-family: var(--ac-sans);
+    padding: clamp(46px, 6vw, 84px) 5%;
+    max-width: 1440px;
+    scroll-margin-top: 86px;
+}
+
+body.dark #compare {
+    --ac-bg: #132431;
+    --ac-paper: #203746;
+    --ac-ink: #f4f1ea;
+    --ac-muted: #ddd5c9;
+    --ac-line: #5a6b73;
+    --ac-accent: #d9c4a9;
+    --ac-warm: #263d49
+}
+
+#compare * {
+    box-sizing: border-box
+}
+
+#compare h2,
+#compare h3,
+#compare h4 {
+    color: var(--ac-ink);
+    font-family: var(--ac-serif);
+    font-weight: 400;
+    letter-spacing: -.022em;
+    line-height: 1.15;
+    margin: 0
+}
+
+#compare p {
+    margin: 0;
+    line-height: 1.6
+}
+
+#compare .ac-eyebrow {
+    font: bold 11px/1.5 var(--ac-sans);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ac-accent);
+    margin-bottom: 13px
+}
+
+#compare .ac-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 35px;
+    margin-bottom: 38px
+}
+
+#compare #ac-title {
+    font-size: clamp(42px, 5vw, 76px);
+    letter-spacing: -.045em
+}
+
+#compare .ac-intro>p {
+    max-width: 380px;
+    margin-left: auto;
+    font-size: 16px;
+    color: var(--ac-muted)
+}
+
+#compare .ac-pref {
+    background: var(--ac-warm);
+    border: 1px solid var(--ac-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 24px 26px;
+    margin-bottom: 28px
+}
+
+#compare .ac-pref h3 {
+    font-size: 24px;
+    margin-bottom: 5px
+}
+
+#compare .ac-pref p,
+#compare .ac-muted {
+    color: var(--ac-muted);
+    font-size: 13px
+}
+
+#compare .ac-chips,
+#compare .ac-views,
+#compare .ac-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center
+}
+
+#compare button {
+    font-family: var(--ac-sans);
+    font-size: 13px;
+    letter-spacing: 0;
+    line-height: 1.2;
+    min-height: 44px;
+    border-radius: 2px;
+    color: var(--ac-ink);
+    background: transparent;
+    border: 1px solid var(--ac-line);
+    padding: 10px 13px;
+    cursor: pointer;
+    white-space: normal
+}
+
+#compare button:hover {
+    border-color: var(--ac-accent);
+    background: var(--ac-warm)
+}
+
+#compare button:disabled {
+    opacity: .55;
+    cursor: not-allowed
+}
+
+#compare :is(button, select, a, summary, input):focus-visible {
+    outline: 2px solid var(--ac-accent);
+    outline-offset: 4px
+}
+
+#compare .ac-chip {
+    border-radius: 99px;
+    border-color: var(--ac-accent)
+}
+
+#compare .ac-chip[aria-pressed=true] {
+    background: var(--ac-ink);
+    border-color: var(--ac-ink);
+    color: var(--ac-bg)
+}
+
+#compare .ac-chip[aria-pressed=true]::before {
+    content: '✓';
+    margin-right: 7px
+}
+
+#compare .ac-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--ac-line);
+    padding: 0 0 16px;
+    margin: 0 0 24px;
+    color: var(--ac-muted);
+    font-size: 13px
+}
+
+#compare .ac-profile[hidden] {
+    display: none
+}
+
+#compare .ac-profile strong {
+    color: var(--ac-ink)
+}
+
+#compare .ac-profile a {
+    margin-left: auto;
+    text-underline-offset: 4px
+}
+
+#compare .ac-gallery-heading,
+#compare .ac-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 15px
+}
+
+#compare .ac-gallery-heading h3 {
+    font-size: 28px
+}
+
+#compare .ac-view {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 8px 12px;
+    min-height: 44px;
+    color: var(--ac-muted)
+}
+
+#compare .ac-view[aria-pressed=true] {
+    color: var(--ac-ink);
+    border-bottom-color: var(--ac-accent);
+    background: transparent
+}
+
+#compare .ac-gallery-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px
+}
+
+#compare .ac-gallery-actions button {
+    border-color: var(--ac-line)
+}
+
+#compare .ac-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--ac-count, 2), minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch
+}
+
+#compare .ac-card,
+#compare .ac-harmony-card {
+    border: 1px solid var(--ac-line);
+    background: var(--ac-paper);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: none
+}
+
+#compare .ac-image {
+    position: relative;
+    background: #e2d5c5;
+    aspect-ratio: 1.61;
+    overflow: hidden;
+    display: grid;
+    place-items: center
+}
+
+#compare .ac-image img,
+#compare .ac-image canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0
+}
+
+#compare .ac-image .ac-image-state {
+    background: var(--ac-paper);
+    color: var(--ac-ink);
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    border: 1px solid var(--ac-line)
+}
+
+#compare .ac-image .ac-image-state[hidden] {
+    display: none
+}
+
+#compare .ac-card-body {
+    padding: 22px 24px 23px;
+    display: flex;
+    flex-direction: column;
+    flex: 1
+}
+
+#compare .ac-frame-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start
+}
+
+#compare .ac-frame-top h4 {
+    font-size: clamp(24px, 2.6vw, 36px);
+    overflow-wrap: anywhere
+}
+
+#compare .ac-frame-sub {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+    color: var(--ac-muted);
+    font-size: 13px;
+    flex-wrap: wrap
+}
+
+#compare .ac-swatch {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    border-radius: 50%;
+    border: 1px solid var(--ac-accent)
+}
+
+#compare .ac-fav {
+    border-radius: 50%;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    font: 24px/1 Georgia, serif;
+    letter-spacing: 0
+}
+
+#compare .ac-fav[aria-pressed=true] {
+    background: var(--ac-ink);
+    color: var(--ac-bg);
+    border-color: var(--ac-ink)
+}
+
+#compare .ac-character {
+    color: var(--ac-accent);
+    font: italic 20px/1.4 var(--ac-serif);
+    margin-bottom: 8px
+}
+
+#compare .ac-description {
+    font-size: 14px;
+    color: var(--ac-muted);
+    margin-bottom: 16px;
+    flex: 1
+}
+
+#compare .ac-card-controls {
+    border-top: 1px solid var(--ac-line);
+    padding-top: 15px;
+    margin-top: 3px;
+    display: grid;
+    gap: 10px
+}
+
+#compare .ac-card-controls label {
+    margin: 0;
+    font-size: 12px;
+    color: var(--ac-muted);
+    display: grid;
+    gap: 5px
+}
+
+#compare .ac-card-controls select {
+    width: 100%;
+    min-width: 0;
+    background: var(--ac-bg);
+    color: var(--ac-ink);
+    border: 1px solid var(--ac-line);
+    border-radius: 2px;
+    padding: 10px;
+    min-height: 44px;
+    font: 14px var(--ac-sans)
+}
+
+#compare .ac-card-controls .ac-actions {
+    gap: 8px
+}
+
+#compare .ac-note {
+    font-size: 12px;
+    color: var(--ac-muted);
+    margin-top: 13px;
+    line-height: 1.55
+}
+
+#compare .ac-section {
+    margin-top: 56px
+}
+
+#compare .ac-section-heading h3 {
+    font-size: clamp(29px, 3vw, 37px)
+}
+
+#compare .ac-section-heading p {
+    font-size: 13px;
+    color: var(--ac-muted);
+    max-width: 415px
+}
+
+#compare .ac-harmony-card {
+    padding: 24px
+}
+
+#compare .ac-harmony-card h4 {
+    font-size: 24px;
+    margin-bottom: 12px
+}
+
+#compare .ac-feature-row {
+    display: grid;
+    grid-template-columns: minmax(82px, 100px) minmax(0, 1fr);
+    gap: 15px;
+    border-top: 1px solid var(--ac-line);
+    padding: 13px 0;
+    align-items: start
+}
+
+#compare .ac-feature-row:last-child {
+    padding-bottom: 0
+}
+
+#compare .ac-feature-row strong {
+    font-size: 12px;
+    color: var(--ac-accent);
+    line-height: 1.5
+}
+
+#compare .ac-feature-row p {
+    font-size: 14px;
+    color: var(--ac-ink);
+    line-height: 1.5
+}
+
+#compare .ac-table-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin: 8px 0 14px
+}
+
+#compare .ac-table-tools label {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    color: var(--ac-muted);
+    font-size: 13px;
+    margin: 0;
+    cursor: pointer
+}
+
+#compare input[type=checkbox] {
+    accent-color: var(--ac-accent);
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0
+}
+
+#compare .ac-table-wrap {
+    overflow-x: auto;
+    max-width: 100%
+}
+
+#compare table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    min-width: 550px;
+    color: var(--ac-ink);
+    margin: 0
+}
+
+#compare table th,
+#compare table td {
+    border: 0;
+    border-bottom: 1px solid var(--ac-line);
+    vertical-align: top;
+    text-align: left;
+    padding: 15px 13px;
+    font: 14px/1.5 var(--ac-sans);
+    overflow-wrap: anywhere
+}
+
+#compare table th[scope=row] {
+    font-size: 12px;
+    color: var(--ac-accent);
+    font-weight: 400
+}
+
+#compare table th:first-child {
+    width: 145px;
+    padding-left: 0
+}
+
+#compare table thead th {
+    font: 18px/1.3 var(--ac-serif);
+    border-top: 1px solid var(--ac-line);
+    border-bottom-color: var(--ac-accent)
+}
+
+#compare table thead th:first-child {
+    font: 13px/1.5 var(--ac-sans)
+}
+
+#compare .ac-conclusion {
+    margin-top: 48px;
+    background: #132431;
+    color: #f4f1ea;
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 40px;
+    align-items: center
+}
+
+body.dark #compare .ac-conclusion {
+    background: #203746;
+    border: 1px solid var(--ac-line)
+}
+
+#compare .ac-conclusion h3 {
+    font-size: clamp(29px, 3.3vw, 41px);
+    color: #f4f1ea
+}
+
+#compare .ac-conclusion .ac-eyebrow {
+    color: #d9c4a9
+}
+
+#compare .ac-conclusion p {
+    color: #e2d5c5;
+    font-size: 14px;
+    margin-bottom: 12px
+}
+
+#compare .ac-conclusion .ac-philosophy {
+    font: italic 20px/1.4 var(--ac-serif);
+    color: #f4f1ea;
+    margin-top: 14px;
+    margin-bottom: 0
+}
+
+#compare .ac-favorites {
+    margin-top: 26px;
+    border: 1px solid var(--ac-line);
+    padding: 16px 22px;
+    color: var(--ac-ink)
+}
+
+#compare .ac-favorites summary {
+    cursor: pointer;
+    min-height: 30px;
+    font-family: var(--ac-serif);
+    font-size: 20px
+}
+
+#compare .ac-favorites-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px
+}
+
+#compare .ac-favorite-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px solid var(--ac-line)
+}
+
+#compare .ac-status {
+    font-size: 13px;
+    color: var(--ac-accent);
+    margin-top: 14px;
+    min-height: 1.5em
+}
+
+@media(max-width:1080px) {
+    #compare .ac-grid {
+        gap: 16px
+    }
+
+    #compare .ac-card-body,
+    #compare .ac-harmony-card {
+        padding: 18px
+    }
+
+    #compare .ac-feature-row {
+        grid-template-columns: 1fr;
+        gap: 5px
+    }
+
+    #compare .ac-frame-top h4 {
+        font-size: 27px
+    }
+}
+
+@media(max-width:820px) {
+    #compare .ac-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+
+    #compare .ac-intro {
+        grid-template-columns: 1fr;
+        gap: 16px
+    }
+
+    #compare .ac-intro>p {
+        margin: 0;
+        max-width: 650px
+    }
+
+    #compare .ac-gallery-heading,
+    #compare .ac-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px
+    }
+
+    #compare .ac-section-heading p {
+        max-width: 100%
+    }
+
+    #compare .ac-conclusion {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 26px
+    }
+}
+
+@media(max-width:570px) {
+    #compare {
+        padding: 46px 5%
+    }
+
+    #compare .ac-grid {
+        grid-template-columns: 1fr
+    }
+
+    #compare .ac-pref {
+        padding: 19px 17px
+    }
+
+    #compare .ac-chips,
+    #compare .ac-actions {
+        gap: 7px
+    }
+
+    #compare .ac-section {
+        margin-top: 42px
+    }
+
+    #compare .ac-views {
+        gap: 2px
+    }
+
+    #compare .ac-view {
+        padding-inline: 8px;
+        font-size: 12px
+    }
+
+    #compare .ac-frame-top h4 {
+        font-size: 30px
+    }
+
+    #compare .ac-frame-top {
+        gap: 8px
+    }
+
+    #compare .ac-feature-row {
+        grid-template-columns: 80px 1fr;
+        gap: 9px
+    }
+
+    #compare .ac-table-wrap {
+        max-width: 100%
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #compare * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important
+    }
+}
+
+/* Saved selection gallery — visible within Compare, not hidden below the page. */
+#compare .ac-init-status {
+    border: 1px solid var(--ac-line);
+    background: var(--ac-paper);
+    padding: 13px 16px;
+    color: var(--ac-muted);
+    font-size: 13px;
+    margin-bottom: 22px
+}
+
+#compare .ac-init-status[hidden] {
+    display: none
+}
+
+#compare .ac-saved-panel {
+    border: 1px solid var(--ac-line);
+    padding: 22px 24px;
+    margin: 0 0 32px;
+    background: var(--ac-paper)
+}
+
+#compare .ac-saved-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    margin-bottom: 12px
+}
+
+#compare .ac-saved-heading h3 {
+    font-size: 25px;
+    margin-bottom: 5px
+}
+
+#compare #ac-compare-saved:not(:disabled) {
+    background: var(--ac-ink);
+    color: var(--ac-bg);
+    border-color: var(--ac-ink)
+}
+
+#compare .ac-saved-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 12px
+}
+
+#compare .ac-saved-grid>.ac-muted {
+    grid-column: 1/-1
+}
+
+#compare .ac-saved-card {
+    background: var(--ac-bg);
+    border: 1px solid var(--ac-line);
+    min-width: 0;
+    max-width: 340px
+}
+
+#compare .ac-saved-media {
+    aspect-ratio: 1.61;
+    position: relative;
+    overflow: hidden;
+    background: transparent
+}
+
+#compare .ac-saved-media>img,
+#compare .ac-saved-media>canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin: 0
+}
+
+#compare .ac-saved-media .ac-image-state {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+    background: var(--ac-paper);
+    font-size: 11px;
+    padding: 4px 6px
+}
+
+#compare .ac-saved-media .ac-image-state[hidden] {
+    display: none
+}
+
+#compare .ac-saved-body {
+    padding: 12px;
+    display: grid;
+    gap: 8px
+}
+
+#compare .ac-saved-body h4 {
+    font-size: 19px;
+    overflow-wrap: anywhere
+}
+
+#compare .ac-saved-kind {
+    font-size: 11px;
+    color: var(--ac-accent);
+    line-height: 1.3
+}
+
+#compare .ac-saved-select {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    min-height: 34px;
+    font-size: 13px
+}
+
+#compare .ac-saved-body .ac-muted {
+    font-size: 12px
+}
+
+#compare #ac-more-saved {
+    margin-top: 12px
+}
+
+#compare #ac-more-saved[hidden] {
+    display: none
+}
+
+#compare .ac-gallery-actions+.ac-status {
+    margin-top: 0;
+    margin-bottom: 8px;
+    min-height: 0
+}
+
+#compare .ac-gallery-actions+.ac-status:empty {
+    margin: 0
+}
+
+@media(max-width:570px) {
+    #compare .ac-saved-panel {
+        padding: 17px
+    }
+
+    #compare .ac-saved-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px
+    }
+
+    #compare .ac-saved-body {
+        padding: 9px
+    }
+
+    #compare .ac-saved-body h4 {
+        font-size: 16px
+    }
+}
+
+/* Match the other numbered Alcor section headings in light and dark mode. */
+#compare .ac-intro .ac-eyebrow {
+    color: var(--ink);
+}
