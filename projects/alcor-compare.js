@@ -110,11 +110,11 @@
                 img.onerror = () => { if (!active()) return; if (img.getAttribute('src') !== b.src) { img.src = b.src; img.alt = b.name + ' original product photograph (fallback)'; showNote('This angle is unavailable. Showing the original product photograph.'); } else { img.removeAttribute('src'); showNote('Photograph unavailable. Check your installed Alcor image files.'); } };
                 img.src = src;
                 if (entry.type === 'creation') {
-                    showNote('Rendering customized concept preview…');
+                    showNote('Loading selected photograph…');
                     const engine = window.alcorCompareStudio;
                     if (!engine) { showNote('Original frame image; customized rendering unavailable.'); return }
                     Promise.resolve().then(() => engine.preview(entry.config, view)).then(cv => {
-                        if (!active()) return; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', b.name + (cv.alcorFinishPhoto ? ' AI-rendered finish photograph' : ' customized ' + view + ' concept view')); stage.replaceChildren(cv, note); showNote(cv.alcorFinishPhoto ? 'AI-rendered finish concept' : 'Customized concept simulation');
+                        if (!active()) return; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', b.name + ' ' + (cv.alcorAngleFallback ? 'product photograph' : view + ' photograph')); stage.replaceChildren(cv, note); showNote(cv.alcorAngleFallback ? 'Selected finish’s ' + cv.alcorAngleFallback + ' photo is not installed yet; product photo shown.' : cv.alcorColorFallback ? 'Selected color unavailable; original photograph shown.' : cv.alcorAngleCrop ? 'Close-up from the selected product photograph.' : cv.alcorAlternate?.fallback ? 'Selected alternate unavailable; original concept shown.' : cv.alcorAlternate?.mirrored ? 'Mirrored opposite-side concept.' : 'Alcor photograph.');
                     }).catch(() => showNote('Original photograph shown; customized rendering unavailable.'));
                 }
             }
@@ -140,7 +140,7 @@
                     controls.append(actions); body.append(controls); card.append(stage, body); grid.append(card); renderPhoto(entry, stage, token);
                 });
                 byId('ac-add').disabled = selected.length >= 3; renderViews(); updateHearts();
-                byId('ac-view-note').textContent = (view === 'product' ? 'Original approved Alcor product photographs.' : 'Reference-led AI-generated ' + (views.find(v => v[0] === view)?.[1] || view).toLowerCase() + ' photographs; unseen geometry may vary.') + (selected.some(e => e.type === 'creation') ? ' Customized views use Studio’s provisional frame, lens and hardware masks; color and finish are illustrative. Dimensions and engravings are not simulated in Compare.' : '');
+                byId('ac-view-note').textContent = (view === 'product' ? 'Original approved Alcor product photographs.' : 'Reference-led AI-generated ' + (views.find(v => v[0] === view)?.[1] || view).toLowerCase() + ' photographs; unseen geometry may vary.') + (selected.some(e => e.type === 'creation') ? ' Saved creations use available selected-color photographs. Earlier material, finish, hardware and lens changes are not represented. Dimensions and engravings are not simulated in Compare.' : '');
             }
             function profileValues() { const vals = {}; for (const [id, label] of [['face', 'Proportions'], ['season', 'Palette'], ['style', 'Expression'], ['purpose', 'Lifestyle']]) { const v = document.getElementById(id)?.value; if (v && v !== 'Not sure') vals[id] = { label, value: v }; } return vals; }
             function renderProfile() { const el = byId('ac-profile'), profile = profileValues(); el.replaceChildren(); const values = Object.values(profile); el.hidden = !values.length; if (!values.length) return; el.append(make('strong', '', 'Your Discover preferences')); for (const { label, value } of values) el.append(make('span', '', label + ': ' + value)); const a = make('a', '', 'Edit in Discover'); a.href = '#discover'; el.append(a); }
