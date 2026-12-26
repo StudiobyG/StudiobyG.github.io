@@ -2410,6 +2410,852 @@
                                         "directColor": true
                                 }
                         }
+                },
+                "frame-6": {
+                        "original": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/original/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/original/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "champagne": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/champagne/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/champagne/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "espresso": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/espresso/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/espresso/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "olive": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/olive/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/olive/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "honey-amber": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/honey-amber/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/honey-amber/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "onyx": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/onyx/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/onyx/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "soft-bronze": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/soft-bronze/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/soft-bronze/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "brushed-gold": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/brushed-gold/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/brushed-gold/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "rose-gold": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/rose-gold/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/rose-gold/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "titanium-silver": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/titanium-silver/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/titanium-silver/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "tortoiseshell": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/tortoiseshell/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/tortoiseshell/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "forest": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/forest/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/forest/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "cobalt": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/cobalt/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/cobalt/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "rose": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-6/rose/left.webp",
+                                        "x": 0.522,
+                                        "y": 0.3975828220858896,
+                                        "maxWidth": 0.414,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-6/rose/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.40461145194274034,
+                                        "maxWidth": 0.42,
+                                        "fontSize": 0.024,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        }
+                },
+                "frame-9": {
+                        "original": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/original/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/original/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "champagne": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/champagne/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/champagne/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "espresso": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/espresso/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/espresso/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "olive": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/olive/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/olive/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "smoky-quartz": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/smoky-quartz/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/smoky-quartz/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "onyx": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/onyx/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/onyx/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "soft-bronze": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/soft-bronze/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/soft-bronze/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "brushed-gold": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/brushed-gold/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/brushed-gold/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "rose-gold": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/rose-gold/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/rose-gold/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "titanium-silver": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/titanium-silver/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/titanium-silver/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "tortoiseshell": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/tortoiseshell/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/tortoiseshell/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "forest": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/forest/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/forest/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "cobalt": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/cobalt/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/cobalt/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "rose": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-9/rose/left.webp",
+                                        "x": 0.58,
+                                        "y": 0.37376122448979593,
+                                        "maxWidth": 0.46,
+                                        "fontSize": 0.02184,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-9/rose/right.webp",
+                                        "x": 0.442,
+                                        "y": 0.4388938775510204,
+                                        "maxWidth": 0.48,
+                                        "fontSize": 0.0234,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        }
+                },
+                "frame-10": {
+                        "original": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/original/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/original/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "champagne": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/champagne/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/champagne/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "espresso": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/espresso/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/espresso/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "honey-amber": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/honey-amber/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/honey-amber/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "smoky-quartz": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/smoky-quartz/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/smoky-quartz/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "onyx": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/onyx/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/onyx/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "soft-bronze": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/soft-bronze/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/soft-bronze/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "brushed-gold": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/brushed-gold/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/brushed-gold/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "rose-gold": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/rose-gold/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38553374233128834,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/rose-gold/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3795092024539878,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "titanium-silver": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/titanium-silver/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/titanium-silver/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "tortoiseshell": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/tortoiseshell/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/tortoiseshell/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "forest": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/forest/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/forest/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "cobalt": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/cobalt/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/cobalt/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        },
+                        "rose": {
+                                "left": {
+                                        "src": "alcor-inscriptions/frame-10/rose/left.webp",
+                                        "x": 0.536,
+                                        "y": 0.38678775510204083,
+                                        "maxWidth": 0.436,
+                                        "fontSize": 0.02808,
+                                        "angle": 0,
+                                        "directColor": true
+                                },
+                                "right": {
+                                        "src": "alcor-inscriptions/frame-10/rose/right.webp",
+                                        "x": 0.46,
+                                        "y": 0.3807755102040817,
+                                        "maxWidth": 0.43,
+                                        "fontSize": 0.02964,
+                                        "angle": 0,
+                                        "directColor": true
+                                }
+                        }
                 }
         };
         function inscriptionAsset(c, side) {
